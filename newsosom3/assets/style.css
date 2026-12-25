@@ -121,6 +121,8 @@ h2 + .note{margin-top:14px}
 .dhead{margin-bottom:56px}
 .doc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:96px;align-items:start}
 .doc .pic{max-width:320px}
+.doc.sub{grid-template-columns:minmax(0,1fr) minmax(0,250px);align-items:center}
+.doc.sub .pic{max-width:250px;justify-self:end}
 .sign{font-size:15px;color:var(--muted)}
 .sign strong{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink);margin-left:10px}
 .letter p{font-family:var(--serif);font-weight:300;font-size:18.5px;line-height:2.05;color:var(--ink);max-width:33em}
@@ -233,6 +235,8 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:16px;line-height:1.7}
   .trio .o{width:min(74vw,320px);margin:0 auto}
   .dhead{margin-bottom:36px}
   .doc .pic{max-width:230px;margin:0 auto}
+  .doc.sub{grid-template-columns:1fr}
+  .doc.sub .pic{order:-1;max-width:190px;justify-self:center}
   .cv{grid-template-columns:1fr;margin-top:48px}
   .plist{grid-template-columns:1fr;gap:36px}
   .phead{padding-top:48px;gap:40px}

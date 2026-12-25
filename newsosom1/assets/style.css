@@ -134,6 +134,10 @@ h2 + .note{margin-top:14px}
 
 /* 원장 */
 .pair{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:start}
+/* 둘째 원장: 같은 틀을 한 단 작게, 사진을 오른쪽에 둡니다. */
+.pair.second{grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:center;margin-top:96px;padding-top:96px;border-top:1px solid var(--line)}
+.pair.second h2{font-size:28px}
+.pair.second .big{font-size:21px;max-width:26em}
 .letter p{font-family:var(--serif);font-weight:300;font-size:19.5px;line-height:2.1;color:var(--ivory);max-width:33em}
 
 .plist li{padding:30px 0;border-top:1px solid var(--line)}
@@ -264,6 +268,11 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:18px;line-height:1.7}
   .trio{grid-template-columns:1fr;gap:16px}
   .trio .ph{--ar:4/3}
   .pair .ph.person{max-width:440px}
+  .pair.second{grid-template-columns:1fr;margin-top:56px;padding-top:56px}
+  .pair.second .shot{order:-1}
+  .pair.second .ph.person{max-width:300px}
+  .pair.second h2{font-size:23px}
+  .pair.second .big{font-size:18.5px}
   .plist.two{grid-template-columns:1fr}
   .plist.two li:nth-last-child(2){border-bottom:0}
   .plist h3{font-size:21px}

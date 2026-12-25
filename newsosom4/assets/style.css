@@ -164,6 +164,11 @@ body.clean .review{display:none}
 .doc-bio p{font-size:16.5px}
 .ink .txt-link{color:var(--on);text-decoration-color:#6C7690;margin-top:26px}
 .ink .txt-link:hover{text-decoration-color:var(--on)}
+/* 두 번째 원장: 같은 단에 맞추되 사진과 인용문을 조금 작게 둡니다. */
+.doc-second{margin-top:88px;padding-top:72px;border-top:1px solid #3A4763;align-items:center}
+.doc-second .portrait{width:250px;justify-self:end}
+.doc-second .pull-q{font-size:clamp(20px,1.75vw,24.5px);max-width:24em}
+.doc-role{margin-top:26px;font-size:16.5px}
 
 /* 원칙·목록 */
 .plist li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:30px 0;border-top:1px solid var(--line)}
@@ -258,6 +263,7 @@ details p{padding:0 0 26px;max-width:36em}
   .nav{gap:22px;font-size:14.5px}
   .logo small{display:none}
   .doc-grid{grid-template-columns:280px minmax(0,1fr);gap:56px}
+  .doc-second .portrait{width:210px}
   .name-grid{gap:56px}
 }
 @media (max-width:820px){
@@ -307,6 +313,9 @@ details p{padding:0 0 26px;max-width:36em}
   .gal-pair .g3{margin-top:0;max-width:78%;margin-left:auto}
   .ink{padding:76px 0;margin-bottom:76px}
   .portrait{max-width:230px}
+  .doc-second{margin-top:56px;padding-top:48px}
+  .doc-second .portrait{width:170px;justify-self:start}
+  .doc-second .pull-q{font-size:19.5px}
   .pull-q{font-size:21.5px;line-height:1.8}
   .doc-bio{margin-top:36px;padding-top:26px}
   .plist.two{grid-template-columns:1fr}

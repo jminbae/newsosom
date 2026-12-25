@@ -139,6 +139,12 @@ html.js .page.on{display:block}
 .letter p + p{margin-top:20px}
 .doc-t .note{margin-top:14px}
 .cv{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(40px,7vw,112px);padding-top:clamp(36px,4vw,60px);border-top:1px solid #C9C0B1}
+.cv .note{margin-top:22px;max-width:36em}
+/* 첫 화면의 둘째 원장: 같은 틀을 쓰되 사진을 작게 두어 대표 원장 다음에 놓습니다. */
+.doc-2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px clamp(40px,7vw,112px);align-items:center;padding-top:clamp(36px,4vw,60px);border-top:1px solid #C9C0B1}
+.doc-2 .portrait{max-width:250px}
+.doc-2 .doc-t > h2{margin-bottom:22px}
+.doc-2 .doc-t > .go{margin-top:24px}
 .cv h3{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 12px}
 .cv ul + h3{margin-top:38px}
 .cv li{font-size:16px;line-height:1.75}
@@ -229,6 +235,8 @@ html.anim .page.on .hero-ph img{animation:drift 18s ease-out both}
   .duo figure,.three figure{min-width:0}
   .three .ph{aspect-ratio:3/2}
   .portrait{max-width:300px}
+  .doc-2{grid-template-columns:1fr}
+  .doc-2 .portrait{max-width:210px}
   .cv{grid-template-columns:1fr;gap:38px}
   .plist.grid{grid-template-columns:1fr;gap:32px}
   .plist li + li{margin-top:32px}
