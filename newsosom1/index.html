@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17233B">
+<title>소솜피부과 (시안 1 · 책)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<style>
+/* 마루 부리의 굵은 획(600)을 같은 글꼴 이름으로 묶어, 브라우저가 가짜로 굵게 그리지 않게 한다. */
+@font-face{font-family:'MaruBuri';font-weight:600;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format('woff2')}
+
+:root{
+  --paper:#F4EFE4;  /* 한지 */
+  --plate:#EEE8DB;  /* 사진 자리. 한지에서 한 단계 내린 면 */
+  --ink:#17233B;    /* 먹남색. 글자는 모두 이 먹 하나로 찍는다 */
+  --grey:#6B655C;   /* 웜그레이. 곁글과 쪽 표시 */
+  --line:#D8CFBF;   /* 선 */
+  --seal:#9E3B2B;   /* 인주. 도장에만 쓴다 */
+  --serif:'MaruBuri','Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --pad:20px; --margin:88px; --gap:40px; --top-h:124px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.85 var(--sans);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure,ul,ol,dl,dt,dd,table{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
+a:focus-visible,button:focus-visible,h1:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* 원장님 확인이 필요한 내용. 검토 띠의 단추는 이 점선만 켜고 끈다. */
+.q{text-decoration:underline dotted var(--grey);text-decoration-thickness:2px;text-underline-offset:5px}
+body.marks-off .q{text-decoration:none}
+
+/* ── 맨 위: 검토 띠와 머리 ── */
+.top{position:sticky;top:0;z-index:30}
+.band{background:var(--ink);color:var(--paper);font-size:12px;line-height:1.5}
+.band .wrap{padding-top:6px;padding-bottom:6px}
+.band p{display:inline}
+.band-do{white-space:nowrap}
+.band a,.band button{position:relative;margin-left:10px;font:inherit;color:inherit}
+.band a::after,.band button::after{content:"";position:absolute;left:-4px;right:-4px;top:-13px;bottom:-13px} /* 누르는 자리를 44px로 넓힌다 */
+.band button{background:none;border:1px solid #7A8294;border-radius:2px;padding:0 8px;cursor:pointer}
+.band a:focus-visible,.band button:focus-visible{outline-color:var(--paper)}
+
+.bar{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;height:44px;font-family:var(--serif);font-size:21px;text-decoration:none}
+.menu-btn{height:44px;padding:0 16px;font:500 15px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);border-radius:2px;cursor:pointer}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--ink);padding:0 var(--pad) 12px;max-height:calc(100vh - var(--top-h) - 56px);overflow-y:auto}
+body.menu-open .nav{display:block}
+.nav a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:19px;line-height:1.5}
+.nav .nf{font-family:var(--sans);font-size:13.5px;color:var(--grey)}
+.nav a[aria-current="page"] > span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.nav .tel{border-bottom:0;font-family:var(--sans);font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ── 쪽 머리: 세로쓰기 한 줄과 도장 ── */
+.head{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:16px;padding-top:40px;padding-bottom:48px}
+.spine{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:4px}
+.spine-t{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;line-height:1;letter-spacing:.22em;white-space:nowrap}
+.spine-t small{margin-inline-start:12px;font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;color:var(--grey)}
+.seal{display:block;width:28px;padding:5px 0 6px;background:var(--seal);color:var(--paper);font:600 16px/1.14 var(--serif);text-align:center;border-radius:2px}
+.head h1{font-size:clamp(28px,8vw,36px);line-height:1.36;letter-spacing:-.01em}
+.cover h1{font-size:clamp(34px,10vw,44px);line-height:1.3;letter-spacing:-.02em}
+.kicker{margin-bottom:16px;font-size:14px;line-height:1.6;color:var(--grey)}
+.lead{margin-top:20px;max-width:30em;font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 100%;min-height:48px;padding:10px 24px;border:1px solid var(--ink);border-radius:2px;text-decoration:none;font-size:16px;font-weight:500;line-height:1.5;font-variant-numeric:tabular-nums}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:#0E1729}
+.cover .actions{display:none} /* 휴대폰에서는 화면 아래 고정 단추가 같은 일을 한다 */
+.cover .plate{grid-column:1/-1;margin-top:40px}
+br.d{display:none}
+
+/* 사진 자리 */
+.plate{display:flex;align-items:flex-end;margin:0;padding:16px;background:var(--plate);border:1px solid var(--line);color:var(--grey);font-size:13.5px;line-height:1.5}
+.p-tall{aspect-ratio:4/5}
+.p-wide{aspect-ratio:16/10}
+
+/* ── 구역: 가는 선과 장 번호 ── */
+.leaf{border-top:1px solid var(--line);padding:48px 0 56px}
+.item{scroll-margin-top:calc(var(--top-h) + 8px)}
+.mark{margin-bottom:8px;font-family:var(--serif);font-size:15px;line-height:1.6;color:var(--grey)}
+.mark b{font-weight:400}
+.mark span{display:none}
+.text h2{font-size:24px;line-height:1.4}
+.sub{font-size:15px;line-height:1.7;color:var(--grey)}
+.text > * + *,.col > * + *{margin-top:20px}
+.text > h2 + *{margin-top:24px}
+.text > h2 + .sub{margin-top:8px}
+.text > .sub + *{margin-top:24px}
+.text > *{max-width:36em}
+.text > .wide{max-width:none}
+.text > .big{max-width:27em}
+.big{font-family:var(--serif);font-size:20px;line-height:1.8}
+.more{display:inline-block;padding:10px 0;font-weight:500}
+.use{color:var(--grey)}
+.memo{padding:12px 16px;border:1px dashed var(--grey);border-radius:2px;font-size:14.5px;line-height:1.7;color:var(--grey)}
+.memo b{margin-right:8px;font-weight:600;color:var(--ink)}
+
+/* 차례 */
+.toc{border-bottom:1px solid var(--line)}
+.toc li{border-top:1px solid var(--line)}
+.toc a{display:block;padding:20px 0 24px;text-decoration:none}
+.toc-line{display:flex;align-items:baseline;gap:12px}
+.toc h3{font-size:22px;line-height:1.4}
+.dots{flex:1 1 24px;min-width:16px;height:0;align-self:flex-end;margin-bottom:.55em;border-bottom:2px dotted var(--grey)}
+.folio{font-family:var(--serif);font-size:15px;white-space:nowrap}
+.toc p{margin-top:8px}
+.toc a:hover h3,.toc-s a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.toc-s{margin-top:28px;max-width:22em;border-bottom:1px solid var(--line)}
+.toc-s li{border-top:1px solid var(--line)}
+.toc-s a{display:flex;align-items:baseline;gap:12px;min-height:48px;padding:8px 0;text-decoration:none}
+
+/* 줄 목록 */
+.items li{padding:24px 0;border-top:1px solid var(--line)}
+.items li:last-child{border-bottom:1px solid var(--line)}
+.items h3{margin-bottom:8px;font-size:20px;font-weight:600;line-height:1.5}
+.items p + p{margin-top:12px}
+.years li{padding:16px 0;border-top:1px solid var(--line)}
+.years li:last-child{border-bottom:1px solid var(--line)}
+.years b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 사진과 글을 나란히 */
+.duo{display:grid;gap:24px}
+.duo .plate{width:min(100%,260px)}
+.sign{font-size:15px;color:var(--grey)}
+.sign strong{margin-left:8px;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink)}
+.letter p{font-family:var(--serif);font-size:18px;line-height:2}
+.cv h3{margin:40px 0 8px;font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.6;color:var(--grey)}
+.cv li{padding:10px 0;border-top:1px solid var(--line)}
+.cv li:last-child{border-bottom:1px solid var(--line)}
+.src{display:block;font-size:15px;line-height:1.7;color:var(--grey)}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}
+.rooms .plate{aspect-ratio:1/1}
+.rooms .plate:first-child{grid-column:1/-1;aspect-ratio:4/3}
+
+/* 표 */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+th{width:6.6em;padding-right:12px;font-weight:500}
+tr:last-child th,tr:last-child td{border-bottom:1px solid var(--line)}
+td small{display:block;margin-top:2px;font-size:15px;line-height:1.6;color:var(--grey)}
+.fees{table-layout:fixed}
+.fees th,.fees td{width:auto;padding-right:12px}
+.fees th:last-child,.fees td:last-child{width:30%;padding-right:0}
+.fees thead th{font-size:14.5px;font-weight:400;color:var(--grey)}
+
+/* 문답 */
+.qa > div{padding:20px 0;border-top:1px solid var(--line)}
+.qa > div:last-child{border-bottom:1px solid var(--line)}
+.qa dt,.qa dd{position:relative;padding-left:2em}
+.qa dt{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.6}
+.qa dd{margin-top:8px}
+.qa dt::before,.qa dd::before{position:absolute;left:0;font-family:var(--serif);font-weight:400;color:var(--grey)}
+.qa dt::before{content:"문"}
+.qa dd::before{content:"답"}
+
+/* 부작용과 주의하실 점. 본문과 같은 크기로 둔다. */
+.caution{padding:20px 0 24px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.caution h3{margin-bottom:8px;font-family:var(--sans);font-size:inherit;font-weight:600;line-height:inherit}
+.caution li{position:relative;padding-left:16px}
+.caution li::before{content:"";position:absolute;left:0;top:.92em;width:6px;height:1px;background:var(--ink)}
+.caution li + li{margin-top:4px}
+
+.fig{padding:20px 12px 16px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
+.fig text{font-family:var(--sans)}
+figcaption{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--grey)}
+
+/* 쪽 넘기기 */
+.turn{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--line)}
+.turn a{display:block;padding:20px 0 28px;text-decoration:none;font-family:var(--serif);font-size:18px;line-height:1.5}
+.turn a span{display:block;font-family:var(--sans);font-size:13.5px;color:var(--grey)}
+.turn .next{grid-column:2;text-align:right}
+.turn a:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* ── 판권: 바닥 ── */
+.colophon{border-top:3px double var(--ink);padding:48px 0 calc(104px + env(safe-area-inset-bottom));font-size:15px;line-height:1.8}
+.colophon .wrap{display:grid;gap:32px}
+.colophon h2{font-size:21px;line-height:1.4}
+.motto{margin-top:4px;font-family:var(--serif);color:var(--grey)}
+.colophon dl{border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.colophon dl > div{display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.colophon dt{color:var(--grey)}
+.colophon li a,.colophon li span{display:inline-block;padding:9px 0}
+
+.dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--ink)}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;padding-bottom:env(safe-area-inset-bottom);text-decoration:none;font-size:16px;font-weight:500}
+.dock a:first-child{background:var(--ink);color:var(--paper)}
+.dock a:first-child:focus-visible{outline-color:var(--paper);outline-offset:-5px}
+
+@media (min-width:900px){
+  :root{--pad:40px;--top-h:104px}
+  body{font-size:17px}
+  .band{font-size:13px}
+  .band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
+  .band a,.band button{margin-left:16px}
+  .bar .wrap{height:64px}
+  .logo{font-size:23px}
+  .menu-btn,.m-only,.nav .nf,.nav .m{display:none}
+  .nav{display:flex;position:static;align-items:center;gap:28px;max-height:none;padding:0;border:0;overflow:visible}
+  .nav a{display:block;padding:8px 0;border-bottom:1px solid transparent;font:400 15.5px/1.5 var(--sans)}
+  .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--ink)}
+  .nav a[aria-current="page"] > span:first-child{text-decoration:none}
+  .nav .tel{font-weight:500}
+
+  /* 책의 판면: 왼쪽 여백에 세로쓰기, 그 오른쪽에 글 */
+  .head,.leaf{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);column-gap:var(--gap)}
+  .head{padding-top:88px;padding-bottom:96px}
+  .spine{align-items:flex-start;gap:20px;padding-top:8px}
+  .spine-t{font-size:16px;letter-spacing:.28em}
+  .seal{width:30px;padding:6px 0 7px;font-size:17px}
+  .head h1{font-size:clamp(38px,4.4vw,56px);line-height:1.32;letter-spacing:-.02em}
+  .lead{margin-top:28px;font-size:18.5px}
+  .btn{flex:0 0 auto}
+  br.d{display:inline}
+
+  .cover{grid-template-columns:var(--margin) minmax(0,1fr) minmax(260px,31%)}
+  .cover h1{font-size:clamp(48px,5.4vw,72px);line-height:1.28}
+  .cover-text{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+  .cover .lead{margin-top:0}
+  .cover .actions{display:flex}
+  .cover .plate{grid-column:auto;margin-top:0;aspect-ratio:5/7}
+
+  .leaf{padding:88px 0 96px}
+  .mark{margin:0;padding-top:10px;writing-mode:vertical-rl;line-height:1;white-space:nowrap}
+  .mark b{font-size:18px;color:var(--ink)}
+  .mark span{display:inline;margin-inline-start:16px;font-family:var(--sans);font-size:12.5px;letter-spacing:.2em}
+  .text h2{font-size:30px}
+  .text > h2 + *{margin-top:28px}
+  .text > h2 + .sub{margin-top:8px}
+  .big{font-size:23px;line-height:1.78}
+  .toc h3{font-size:26px}
+  .toc a{padding:24px 0 28px}
+  .items h3{font-size:21px}
+  .years li{display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:24px;align-items:baseline}
+  .years b{font-size:18px}
+  th{width:9.5em}
+  .duo{grid-template-columns:minmax(0,36em) minmax(180px,1fr);column-gap:40px;align-items:start}
+  .duo .plate{grid-column:2;grid-row:1;width:100%;max-width:280px}
+  .duo .col{grid-column:1;grid-row:1}
+  .letter p{font-size:19px}
+  .rooms{grid-template-columns:2fr 1fr;gap:16px}
+  .rooms .plate:first-child{grid-column:1;grid-row:1/3;aspect-ratio:auto}
+  .fig{padding:28px 28px 20px}
+  .turn a{font-size:20px}
+
+  .colophon{padding-bottom:80px}
+  .colophon .wrap{grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:56px}
+  .colophon li a,.colophon li span{padding:4px 0}
+  .dock{display:none}
+}
+@media (min-width:1180px){
+  :root{--margin:136px;--gap:56px}
+  .duo{column-gap:56px}
+}
+@media print{
+  .top{position:static}
+  .dock,.nav,.menu-btn{display:none}
+  .page[hidden]{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="top" id="top">
+  <div class="band" role="note" aria-label="시안 검토 안내"><div class="wrap">
+    <p>검토용 시안 · 실제 홈페이지가 아닙니다 · 점선 밑줄은 원장님 확인이 필요한 내용입니다</p>
+    <p class="band-do"><a href="../index.html">다섯 시안 목록</a><button type="button" id="mark-btn">확인 표시 끄기</button></p>
+  </div></div>
+  <header class="bar"><div class="wrap">
+    <a class="logo" href="#home">소솜피부과</a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav">차례</button>
+    <nav class="nav" id="nav" aria-label="차례">
+      <a data-nav class="m-only" href="#home"><span>소솜피부과</span><span class="nf">첫째 쪽</span></a>
+      <a data-nav href="#about"><span>소솜 이야기</span><span class="nf">둘째 쪽</span></a>
+      <a data-nav href="#vitiligo"><span>백반증 클리닉</span><span class="nf">셋째 쪽</span></a>
+      <a data-nav href="#contour"><span>안면윤곽 클리닉</span><span class="nf">넷째 쪽</span></a>
+      <a data-nav href="#skin"><span>피부 클리닉</span><span class="nf">다섯째 쪽</span></a>
+      <a data-nav href="#visit"><span>진료 안내</span><span class="nf">여섯째 쪽</span></a>
+      <a class="tel" href="tel:024203234"><span class="m">전화 예약</span><span>02-420-3234</span></a>
+    </nav>
+  </div></header>
+</div>
+
+<main>
+
+<!-- ───────── 첫째 쪽 · 홈 ───────── -->
+<div class="page" id="home" data-title="홈">
+  <div class="wrap"><div class="head cover">
+    <div class="spine">
+      <p class="spine-t">나의 인생 피부과</p>
+      <span class="seal" aria-hidden="true">소<br>솜</span>
+    </div>
+    <div class="cover-text">
+      <div>
+        <p class="kicker">소솜피부과의원 · 피부과 전문의 김협</p>
+        <h1 tabindex="-1">한 분의 피부를<br>오래 봅니다.</h1>
+      </div>
+      <div>
+        <p class="lead">소솜피부과는 2008년부터 잠실에서 진료해 왔습니다. 오래 치료해야 하는 백반증도, 해마다 조금씩 달라지는 얼굴도 긴 시간을 두고 살핍니다.</p>
+        <p class="actions">
+          <a class="btn solid" href="tel:024203234">전화 예약 02-420-3234</a>
+          <a class="btn" href="#visit">진료 시간과 오시는 길</a>
+        </p>
+      </div>
+    </div>
+    <figure class="plate p-tall">사진 자리 · 진료실에서 환자와 이야기하는 김협 원장 (세로 사진)</figure>
+  </div></div>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>하나</b><span>소솜피부과</span></p></div>
+    <div class="text">
+      <h2>소솜이라는 이름</h2>
+      <p class="big">소솜은 약을 달일 때 약이 끓어오르는 횟수를 세던 우리 옛말입니다. 지금 말로는 ‘한소끔, 두 소끔’ 할 때의 소끔입니다.</p>
+      <p>불 앞을 떠나지 않고 약을 달이던 사람의 마음으로 진료하겠다는 뜻을 이름에 담았습니다.</p>
+      <a class="more" href="#about">소솜 이야기 읽기</a>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>둘</b><span>소솜피부과</span></p></div>
+    <div class="text">
+      <h2>진료 분야</h2>
+      <p class="sub">소솜피부과는 세 가지 진료에 시간을 씁니다.</p>
+      <ol class="toc">
+        <li><a href="#vitiligo">
+          <div class="toc-line"><h3>백반증 클리닉</h3><span class="dots" aria-hidden="true"></span><span class="folio">셋째 쪽</span></div>
+          <p>엑시머 레이저와 광선치료로 꾸준히 치료합니다. 김협 원장이 전공의 시절부터 연구해 온 분야입니다.</p>
+        </a></li>
+        <li><a href="#contour">
+          <div class="toc-line"><h3>안면윤곽 클리닉</h3><span class="dots" aria-hidden="true"></span><span class="folio">넷째 쪽</span></div>
+          <p>피부보다 먼저 근육을 봅니다. 스킨보톡스, 스컬트라, 스킨젯으로 윤곽과 인상을 다룹니다.</p>
+        </a></li>
+        <li><a href="#skin">
+          <div class="toc-line"><h3>피부 클리닉</h3><span class="dots" aria-hidden="true"></span><span class="folio">다섯째 쪽</span></div>
+          <p>리프팅, 모공, 기미·색소, 안면홍조를 진료합니다. 피부 타입과 생활 습관을 함께 살핍니다.</p>
+        </a></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>셋</b><span>소솜피부과</span></p></div>
+    <div class="text">
+      <h2>원장 김협</h2>
+      <div class="duo wide">
+        <figure class="plate p-tall">사진 자리 · 김협 원장 인물 사진</figure>
+        <div class="col">
+          <p class="big q">“십 년, 이십 년을 다니시는 분들께 지금도 배웁니다. 그분들의 얼굴이 세월에 따라 어떻게 달라지는지 지켜보는 일이 제 공부입니다.”</p>
+          <p class="sign">소솜피부과 원장 <strong>김협</strong></p>
+          <p>피부과 전문의입니다. 전공의 시절부터 백반증을 연구했고, <span class="q">2000년대 초부터</span> 보툴리눔 톡신으로 얼굴 윤곽을 다뤄 왔습니다. 2008년 잠실에 소솜피부과를 열어 지금까지 진료하고 있습니다.</p>
+          <a class="more" href="#about:doctors">원장 소개와 논문 보기</a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>넷</b><span>소솜피부과</span></p></div>
+    <div class="text">
+      <h2>진료 원칙</h2>
+      <ul class="items">
+        <li><h3>오래 봅니다</h3><p>오늘의 결과와 함께 다음 해, 그다음 해를 같이 계획합니다.</p></li>
+        <li><h3>십 년 뒤를 기준으로 삼습니다</h3><p>오래 지나도 괜찮은 시술인지 먼저 묻고, 가족에게 권할 수 없는 시술은 하지 않습니다.</p></li>
+        <li><h3>과하지 않게 합니다</h3><p>필요한 곳에 필요한 만큼만 하고, 자연스러운 표정을 위한 잔주름은 남깁니다.</p></li>
+        <li><h3>있는 그대로 말씀드립니다</h3><p>기대할 수 있는 변화와 생길 수 있는 부작용을 시술 전에 먼저 설명합니다. 비용도 그때 함께 말씀드립니다.</p></li>
+      </ul>
+      <a class="more" href="#about:principles">진료 원칙 자세히 읽기</a>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>다섯</b><span>소솜피부과</span></p></div>
+    <div class="text">
+      <h2>진료 안내</h2>
+      <p class="sub">예약제로 진료합니다.</p>
+      <table>
+        <tr><th scope="row">월 · 화 · 수 · 금</th><td>오전 9시 30분 ~ 오후 6시 30분</td></tr>
+        <tr><th scope="row">목요일</th><td>휴진<small>공휴일이 있는 주에는 오후 2시 ~ 6시에 진료합니다.</small></td></tr>
+        <tr><th scope="row">토요일</th><td>오전 9시 30분 ~ 오후 3시<small>토요일에는 처음 오시는 분의 진료를 받지 않습니다.</small></td></tr>
+        <tr><th scope="row">점심시간</th><td>오후 1시 ~ 2시</td></tr>
+        <tr><th scope="row">일요일 · 공휴일</th><td>휴진</td></tr>
+        <tr><th scope="row">주소</th><td>서울 송파구 올림픽로 289 잠실시그마타워 4층<small>2호선 잠실역 8번 출구에서 정면으로 100m</small></td></tr>
+      </table>
+      <a class="more" href="#visit">예약 방법과 오시는 길 보기</a>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>여섯</b><span>소솜피부과</span></p></div>
+    <div class="text">
+      <h2>자주 묻는 질문</h2>
+      <dl class="qa">
+        <div><dt>예약은 어떻게 하나요?</dt><dd>소솜피부과는 예약제로 진료합니다. 전화(02-420-3234)로 예약하실 수 있고, <span class="q">카카오톡 채널로도 예약 문의를 받습니다.</span></dd></div>
+        <div><dt>처음 가는데 토요일에도 진료받을 수 있나요?</dt><dd>토요일에는 처음 오시는 분의 진료를 받지 않습니다. 첫 진료는 평일로 예약해 주십시오.</dd></div>
+        <div><dt>목요일에는 진료하지 않나요?</dt><dd>목요일은 휴진입니다. 다만 공휴일이 있는 주에는 목요일 오후 2시부터 6시까지 진료합니다.</dd></div>
+        <div><dt>주차할 수 있나요?</dt><dd>잠실시그마타워 주차장을 이용하실 수 있고, 진료받으신 분께 1시간 주차를 등록해 드립니다. 주차장 진입로가 좁아 대중교통을 권합니다.</dd></div>
+        <div><dt>지하철로는 어떻게 가나요?</dt><dd>2호선 잠실역 8번 출구로 나와 정면으로 100m쯤 걸으면 잠실시그마타워입니다. 8호선은 9번 출구에서 오른쪽으로 100m입니다. 소솜피부과는 4층에 있습니다.</dd></div>
+        <div><dt>백반증 치료는 건강보험이 적용되나요?</dt><dd class="q">백반증의 엑시머 레이저 치료와 광선치료는 건강보험이 적용됩니다. 본인 부담금은 진료 때 안내해 드립니다.</dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <div class="wrap"><nav class="turn" aria-label="쪽 넘기기">
+    <a class="next" href="#about"><span>다음 쪽</span>소솜 이야기</a>
+  </nav></div>
+</div>
+
+<!-- ───────── 둘째 쪽 · 소솜 이야기 ───────── -->
+<div class="page" id="about" data-title="소솜 이야기" hidden>
+  <div class="wrap"><div class="head">
+    <div class="spine">
+      <p class="spine-t">소솜 이야기<small>둘째 쪽</small></p>
+      <span class="seal" aria-hidden="true">소<br>솜</span>
+    </div>
+    <div>
+      <h1 tabindex="-1">2008년부터 잠실에서 <br class="d">진료하고 있습니다.</h1>
+      <p class="lead">소솜피부과는 2008년 5월 잠실에서 문을 열었습니다. 백반증과 건선 진료로 시작했고, 지금은 백반증과 안면윤곽, 피부 세 갈래를 진료합니다.</p>
+    </div>
+  </div></div>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>하나</b><span>소솜 이야기</span></p></div>
+    <div class="text">
+      <h2>이름의 뜻</h2>
+      <p class="big">소솜은 약을 달일 때 약이 끓어오르는 횟수를 세던 우리 옛말입니다.</p>
+      <p>옛 의서에는 약을 몇 소솜 끓이라는 말이 나옵니다. 지금 말로는 ‘한소끔, 두 소끔’ 할 때의 소끔입니다.</p>
+      <p>약은 센 불에 급히 달인다고 빨리 되지 않습니다. 불 앞을 지키며 끓어오르는 때를 세던 사람의 마음으로 한 분 한 분을 진료하겠다는 뜻을 이름에 담았습니다.</p>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>둘</b><span>소솜 이야기</span></p></div>
+    <div class="text">
+      <h2>걸어온 길</h2>
+      <ol class="years">
+        <li><b>2008년 5월</b><span>잠실새내역(당시 신천역) 앞에서 문을 열었습니다. 백반증과 건선 진료로 시작했습니다.</span></li>
+        <li><b>2011년 7월</b><span>잠실 트리지움 상가로 옮기고 색소 질환 진료를 더했습니다.</span></li>
+        <li><b>2016년 6월</b><span>더 넓은 공간으로 옮기고 지금 쓰는 상징을 만들었습니다.</span></li>
+        <li><b>2026년 2월</b><span>잠실역 앞 잠실시그마타워 4층으로 이전했습니다.</span></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="principles"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>셋</b><span>소솜 이야기</span></p></div>
+    <div class="text">
+      <h2>진료 원칙</h2>
+      <ul class="items">
+        <li><h3>오래 봅니다</h3>
+          <p>한 번의 시술로 끝나는 진료는 많지 않습니다. 백반증은 몇 달에서 몇 해를 두고 치료하고, 얼굴은 나이에 따라 근육과 볼륨이 달라집니다.</p>
+          <p>그래서 오늘의 결과와 함께 다음 해, 그다음 해를 같이 계획합니다. 오시는 분의 이름과 지난 진료를 기억하려고 합니다.</p></li>
+        <li><h3>십 년 뒤를 기준으로 삼습니다</h3>
+          <p>새 시술을 들일 때 먼저 묻는 것은 오래 지나도 괜찮은가입니다. <span class="q">김협 원장은 자신과 가족이 받을 수 없는 시술은 환자에게 권하지 않는 것을 원칙으로 삼고, 새 시술은 자신이 먼저 받아 봅니다.</span></p></li>
+        <li><h3>과하지 않게 합니다</h3>
+          <p>주름을 하나도 남기지 않은 얼굴은 표정도 함께 잃습니다. 필요한 곳에 필요한 만큼만 하고, 자연스러운 표정을 위한 잔주름은 남깁니다. 변화는 한 번에 크게 만들지 않고 경과를 보면서 쌓아 갑니다.</p></li>
+        <li><h3>있는 그대로 말씀드립니다</h3>
+          <p>필요하지 않은 시술은 권하지 않습니다. 기대할 수 있는 변화와 생길 수 있는 부작용을 시술 전에 먼저 설명하고, 비용도 그때 말씀드립니다. <span class="q">진료비는 누구에게나 같은 기준으로 받고, 현금영수증은 요청하지 않으셔도 발행합니다.</span></p></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="doctors"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>넷</b><span>소솜 이야기</span></p></div>
+    <div class="text">
+      <h2>원장 김협</h2>
+      <p class="sub">피부과 전문의</p>
+      <div class="duo wide">
+        <figure class="plate p-tall">사진 자리 · 김협 원장 인물 사진</figure>
+        <div class="col letter q">
+          <p>피부과 의사로 일하면서 가장 많이 배운 곳은 진료실입니다. 십 년, 이십 년을 다니시는 분들의 얼굴이 세월에 따라 어떻게 달라지는지 지켜보면서, 무엇을 해야 하고 무엇을 하지 말아야 하는지 알게 되었습니다.</p>
+          <p>새 시술을 처음 배울 때는 제 얼굴에 먼저 해 보았습니다. 서툴러서 실패한 적도 있습니다. 그 뒤로 제가 받을 수 없는 시술, 가족에게 권할 수 없는 시술은 하지 않는다는 원칙을 지키고 있습니다.</p>
+          <p>오래 치료해야 하는 백반증도, 해마다 조금씩 달라지는 얼굴도 서두르지 않고 살핍니다. 평생 믿고 맡길 수 있는 피부과가 되려고 합니다.</p>
+        </div>
+      </div>
+      <p class="sign">소솜피부과 원장 <strong>김협</strong></p>
+      <p class="memo"><b>검토 메모</b>위 인사말은 원장님의 영상 속 말씀을 바탕으로 쓴 초안입니다. 원장님이 직접 고쳐 주셔야 합니다.</p>
+
+      <div class="cv">
+        <h3>학력과 경력</h3>
+        <ul>
+          <li>피부과 전문의</li>
+          <li class="q">충남대학교 의과대학 졸업</li>
+          <li class="q">충남대학교병원 피부과 전공의 수료</li>
+          <li class="q">전 건양대학교병원 피부과 교수</li>
+          <li class="q">전 가톨릭대학교 성모병원 피부과 외래교수</li>
+          <li class="q">원광디지털대학교 얼굴경영학과 졸업</li>
+          <li>2008년 소솜피부과 개원</li>
+        </ul>
+        <h3>학회</h3>
+        <ul>
+          <li class="q">대한피부과학회 · 대한백반증학회 · 대한건선학회 · 대한피부레이저학회 · 대한미용피부외과학회 · 대한코스메틱피부과학회 정회원</li>
+        </ul>
+        <h3 id="papers" class="item">논문</h3>
+        <ul>
+          <li>분절형 백반증 환자 159명에게 308nm 엑시머 레이저, 바르는 타크로리무스, 단기 전신 스테로이드를 함께 쓴 결과 분석. <span class="src">J Am Acad Dermatol 2015;73(1):76-82. 공저</span></li>
+          <li>탈색모반의 308nm 엑시머 레이저 치료, 14명 분석. <span class="src">J Am Acad Dermatol 2016;75(3):626-627. 공저</span></li>
+          <li>선상태선 뒤에 남은 저색소의 308nm 엑시머 레이저 치료, 12명 분석. <span class="src">J Am Acad Dermatol 2016;75(3):637-639. 공저</span></li>
+          <li>레이저 치료 뒤 생긴 점상 백반의 308nm 엑시머 레이저 치료. <span class="src">Ann Dermatol 2017;29(5):630-632. 공저</span></li>
+          <li>백반증 병변의 최소 광독량. <span class="src">대한피부과학회지 2004;42(8):983-987. 제1저자</span></li>
+        </ul>
+        <h3>학회 강연</h3>
+        <ul>
+          <li>나의 미인도: 안면윤곽, 나는 이렇게 치료한다 (보툴리눔 톡신과 PLLA). <span class="src">대한피부과의사회 제20회 추계학술대회, 2017</span></li>
+          <li>리프팅 치료. <span class="src">대한피부과의사회 제16회 춘계 심포지엄, 2014</span></li>
+          <li class="q">보툴리눔 톡신을 이용한 안면윤곽 치료. <span class="src">유럽피부과학회, 2015</span></li>
+          <li class="q">바늘 없는 분사식 주사기의 새로운 쓰임. <span class="src">제44회 일본미용피부과학회 이브닝 세미나, 2026</span></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>다섯</b><span>소솜 이야기</span></p></div>
+    <div class="text">
+      <h2>원장 배준열</h2>
+      <div class="duo wide">
+        <figure class="plate p-tall">사진 자리 · 배준열 원장 인물 사진</figure>
+        <div class="col">
+          <p class="big q">“사랑하는 사람을 치료하는 마음으로, 한 분 한 분에게 맞는 치료를 늘 고민하겠습니다.”</p>
+          <p class="memo q"><b>검토 메모</b>배준열 원장의 전공과 약력, 담당 진료는 원장님 확인을 받은 뒤 싣습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>여섯</b><span>소솜 이야기</span></p></div>
+    <div class="text">
+      <h2>진료 공간</h2>
+      <p class="sub">2026년 2월에 옮긴 잠실시그마타워 4층입니다.</p>
+      <div class="rooms wide">
+        <figure class="plate">사진 자리 · 접수와 대기 공간</figure>
+        <figure class="plate">사진 자리 · 진료실</figure>
+        <figure class="plate">사진 자리 · 광선치료실</figure>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="wrap"><nav class="turn" aria-label="쪽 넘기기">
+    <a href="#home"><span>앞 쪽</span>소솜피부과</a>
+    <a class="next" href="#vitiligo"><span>다음 쪽</span>백반증 클리닉</a>
+  </nav></div>
+</div>
+
+<!-- ───────── 셋째 쪽 · 백반증 클리닉 ───────── -->
+<div class="page" id="vitiligo" data-title="백반증 클리닉" hidden>
+  <div class="wrap"><div class="head">
+    <div class="spine">
+      <p class="spine-t">백반증 클리닉<small>셋째 쪽</small></p>
+      <span class="seal" aria-hidden="true">소<br>솜</span>
+    </div>
+    <div>
+      <h1 tabindex="-1">백반증은 오래 지켜보며 <br class="d">치료하는 병입니다.</h1>
+      <p class="lead">서두른다고 빨리 낫는 병은 아니지만, 일찍 시작해 꾸준히 치료하면 색이 돌아오기를 기대할 수 있습니다. 소솜피부과는 2008년 문을 열 때부터 백반증을 진료해 왔습니다.</p>
+    </div>
+  </div></div>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>하나</b><span>백반증 클리닉</span></p></div>
+    <div class="text">
+      <h2>백반증은 어떤 병인가</h2>
+      <p>백반증은 피부색을 만드는 멜라닌 세포가 없어지면서 흰 반점이 생기는 병입니다. 아프거나 가렵지는 않지만 반점이 넓어지거나 새로 생길 수 있어 경과를 지켜보아야 합니다.</p>
+      <p>흰 반점이 모두 백반증은 아닙니다. 태어날 때부터 있는 탈색모반이나 다른 피부병이 지나간 자리에 남은 저색소처럼 비슷해 보이는 병이 있고, 병마다 치료와 경과가 다릅니다. 그래서 치료보다 진단이 먼저입니다.</p>
+      <p class="q">치료는 일찍 시작할수록 반응이 좋은 편입니다. 반점이 생긴 지 오래되지 않았다면 미루지 말고 진료를 받으시기 바랍니다.</p>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>둘</b><span>백반증 클리닉</span></p></div>
+    <div class="text">
+      <h2>소솜의 백반증 진료</h2>
+      <ul class="items">
+        <li><h3>먼저 정확히 구분합니다</h3><p>백반증이 맞는지, 몸 한쪽에만 생기는 분절형인지 양쪽에 생기는 비분절형인지, 지금 번지는 중인지를 먼저 봅니다. 그에 따라 치료 방법과 기간이 달라집니다.</p></li>
+        <li><h3>꾸준히 다니실 수 있게 계획합니다</h3><p class="q">광선치료는 일주일에 두세 번씩 몇 달 이상 받아야 합니다. 다니실 수 있는 요일과 시간을 먼저 여쭙고 치료 계획을 세웁니다.</p></li>
+        <li><h3>생활 속 악화 요인을 함께 찾습니다</h3><p>반복해서 쓸리거나 상처가 나는 자리에 반점이 번질 수 있습니다. 옷과 장신구, 무심코 하는 습관을 함께 점검합니다.</p></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>셋</b><span>백반증 클리닉</span></p></div>
+    <div class="text">
+      <h2>치료 방법</h2>
+      <ul class="items">
+        <li><h3>엑시머 레이저</h3><p>반점이 있는 자리에만 308nm 자외선을 쬐는 치료입니다. 얼굴과 목처럼 범위가 넓지 않은 반점에 씁니다.</p></li>
+        <li><h3>단파장 자외선 B 광선치료</h3><p>반점이 온몸에 넓게 퍼진 경우에 전신 광선치료기 안에서 311nm 자외선을 쬐는 치료입니다.</p></li>
+        <li><h3>손·발 광선치료</h3><p>손과 발에 생긴 반점은 부분 광선치료기로 치료합니다.</p></li>
+        <li><h3>바르는 약과 먹는 약</h3><p>반점이 빠르게 번지는 시기에는 약을 함께 씁니다. 약의 종류와 기간은 진료 후에 정합니다.</p></li>
+        <li><h3>수술이 더 나은 경우</h3><p class="q">오래 변화가 없는 반점에는 피부 이식이 더 나을 수 있습니다. 그런 경우에는 수술하는 병원을 안내해 드립니다.</p></li>
+      </ul>
+      <div class="caution">
+        <h3>치료 뒤에 생길 수 있는 일과 주의하실 점</h3>
+        <ul class="q">
+          <li>치료한 자리가 붉어지거나 화끈거릴 수 있고, 드물게 물집이 생길 수 있습니다. 불편이 하루 넘게 이어지면 다음 치료 전에 알려 주십시오.</li>
+          <li>치료 기간에는 자외선 차단제를 바르고, 반점 부위를 긁거나 세게 문지르지 않습니다.</li>
+          <li>색이 돌아오는 속도와 정도는 부위와 사람에 따라 다릅니다. 손끝과 발끝은 다른 부위보다 느린 편입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>넷</b><span>백반증 클리닉</span></p></div>
+    <div class="text">
+      <h2>백반증 연구</h2>
+      <p>김협 원장은 전공의 시절 백반증 병변의 최소 광독량을 연구해 대한피부과학회지에 발표했습니다(2004). 소솜피부과를 연 뒤에는 분절형 백반증 환자 159명의 병합치료 결과를 분석한 연구(미국피부과학회지, 2015)를 비롯해 백반증과 백반증처럼 보이는 저색소 질환에 관한 국제 학술지 논문 네 편에 공저자로 참여했습니다.</p>
+      <a class="more" href="#about:papers">논문 목록 보기</a>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>다섯</b><span>백반증 클리닉</span></p></div>
+    <div class="text">
+      <h2>건선 진료</h2>
+      <p class="q">소솜피부과는 개원 때부터 건선도 함께 진료해 왔습니다. 엑시머 레이저와 광선치료를 백반증과 같은 장비로 합니다. 건선은 좋아졌다 나빠지기를 되풀이하는 병이어서, 오래 써도 부담이 적은 치료를 고르고 생활 관리를 함께 안내합니다.</p>
+      <p class="memo"><b>검토 메모</b>건선을 새 홈페이지에 어느 정도로 실을지는 원장님 결정이 필요합니다.</p>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>여섯</b><span>백반증 클리닉</span></p></div>
+    <div class="text">
+      <h2>자주 묻는 질문</h2>
+      <dl class="qa">
+        <div><dt>얼마나 다녀야 하나요?</dt><dd class="q">광선치료는 보통 일주일에 두세 번 받습니다. 색이 돌아오기 시작하는 데 몇 달이 걸리는 경우가 많고, 전체 기간은 반점의 위치와 넓이에 따라 다릅니다. 첫 진료 때 예상 기간을 말씀드립니다.</dd></div>
+        <div><dt>건강보험이 적용되나요?</dt><dd class="q">백반증의 엑시머 레이저 치료와 광선치료는 건강보험이 적용됩니다. 본인 부담금은 진료 때 안내해 드립니다.</dd></div>
+        <div><dt>토요일에도 치료받을 수 있나요?</dt><dd>토요일에는 처음 오시는 분의 진료를 받지 않습니다. 첫 진료를 평일에 받으신 뒤에는 토요일에도 치료를 예약하실 수 있습니다.</dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <div class="wrap"><nav class="turn" aria-label="쪽 넘기기">
+    <a href="#about"><span>앞 쪽</span>소솜 이야기</a>
+    <a class="next" href="#contour"><span>다음 쪽</span>안면윤곽 클리닉</a>
+  </nav></div>
+</div>
+
+<!-- ───────── 넷째 쪽 · 안면윤곽 클리닉 ───────── -->
+<div class="page" id="contour" data-title="안면윤곽 클리닉" hidden>
+  <div class="wrap"><div class="head">
+    <div class="spine">
+      <p class="spine-t">안면윤곽 클리닉<small>넷째 쪽</small></p>
+      <span class="seal" aria-hidden="true">소<br>솜</span>
+    </div>
+    <div>
+      <h1 tabindex="-1">얼굴의 인상은<br>근육이 만듭니다.</h1>
+      <p class="lead">지나치게 힘이 들어간 근육은 힘을 덜어 주고, 꺼진 곳은 천천히 채웁니다. 얼굴형을 바꾸는 것이 아니라 본래의 윤곽과 편안한 인상을 되찾는 것을 목표로 합니다.</p>
+      <ol class="toc-s" aria-label="이 쪽에서 다루는 시술">
+        <li><a href="#contour:skinbotox"><span class="t">스킨보톡스</span><span class="dots" aria-hidden="true"></span><span class="folio">둘</span></a></li>
+        <li><a href="#contour:sculptra"><span class="t">스컬트라</span><span class="dots" aria-hidden="true"></span><span class="folio">셋</span></a></li>
+        <li><a href="#contour:skinjet"><span class="t">스킨젯</span><span class="dots" aria-hidden="true"></span><span class="folio">넷</span></a></li>
+      </ol>
+    </div>
+  </div></div>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>하나</b><span>안면윤곽 클리닉</span></p></div>
+    <div class="text">
+      <h2>얼굴을 보는 방법</h2>
+      <p>김협 원장은 얼굴을 텐트에 견주어 설명합니다. 피부가 천이라면 근육은 천을 받치는 폴대입니다. 자주 쓰는 근육은 점점 강해져 주름과 각을 만들고, 쓰지 않는 근육은 힘을 잃어 그 위의 피부가 내려앉습니다.</p>
+      <p>그래서 강해진 근육은 힘을 덜고, 약해진 근육은 다시 쓰이게 하는 것을 치료의 원칙으로 삼습니다. 한 곳만 치료하면 이웃한 근육이 대신 힘을 쓰게 되므로, 얼굴 전체를 함께 봅니다.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 400 208" role="img" aria-label="텐트 그림. 천은 피부, 폴대는 근육을 뜻합니다.">
+          <g fill="none" stroke="#17233B" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 188H388" stroke-width="1"/>
+            <path d="M128 188V56M272 188V56" stroke-width="2"/>
+            <path d="M36 188L128 56Q200 74 272 56L364 188" stroke-width="1.25"/>
+            <path d="M128 56L100 188M272 56L300 188" stroke-width=".75" stroke-dasharray="2 5"/>
+            <path d="M36 188l-10 7M364 188l10 7" stroke-width="1.25"/>
+            <path d="M200 40V62M136 122H152" stroke-width=".75"/>
+          </g>
+          <g font-size="19" fill="#17233B">
+            <text x="200" y="30" text-anchor="middle">천은 피부</text>
+            <text x="158" y="129">폴대는 근육</text>
+          </g>
+        </svg>
+        <figcaption>그림. 천이 반듯하려면 폴대가 바로 서야 합니다. 김협 원장이 진료실에서 쓰는 설명입니다.</figcaption>
+      </figure>
+      <p>김협 원장은 <span class="q">2000년대 초부터</span> 보툴리눔 톡신으로 얼굴 윤곽을 다뤄 왔고, 2017년 대한피부과의사회 학술대회에서 그 방법을 강연했습니다.</p>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="skinbotox"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>둘</b><span>안면윤곽 클리닉</span></p></div>
+    <div class="text">
+      <h2><span class="q">스킨보톡스</span></h2>
+      <p class="sub">보툴리눔 톡신을 피부층에 얕게 놓는 주사</p>
+      <p>보툴리눔 톡신을 근육 깊이 놓지 않고 피부층에 얕게, 얼굴 전체에 나누어 놓는 주사입니다. 근육을 멈추게 하지는 않고, 지나친 긴장을 절반쯤 덜어 내는 것을 목표로 합니다.</p>
+      <p>그래서 표정은 그대로 지을 수 있고, 자연스러운 표정을 위한 잔주름은 남습니다. 서로 이어져 움직이는 부위를 함께 살펴 고르게 놓습니다.</p>
+      <p class="use">변화는 시술 1~2주 뒤부터 나타나며, 유지되는 기간은 사람마다 다릅니다. <span class="q">시술 간격과 횟수는 원장님 확인 후 적습니다.</span></p>
+      <div class="caution">
+        <h3>생길 수 있는 부작용과 주의하실 점</h3>
+        <ul class="q">
+          <li>주사 자리에 멍, 붓기, 뻐근함이 며칠 있을 수 있습니다.</li>
+          <li>드물게 표정이 한동안 어색하거나 좌우가 달라 보일 수 있고, 대부분 시간이 지나면 돌아옵니다.</li>
+          <li>임신 중이거나 수유 중인 분, 신경과 근육에 병이 있는 분은 시술하지 않습니다.</li>
+          <li>되풀이해 맞으면 드물게 효과가 줄어드는 경우가 있어, 용량과 간격을 진료 후에 정합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="sculptra"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>셋</b><span>안면윤곽 클리닉</span></p></div>
+    <div class="text">
+      <h2>스컬트라</h2>
+      <p class="sub">콜라겐 생성을 돕는 PLLA 성분 주사</p>
+      <p>스컬트라는 PLLA(폴리-L-락틱산) 성분의 주사입니다. 피부 속에서 콜라겐이 만들어지도록 자극해, 꺼진 볼과 관자놀이의 볼륨이 서서히 차오르는 것을 목표로 합니다.</p>
+      <p>맞은 날 바로 달라지지 않고 몇 달에 걸쳐 조금씩 변합니다. 그래서 한 번에 많이 넣지 않고 경과를 보면서 나누어 시술합니다.</p>
+      <p>김협 원장은 2017년 대한피부과의사회 학술대회에서 보툴리눔 톡신과 PLLA를 함께 쓰는 안면윤곽 치료를 강연했습니다.</p>
+      <div class="caution">
+        <h3>생길 수 있는 부작용과 주의하실 점</h3>
+        <ul class="q">
+          <li>주사 자리에 멍, 붓기, 누르면 아픈 느낌이 며칠 있을 수 있습니다.</li>
+          <li>드물게 피부 속에 작은 멍울이 만져질 수 있습니다. 시술 뒤 며칠 동안은 안내해 드린 방법대로 마사지를 해 주셔야 합니다.</li>
+          <li>변화가 나타나는 시기와 정도는 사람마다 다릅니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="skinjet"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>넷</b><span>안면윤곽 클리닉</span></p></div>
+    <div class="text">
+      <h2>스킨젯</h2>
+      <p class="sub">바늘 없이 공기 압력으로 넣는 분사식 주사</p>
+      <p>스킨젯은 바늘 없이 공기 압력으로 약물을 가늘게 분사해 피부 속에 넣는 분사식 주사기입니다(2등급 의료기기). <span class="q">피부결과 탄력을 관리하는 약물을 얼굴 전체에 고르게 넣는 데 씁니다.</span></p>
+      <p>바늘 주사가 부담스러운 분께 하나의 선택지가 됩니다. 어떤 약물을 얼마나 넣을지는 피부 상태를 본 뒤에 정합니다.</p>
+      <p class="q">김협 원장은 2026년 8월 일본미용피부과학회 세미나에서 이 방식에 대해 발표했습니다.</p>
+      <div class="caution">
+        <h3>생길 수 있는 부작용과 주의하실 점</h3>
+        <ul class="q">
+          <li>분사한 자리가 붉어지거나 도드라져 보일 수 있고, 보통 하루 이틀 안에 가라앉습니다.</li>
+          <li>멍이 들 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>다섯</b><span>안면윤곽 클리닉</span></p></div>
+    <div class="text">
+      <h2>진료 순서</h2>
+      <ol class="years">
+        <li><b>상담</b><span class="q">얼굴 전체의 근육 쓰임과 좌우 차이, 표정 습관과 씹는 습관을 먼저 봅니다.</span></li>
+        <li><b>계획</b><span>어디의 힘을 덜고 어디를 채울지, 몇 번에 나누어 할지를 함께 정합니다. 필요하지 않은 시술은 권하지 않습니다.</span></li>
+        <li><b>시술</b><span>기대할 수 있는 변화와 생길 수 있는 부작용을 설명한 뒤에 시술합니다.</span></li>
+        <li><b>경과 확인</b><span>다음 진료 때 변화를 확인하고 계획을 고칩니다.</span></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>여섯</b><span>안면윤곽 클리닉</span></p></div>
+    <div class="text">
+      <h2>자주 묻는 질문</h2>
+      <dl class="qa">
+        <div><dt>표정이 어색해지지 않나요?</dt><dd>근육을 멈추게 하지 않고 긴장만 덜어 내는 것을 목표로 하므로 표정은 지을 수 있습니다. 다만 시술 초기에는 한동안 어색하게 느껴질 수 있습니다.</dd></div>
+        <div><dt>한 번 맞으면 계속 맞아야 하나요?</dt><dd>변화는 시간이 지나면 줄어듭니다. 다시 맞을지, 언제 맞을지는 경과를 보고 함께 정합니다.</dd></div>
+        <div><dt>필러도 하나요?</dt><dd class="q">필러와 그 밖의 시술은 진료 후 필요한 경우에 함께 말씀드립니다.</dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <div class="wrap"><nav class="turn" aria-label="쪽 넘기기">
+    <a href="#vitiligo"><span>앞 쪽</span>백반증 클리닉</a>
+    <a class="next" href="#skin"><span>다음 쪽</span>피부 클리닉</a>
+  </nav></div>
+</div>
+
+<!-- ───────── 다섯째 쪽 · 피부 클리닉 ───────── -->
+<div class="page" id="skin" data-title="피부 클리닉" hidden>
+  <div class="wrap"><div class="head">
+    <div class="spine">
+      <p class="spine-t">피부 클리닉<small>다섯째 쪽</small></p>
+      <span class="seal" aria-hidden="true">소<br>솜</span>
+    </div>
+    <div>
+      <h1 tabindex="-1">피부 타입과 생활을<br>함께 봅니다.</h1>
+      <p class="lead">리프팅, 모공, 기미·색소, 안면홍조를 진료합니다. 같은 고민이라도 피부 타입과 생활에 따라 치료가 달라지므로, 쓰시는 화장품과 생활 습관을 함께 여쭙습니다.</p>
+      <ol class="toc-s" aria-label="이 쪽에서 다루는 진료">
+        <li><a href="#skin:lifting"><span class="t">리프팅</span><span class="dots" aria-hidden="true"></span><span class="folio">둘</span></a></li>
+        <li><a href="#skin:pore"><span class="t">모공</span><span class="dots" aria-hidden="true"></span><span class="folio">셋</span></a></li>
+        <li><a href="#skin:pigment"><span class="t">기미·색소</span><span class="dots" aria-hidden="true"></span><span class="folio">넷</span></a></li>
+        <li><a href="#skin:redness"><span class="t">안면홍조</span><span class="dots" aria-hidden="true"></span><span class="folio">다섯</span></a></li>
+      </ol>
+    </div>
+  </div></div>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>하나</b><span>피부 클리닉</span></p></div>
+    <div class="text">
+      <h2>피부를 보는 방법</h2>
+      <ul class="items">
+        <li><h3>피부 타입에 맞추어 계획합니다</h3><p>같은 장비라도 피부 두께와 민감한 정도에 따라 세기와 간격을 달리합니다.</p></li>
+        <li><h3>쓰시는 화장품을 함께 봅니다</h3><p>피부에 맞지 않는 화장품이 문제를 키우는 경우가 많습니다. 지금 쓰시는 제품을 여쭙고, 줄일 것과 바꿀 것을 말씀드립니다.</p></li>
+        <li><h3>먹는 것과 생활 습관을 여쭙습니다</h3><p>잠, 음식, 자외선, 스트레스가 피부에 그대로 드러납니다. 치료와 함께 바꾸실 수 있는 습관을 안내합니다.</p></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="lifting"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>둘</b><span>피부 클리닉</span></p></div>
+    <div class="text">
+      <h2>리프팅</h2>
+      <p>탄력이 떨어지는 까닭은 하나가 아닙니다. 피부가 얇아지기도 하고, 그 아래 지방과 근육이 달라지기도 합니다. 어느 층의 문제인지 먼저 보고 그에 맞는 장비를 고릅니다.</p>
+      <p>정해 둔 횟수를 채우기보다 필요한 부위에 필요한 만큼 시술합니다. <span class="q">통증을 줄이는 방법은 여러 가지가 있고, 수면마취를 먼저 권하지는 않습니다.</span></p>
+      <p class="use q">쓰는 장비는 고주파(써마지 FLX, 올타이트), 초음파(울쎄라), 마이크로웨이브(온다)입니다. 리프팅은 배준열 원장이 진료합니다.</p>
+      <div class="caution">
+        <h3>생길 수 있는 부작용과 주의하실 점</h3>
+        <ul class="q">
+          <li>시술 중 열감과 통증이 있고, 시술 뒤 붉어짐과 붓기가 며칠 있을 수 있습니다.</li>
+          <li>드물게 화상, 물집, 한동안 감각이 둔해지는 일이 생길 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="pore"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>셋</b><span>피부 클리닉</span></p></div>
+    <div class="text">
+      <h2>모공</h2>
+      <p>모공은 피지가 많을 때, 피부 탄력이 떨어질 때, 잘못된 관리로 자극이 쌓일 때 넓어 보입니다. 원인이 다르면 치료도 달라집니다.</p>
+      <p>모공은 한 번에 줄어들지 않습니다. 피지와 각질을 줄이고 탄력을 되찾는 치료를 몇 차례에 나누어 합니다.</p>
+      <p class="use q">치료에는 미세박피 레이저, 광역동 치료(PDT), 각질과 피지 관리, 스킨젯을 씁니다.</p>
+      <div class="caution">
+        <h3>생길 수 있는 부작용과 주의하실 점</h3>
+        <ul class="q">
+          <li>시술 뒤 붉어짐과 각질이 며칠 있을 수 있고, 한동안 색이 짙어질 수 있습니다.</li>
+          <li>시술 뒤에는 보습과 자외선 차단을 평소보다 꼼꼼히 합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="pigment"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>넷</b><span>피부 클리닉</span></p></div>
+    <div class="text">
+      <h2>기미·색소</h2>
+      <p>기미는 색소만의 문제가 아닌 경우가 많습니다. 기미 아래 혈관이 늘어나 있거나 피부 장벽이 약해져 있으면 레이저만으로는 다시 짙어지기 쉽습니다. 그래서 색소와 혈관, 피부 상태를 함께 보고 치료 순서를 정합니다.</p>
+      <p>기미는 다시 생기기 쉽습니다. 자외선을 막고 피부 자극을 줄이는 생활이 치료의 절반입니다.</p>
+      <p class="use q">치료에는 레이저 토닝, BBL, 미세박피 레이저, 비타민 침투 관리를 씁니다.</p>
+      <div class="caution">
+        <h3>생길 수 있는 부작용과 주의하실 점</h3>
+        <ul class="q">
+          <li>치료 뒤 한동안 색이 더 짙어 보일 수 있습니다.</li>
+          <li>레이저 토닝을 지나치게 되풀이하면 점 모양의 흰 반점이 생길 수 있어, 횟수와 간격을 조절합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="redness"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>다섯</b><span>피부 클리닉</span></p></div>
+    <div class="text">
+      <h2>안면홍조</h2>
+      <p>홍조에는 늘어난 혈관, 피부의 염증, 약해진 피부 장벽이 함께 얽혀 있습니다. 혈관을 치료하면서 염증을 가라앉히고 장벽을 회복시키는 치료를 같이 합니다.</p>
+      <p>스테로이드 연고를 오래 바르면 혈관이 늘어날 수 있습니다. 자외선, 뜨겁거나 찬 환경, 자극적인 음식과 술도 홍조를 키웁니다. 무엇이 홍조를 키우는지 함께 찾습니다.</p>
+      <p class="use q">치료에는 혈관 레이저(브이빔), BBL, 염증을 가라앉히는 광역동 치료, 장벽 회복을 돕는 초음파 관리(LDM)를 씁니다.</p>
+      <div class="caution">
+        <h3>생길 수 있는 부작용과 주의하실 점</h3>
+        <ul class="q">
+          <li>혈관 레이저 뒤에 멍과 붓기가 며칠 있을 수 있습니다.</li>
+          <li>한동안 색이 짙어질 수 있어 자외선 차단이 필요합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="wrap"><nav class="turn" aria-label="쪽 넘기기">
+    <a href="#contour"><span>앞 쪽</span>안면윤곽 클리닉</a>
+    <a class="next" href="#visit"><span>다음 쪽</span>진료 안내</a>
+  </nav></div>
+</div>
+
+<!-- ───────── 여섯째 쪽 · 진료 안내 ───────── -->
+<div class="page" id="visit" data-title="진료 안내" hidden>
+  <div class="wrap"><div class="head">
+    <div class="spine">
+      <p class="spine-t">진료 안내<small>여섯째 쪽</small></p>
+      <span class="seal" aria-hidden="true">소<br>솜</span>
+    </div>
+    <div>
+      <h1 tabindex="-1">예약하고 오시면<br>기다리지 않습니다.</h1>
+      <p class="lead">소솜피부과는 예약제로 진료합니다. 전화로 예약해 주십시오.</p>
+      <p class="actions">
+        <a class="btn solid" href="tel:024203234">전화 예약 02-420-3234</a>
+        <a class="btn" href="https://pf.kakao.com/_wPaKxd" rel="noopener">카카오톡 채널</a>
+      </p>
+    </div>
+  </div></div>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>하나</b><span>진료 안내</span></p></div>
+    <div class="text">
+      <h2>진료 시간</h2>
+      <table>
+        <tr><th scope="row">월 · 화 · 수 · 금</th><td>오전 9시 30분 ~ 오후 6시 30분</td></tr>
+        <tr><th scope="row">목요일</th><td>휴진<small>공휴일이 있는 주에는 오후 2시 ~ 6시에 진료합니다.</small></td></tr>
+        <tr><th scope="row">토요일</th><td>오전 9시 30분 ~ 오후 3시<small>토요일에는 처음 오시는 분의 진료를 받지 않습니다.</small></td></tr>
+        <tr><th scope="row">점심시간</th><td>오후 1시 ~ 2시</td></tr>
+        <tr><th scope="row">일요일 · 공휴일</th><td>휴진</td></tr>
+        <tr><th scope="row">접수 마감</th><td class="q">평일 오후 6시 10분, 토요일 오후 2시 40분</td></tr>
+      </table>
+    </div>
+  </div></section>
+
+  <section class="sec wrap"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>둘</b><span>진료 안내</span></p></div>
+    <div class="text">
+      <h2>처음 오시는 분께</h2>
+      <p>첫 진료는 평일로 예약해 주십시오. 지금 쓰고 계신 약과 화장품, 다른 의료기관에서 받은 치료 기록이 있으면 가져오시면 도움이 됩니다.</p>
+      <p class="q">첫 진료 예약은 대기 기간이 길 수 있습니다. 예약하실 때 가장 빠른 날짜를 안내해 드립니다.</p>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="directions"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>셋</b><span>진료 안내</span></p></div>
+    <div class="text">
+      <h2>오시는 길</h2>
+      <figure class="plate p-wide">지도 자리 · 카카오맵 또는 네이버 지도를 넣습니다</figure>
+      <table>
+        <tr><th scope="row">주소</th><td>서울 송파구 올림픽로 289 잠실시그마타워 4층</td></tr>
+        <tr><th scope="row">지하철</th><td>2호선 잠실역 8번 출구에서 정면으로 100m<small>8호선 잠실역 9번 출구에서 오른쪽으로 100m</small></td></tr>
+        <tr><th scope="row">주차</th><td>잠실시그마타워 주차장, 1시간 등록<small>진입로가 좁아 대중교통을 권합니다.</small></td></tr>
+        <tr><th scope="row">전화</th><td><a href="tel:024203234">02-420-3234</a></td></tr>
+      </table>
+      <p class="sub">2026년 2월에 잠실새내 트리지움 상가에서 지금 자리로 옮겼습니다. 내비게이션이 예전 주소로 안내하는 경우가 있으니 ‘잠실시그마타워’로 검색해 주십시오.</p>
+    </div>
+  </div></section>
+
+  <section class="sec wrap item" id="fees"><div class="leaf">
+    <div class="margin"><p class="mark" aria-hidden="true"><b>넷</b><span>진료 안내</span></p></div>
+    <div class="text">
+      <h2>비급여 진료비 안내</h2>
+      <table class="fees">
+        <thead><tr><th scope="col">구분</th><th scope="col">항목</th><th scope="col">금액</th></tr></thead>
+        <tbody>
+          <tr><td>안면윤곽</td><td>스킨보톡스 1회</td><td class="q">확인 후 기재</td></tr>
+          <tr><td>안면윤곽</td><td>스컬트라 1병</td><td class="q">확인 후 기재</td></tr>
+          <tr><td>안면윤곽</td><td>스킨젯 1회</td><td class="q">확인 후 기재</td></tr>
+          <tr><td>리프팅</td><td>장비별 1회</td><td class="q">확인 후 기재</td></tr>
+          <tr><td>모공 · 기미색소 · 안면홍조</td><td>치료별 1회</td><td class="q">확인 후 기재</td></tr>
+          <tr><td>제증명</td><td>진단서, 진료확인서 등</td><td class="q">확인 후 기재</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">최종 변경일 <span class="q">확인 후 기재</span></p>
+      <p class="memo"><b>검토 메모</b>금액은 원장님께 지금 기준의 표를 받아 채웁니다. 이 표는 법으로 홈페이지에 싣게 되어 있습니다.</p>
+    </div>
+  </div></section>
+
+  <div class="wrap"><nav class="turn" aria-label="쪽 넘기기">
+    <a href="#skin"><span>앞 쪽</span>피부 클리닉</a>
+    <a class="next" href="#home"><span>첫 쪽으로</span>소솜피부과</a>
+  </nav></div>
+</div>
+
+</main>
+
+<footer class="colophon"><div class="wrap">
+  <div>
+    <h2>소솜피부과의원</h2>
+    <p class="motto">나의 인생 피부과</p>
+  </div>
+  <dl>
+    <div><dt>주소</dt><dd>서울 송파구 올림픽로 289 잠실시그마타워 4층</dd></div>
+    <div><dt>전화</dt><dd><a href="tel:024203234">02-420-3234</a></dd></div>
+    <div><dt>진료 시간</dt><dd>월 · 화 · 수 · 금 오전 9시 30분 ~ 오후 6시 30분<br>토요일 오전 9시 30분 ~ 오후 3시<br>점심시간 오후 1시 ~ 2시<br>목 · 일 · 공휴일 휴진</dd></div>
+    <div><dt>대표자</dt><dd>김협</dd></div>
+    <div class="q"><dt>사업자등록번호</dt><dd>확인 후 기재</dd></div>
+  </dl>
+  <ul>
+    <li><a href="#visit:fees">비급여 진료비 안내</a></li>
+    <li><a href="#visit:directions">오시는 길</a></li>
+    <li><a href="https://pf.kakao.com/_wPaKxd" rel="noopener">카카오톡 채널</a></li>
+    <li><a href="https://blog.naver.com/js_sosom2" rel="noopener">네이버 블로그</a></li>
+    <li><span>개인정보처리방침</span></li>
+  </ul>
+</div></footer>
+
+<nav class="dock" aria-label="빠른 연결">
+  <a href="tel:024203234">전화 예약</a>
+  <a href="#visit:directions">오시는 길</a>
+</nav>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
+  var topBox=document.getElementById('top');
+  var menuBtn=document.getElementById('menu-btn');
+  var markBtn=document.getElementById('mark-btn');
+  var started=false;
+
+  /* 위에 붙어 있는 띠와 머리의 높이를 재서, 쪽 안의 자리로 갈 때 제목이 가려지지 않게 한다. */
+  function measure(){root.style.setProperty('--top-h',topBox.offsetHeight+'px');}
+  function closeMenu(){body.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false');}
+
+  /* 주소의 # 뒤 이름으로 쪽을 고른다. 예: #about, #visit:fees */
+  function show(){
+    var parts=(location.hash||'#home').slice(1).split(':');
+    var page=document.getElementById(parts[0]);
+    if(!page||!page.classList.contains('page')){page=document.getElementById('home');parts=['home'];}
+    pages.forEach(function(p){p.hidden=(p!==page);});
+    navLinks.forEach(function(a){
+      if(a.getAttribute('href')==='#'+page.id){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}
+    });
+    closeMenu();
+    document.title=(page.id==='home'?'소솜피부과':page.getAttribute('data-title')+' | 소솜피부과')+' (시안 1 · 책)';
+    measure();
+    var target=parts[1]?document.getElementById(parts[1]):null;
+    if(target&&page.contains(target)){
+      target.scrollIntoView();
+    }else{
+      window.scrollTo(0,0);
+      if(started){var h=page.querySelector('h1');if(h){h.focus({preventScroll:true});}}
+    }
+    started=true;
+  }
+  window.addEventListener('hashchange',show);
+  window.addEventListener('resize',measure);
+  show();
+
+  /* 지금 주소와 같은 연결을 다시 누르면 주소가 바뀌지 않으므로 직접 옮긴다. */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(a&&a.getAttribute('href')===location.hash){e.preventDefault();show();}
+  });
+
+  menuBtn.addEventListener('click',function(){
+    var open=body.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&body.classList.contains('menu-open')){closeMenu();menuBtn.focus();}
+  });
+
+  /* 점선 밑줄만 켜고 끈다. */
+  markBtn.addEventListener('click',function(){
+    var off=body.classList.toggle('marks-off');
+    markBtn.textContent=off?'확인 표시 켜기':'확인 표시 끄기';
+  });
+})();
+</script>
+</body>
+</html>
