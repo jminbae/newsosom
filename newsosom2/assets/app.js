@@ -30,7 +30,7 @@
     });
 
     var cleanBtn=document.getElementById('clean-btn');
-    cleanBtn.addEventListener('click',function(){
+    if(cleanBtn)cleanBtn.addEventListener('click',function(){
       var on=document.body.classList.toggle('clean');
       cleanBtn.setAttribute('aria-pressed',on?'true':'false');
       cleanBtn.textContent=on?'확인 표시 켜기':'확인 표시 끄기';
