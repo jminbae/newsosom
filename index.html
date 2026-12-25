@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>소솜피부과 홈페이지 시안 다섯 가지</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Hahmlet:wght@400&family=IBM+Plex+Mono&family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FAF8F3; --ink:#1B2433; --muted:#68635B; --line:#DCD6CA;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.8 var(--sans);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,p,ol,ul,dl,dd,dt{margin:0}
+ol,ul{padding:0;list-style:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+.note{border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--muted)}
+.note .wrap{padding-top:10px;padding-bottom:10px}
+
+.head{padding:52px 0 44px}
+.head h1{font-size:29px;line-height:1.35;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.head .lead{margin-top:18px;max-width:36em;text-wrap:pretty}
+.how{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);max-width:36em;font-size:15px;color:var(--muted)}
+.how li{position:relative;padding-left:14px}
+.how li + li{margin-top:4px}
+.how li::before{content:'';position:absolute;left:0;top:.82em;width:5px;height:1px;background:var(--muted)}
+
+/* 칸 너비를 minmax(0,1fr)로 묶어, 견본 판의 가로세로 비율 때문에 칸이 화면보다 넓어지지 않게 합니다. */
+.list > li{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0 46px;border-top:1px solid var(--ink)}
+.info h2{display:flex;align-items:baseline;gap:14px;font-size:25px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.info h2 span{font-size:14px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.info .one{margin-top:12px;max-width:30em;text-wrap:pretty}
+.info dl{margin-top:20px;border-top:1px solid var(--line);font-size:15px}
+.info dl div{display:grid;grid-template-columns:4.6em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--muted)}
+.open{display:inline-block;margin-top:22px;padding:11px 20px;min-height:44px;border:1px solid var(--ink);text-decoration:none;font-weight:500}
+.open:hover{background:var(--ink);color:var(--bg)}
+
+/* 견본 판: 시안마다 실제로 쓰는 바탕색과 글꼴, 첫 화면 제목을 그대로 보여 줍니다. */
+.plate{display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;aspect-ratio:16/10;padding:8% 8% 7%;text-decoration:none;border:1px solid var(--line)}
+.plate .h{text-wrap:balance}
+
+.p1{background:#F4EFE4;color:#17233B;font-family:'MaruBuri','Noto Serif KR','Nanum Myeongjo','Batang',serif}
+.p1 .h{font-size:clamp(23px,3.1vw,36px);line-height:1.42}
+.p1 .v{position:absolute;right:8%;top:13%;writing-mode:vertical-rl;font-size:12.5px;letter-spacing:.2em;color:#6B655C}
+.p1 .seal{align-self:flex-start;width:26px;padding:5px 0 4px;background:#9E3B2B;color:#F4EFE4;font-size:11.5px;line-height:1.2;text-align:center}
+
+.p2{background:#F2F0EA;color:#0F1E36;font-family:'IBM Plex Sans KR',var(--sans)}
+.p2 .k,.p2 dt{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:11.5px;color:#5C5F66}
+.p2 .h{margin-top:8px;font-size:clamp(16px,1.95vw,22px);font-weight:500;line-height:1.55;max-width:19em}
+.p2 dl{border-top:1px solid #0F1E36;font-size:12.5px;line-height:1.5}
+.p2 dl div{display:grid;grid-template-columns:5em 1fr;gap:10px;padding:5px 0;border-bottom:1px solid #CFCBC2}
+
+.p3{background:#F7F5F0;color:#132037;font-family:var(--sans)}
+.p3 .h{font-size:clamp(21px,2.8vw,33px);font-weight:300;line-height:1.4;letter-spacing:-.02em}
+.p3 svg{display:block;width:60%;height:auto;align-self:flex-end}
+
+.p4{background:#F6F0E4;color:#1B2A44;font-family:'Gowun Batang','Noto Serif KR','Batang',serif}
+.p4 .h{font-size:clamp(18px,2.3vw,26px);line-height:1.75;max-width:14em}
+.p4 .s{align-self:flex-end;font-size:13px}
+
+.p5{background:#101C33;color:#F4EFE5;border-color:#101C33;font-family:'Hahmlet','Noto Serif KR','Batang',serif}
+.p5 .h{font-size:clamp(23px,3.1vw,36px);line-height:1.45}
+.p5 .k{font-family:var(--sans);font-size:12.5px;color:#B9B3A6}
+
+.foot{border-top:1px solid var(--ink);padding:26px 0 64px;font-size:14px;color:var(--muted)}
+.foot p{max-width:40em}
+.foot p + p{margin-top:6px}
+
+@media (min-width:900px){
+  .wrap{padding:0 40px}
+  .head{padding:84px 0 64px}
+  .head h1{font-size:40px}
+  .list > li{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:56px;padding:36px 0 68px;align-items:start}
+  .info h2{font-size:29px}
+  .info{padding-top:4px}
+}
+</style>
+</head>
+<body>
+
+<div class="note"><div class="wrap">검토용 시안입니다. 실제 홈페이지가 아니며, 원장님 확인이 끝나지 않은 내용이 들어 있습니다.</div></div>
+
+<main class="wrap">
+  <header class="head">
+    <h1>소솜피부과 홈페이지 시안 다섯 가지</h1>
+    <p class="lead">같은 내용을 다섯 가지 모습으로 만들었습니다. 여섯 쪽에 담긴 사실은 모두 같고, 글꼴과 배치, 첫 화면, 말투가 서로 다릅니다. 휴대폰과 컴퓨터에서 모두 열어 보시고 하나를 골라 주십시오. 두 시안의 좋은 점을 섞어도 됩니다.</p>
+    <ul class="how">
+      <li>점선 밑줄이 그어진 곳은 원장님 확인이 필요한 내용입니다.</li>
+      <li>사진은 아직 받지 않아 자리만 비워 두었습니다.</li>
+      <li>시안 맨 위의 「다섯 시안 목록」을 누르면 이 화면으로 돌아옵니다.</li>
+    </ul>
+  </header>
+
+  <ol class="list">
+    <li>
+      <a class="plate p1" href="newsosom1/index.html" tabindex="-1" aria-hidden="true">
+        <span class="v">나의 인생 피부과</span>
+        <span class="h">한 분의 피부를<br>오래 봅니다.</span>
+        <span class="seal">소<br>솜</span>
+      </a>
+      <div class="info">
+        <h2><span>1</span>책</h2>
+        <p class="one">잘 만든 책 한 권처럼 읽히는 시안입니다. 넓은 여백과 명조 제목, 장 번호가 글을 차분하게 이끕니다.</p>
+        <dl>
+          <div><dt>글꼴</dt><dd>마루 부리(명조)와 프리텐다드(고딕)</dd></div>
+          <div><dt>첫 화면</dt><dd>큰 명조 제목과 세로쓰기 한 줄, 세로로 긴 사진</dd></div>
+          <div><dt>말투</dt><dd>담담한 글말</dd></div>
+        </dl>
+        <a class="open" href="newsosom1/index.html">시안 1 열어 보기</a>
+      </div>
+    </li>
+
+    <li>
+      <a class="plate p2" href="newsosom2/index.html" tabindex="-1" aria-hidden="true">
+        <span>
+          <span class="k">소솜피부과의원 · 2008–</span>
+          <span class="h" style="display:block">2008년부터 잠실에서 백반증과 얼굴, 피부를 진료하고 있습니다.</span>
+        </span>
+        <dl>
+          <div><dt>개원</dt><dd>2008년 5월</dd></div>
+          <div><dt>위치</dt><dd>잠실시그마타워 4층</dd></div>
+        </dl>
+      </a>
+      <div class="info">
+        <h2><span>2</span>기록</h2>
+        <p class="one">진료 기록이나 학술지처럼 정확해 보이는 시안입니다. 사진보다 표와 연도, 논문 목록이 앞에 나옵니다.</p>
+        <dl>
+          <div><dt>글꼴</dt><dd>IBM 플렉스 산스와 고정폭 숫자</dd></div>
+          <div><dt>첫 화면</dt><dd>사진 없이 제목과 요약, 기본 정보 표</dd></div>
+          <div><dt>말투</dt><dd>짧고 건조하게, 사실만</dd></div>
+        </dl>
+        <a class="open" href="newsosom2/index.html">시안 2 열어 보기</a>
+      </div>
+    </li>
+
+    <li>
+      <a class="plate p3" href="newsosom3/index.html" tabindex="-1" aria-hidden="true">
+        <span class="h">보이는 것보다<br>그 아래를 먼저 봅니다.</span>
+        <svg viewBox="0 0 280 110" fill="none" stroke="#132037" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 100H274" stroke-width="1"/>
+          <path d="M28 100L98 22Q140 34 182 22L252 100" stroke-width="1.2"/>
+          <path d="M98 100V22" stroke="#B4553A" stroke-width="2"/>
+          <path d="M182 100V22" stroke-width="2"/>
+        </svg>
+      </a>
+      <div class="info">
+        <h2><span>3</span>선</h2>
+        <p class="one">원장님의 텐트 설명을 선 그림으로 옮긴 시안입니다. 클리닉마다 직접 그린 그림 한 장이 설명을 이끕니다.</p>
+        <dl>
+          <div><dt>글꼴</dt><dd>프리텐다드 한 가지</dd></div>
+          <div><dt>첫 화면</dt><dd>큰 선 그림과 짧은 글</dd></div>
+          <div><dt>말투</dt><dd>진료실에서 그림을 그려 가며 설명하는 말</dd></div>
+        </dl>
+        <a class="open" href="newsosom3/index.html">시안 3 열어 보기</a>
+      </div>
+    </li>
+
+    <li>
+      <a class="plate p4" href="newsosom4/index.html" tabindex="-1" aria-hidden="true">
+        <span class="h">십 년, 이십 년 다니시는 분들께 지금도 배웁니다.</span>
+        <span class="s">소솜피부과 원장 김협</span>
+      </a>
+      <div class="info">
+        <h2><span>4</span>편지</h2>
+        <p class="one">원장님이 오시는 분께 직접 쓴 편지처럼 읽히는 시안입니다. 쪽 제목이 「백반증으로 오시는 분께」처럼 받는 분을 부릅니다.</p>
+        <dl>
+          <div><dt>글꼴</dt><dd>고운바탕(명조)과 프리텐다드(고딕)</dd></div>
+          <div><dt>첫 화면</dt><dd>사진 없이 편지의 첫 문단과 서명</dd></div>
+          <div><dt>말투</dt><dd>원장님이 직접 말하는 글. 원장님이 고쳐 쓰실 부분이 가장 많습니다.</dd></div>
+        </dl>
+        <a class="open" href="newsosom4/index.html">시안 4 열어 보기</a>
+      </div>
+    </li>
+
+    <li>
+      <a class="plate p5" href="newsosom5/index.html" tabindex="-1" aria-hidden="true">
+        <span class="h">평생 믿고 맡길 수 있는<br>내 인생 피부과</span>
+        <span class="k">2008년부터 잠실에서</span>
+      </a>
+      <div class="info">
+        <h2><span>5</span>남색</h2>
+        <p class="one">딥네이비 한 가지 색으로 만든 시안입니다. 쪽을 나누지 않고 긴 한 쪽에 모든 내용을 담았습니다.</p>
+        <dl>
+          <div><dt>글꼴</dt><dd>함렛(명조)과 프리텐다드(고딕)</dd></div>
+          <div><dt>첫 화면</dt><dd>남색 면을 가득 채운 표어 한 줄</dd></div>
+          <div><dt>말투</dt><dd>짧고 단정하게</dd></div>
+        </dl>
+        <a class="open" href="newsosom5/index.html">시안 5 열어 보기</a>
+      </div>
+    </li>
+  </ol>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>2026년 12월 25일에 만든 시안입니다.</p>
+  <p>검색에 나오지 않게 해 두었지만 주소를 아는 사람은 누구나 볼 수 있습니다. 원장님 확인 전의 내용이므로 다른 곳에 올리지 말아 주십시오.</p>
+</div></footer>
+
+</body>
+</html>
