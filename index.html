@@ -27,19 +27,12 @@ ol,ul{padding:0;list-style:none}
 .head{padding:52px 0 44px}
 .head h1{font-size:29px;line-height:1.35;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
 .head .lead{margin-top:18px;max-width:36em;text-wrap:pretty}
-.how{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);max-width:36em;font-size:15px;color:var(--muted)}
-.how li{position:relative;padding-left:14px}
-.how li + li{margin-top:4px}
-.how li::before{content:'';position:absolute;left:0;top:.82em;width:5px;height:1px;background:var(--muted)}
 
 /* 칸 너비를 minmax(0,1fr)로 묶어, 견본 판의 가로세로 비율 때문에 칸이 화면보다 넓어지지 않게 합니다. */
 .list > li{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0 46px;border-top:1px solid var(--ink)}
 .info h2{display:flex;align-items:baseline;gap:14px;font-size:25px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .info h2 span{font-size:14px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .info .one{margin-top:12px;max-width:30em;text-wrap:pretty}
-.info dl{margin-top:20px;border-top:1px solid var(--line);font-size:15px}
-.info dl div{display:grid;grid-template-columns:4.6em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.info dt{color:var(--muted)}
 .open{display:inline-block;margin-top:22px;padding:11px 20px;min-height:44px;border:1px solid var(--ink);text-decoration:none;font-weight:500}
 .open:hover{background:var(--ink);color:var(--bg)}
 
@@ -68,12 +61,7 @@ ol,ul{padding:0;list-style:none}
 <main class="wrap">
   <header class="head">
     <h1>소솜피부과 홈페이지 시안 다섯 가지</h1>
-    <p class="lead">같은 내용을 다섯 가지 모습으로 만들었습니다. 여섯 쪽에 담긴 사실은 모두 같고, 색과 글꼴, 사진을 쓰는 방식이 서로 다릅니다. 휴대폰과 컴퓨터에서 모두 열어 보시고, 마음에 드는 시안이나 구역을 골라 주십시오. 한 시안의 첫 화면과 다른 시안의 원장 소개를 섞어도 됩니다.</p>
-    <ul class="how">
-      <li>점선 밑줄이 그어진 곳은 원장님 확인이 필요한 내용입니다.</li>
-      <li>사진은 기존 홈페이지의 것을 임시로 넣었습니다. 새 사진을 받으면 바꿉니다.</li>
-      <li>시안 맨 위의 「다섯 시안 목록」을 누르면 이 화면으로 돌아옵니다.</li>
-    </ul>
+    <p class="lead">같은 내용을 다섯 가지 분위기로 만들었습니다. 사진은 임시로 넣은 것입니다.</p>
   </header>
 
   <ol class="list">
@@ -81,13 +69,8 @@ ol,ul{padding:0;list-style:none}
       <a class="plate" href="newsosom1/index.html" tabindex="-1" aria-hidden="true"><img src="thumbs/ns1.jpg" alt="" width="1440" height="900"></a>
       <div class="info">
         <h2><span>1</span>밤</h2>
-        <p class="one">깊은 남색 바탕에 아치 복도 사진을 첫 화면 가득 깔고, 명조 제목을 조용하게 얹은 시안입니다.</p>
-        <dl>
-          <div><dt>색</dt><dd>깊은 남색, 아이보리, 놋쇠색</dd></div>
-          <div><dt>글꼴</dt><dd>마루 부리(명조)와 프리텐다드</dd></div>
-          <div><dt>첫 화면</dt><dd>복도 사진 한 장이 화면 전체</dd></div>
-        </dl>
-        <a class="open" href="newsosom1/index.html">시안 1 열어 보기</a>
+        <p class="one">깊은 남색, 조용한 밤의 복도.</p>
+        <a class="open" href="newsosom1/index.html">열어 보기</a>
       </div>
     </li>
 
@@ -95,13 +78,8 @@ ol,ul{padding:0;list-style:none}
       <a class="plate" href="newsosom2/index.html" tabindex="-1" aria-hidden="true"><img src="thumbs/ns2.jpg" alt="" width="1440" height="900" loading="lazy"></a>
       <div class="info">
         <h2><span>2</span>돌</h2>
-        <p class="one">접수대의 바위 결 벽에서 가져온 밝은 석회색 시안입니다. 가는 고딕 글자와 넓은 여백, 반듯하게 놓은 큰 사진으로 다섯 가운데 가장 고요합니다.</p>
-        <dl>
-          <div><dt>색</dt><dd>석회색, 그레이지, 먹남색</dd></div>
-          <div><dt>글꼴</dt><dd>프리텐다드 한 가지를 가늘게</dd></div>
-          <div><dt>첫 화면</dt><dd>가는 큰 제목 아래 접수대 사진</dd></div>
-        </dl>
-        <a class="open" href="newsosom2/index.html">시안 2 열어 보기</a>
+        <p class="one">밝은 석회색, 가장 고요한 여백.</p>
+        <a class="open" href="newsosom2/index.html">열어 보기</a>
       </div>
     </li>
 
@@ -109,13 +87,8 @@ ol,ul{padding:0;list-style:none}
       <a class="plate" href="newsosom3/index.html" tabindex="-1" aria-hidden="true"><img src="thumbs/ns3.jpg" alt="" width="1440" height="900" loading="lazy"></a>
       <div class="info">
         <h2><span>3</span>원</h2>
-        <p class="one">병원 이름 「소솜」과 둥근 천장에서 가져온 원이 주제입니다. 사진을 원형 틀에 담고 짙은 밤색 글자를 썼습니다.</p>
-        <dl>
-          <div><dt>색</dt><dd>아이보리, 밤색, 놋쇠색</dd></div>
-          <div><dt>글꼴</dt><dd>함렛(명조)과 프리텐다드</dd></div>
-          <div><dt>첫 화면</dt><dd>큰 원 하나에 담긴 접수대 사진</dd></div>
-        </dl>
-        <a class="open" href="newsosom3/index.html">시안 3 열어 보기</a>
+        <p class="one">아이보리와 밤색, 둥글고 부드럽게.</p>
+        <a class="open" href="newsosom3/index.html">열어 보기</a>
       </div>
     </li>
 
@@ -123,13 +96,8 @@ ol,ul{padding:0;list-style:none}
       <a class="plate" href="newsosom4/index.html" tabindex="-1" aria-hidden="true"><img src="thumbs/ns4.jpg" alt="" width="1440" height="900" loading="lazy"></a>
       <div class="info">
         <h2><span>4</span>지면</h2>
-        <p class="one">잡지의 표지와 화보처럼 만든 시안입니다. 큰 영문 제호 「SOSOM」과 사진이 겹치고, 사진 설명과 큰 인용문이 이어집니다.</p>
-        <dl>
-          <div><dt>색</dt><dd>종이 아이보리, 남색, 웜그레이</dd></div>
-          <div><dt>글꼴</dt><dd>영문 세리프 제호와 명조 제목</dd></div>
-          <div><dt>첫 화면</dt><dd>제호 아래 겹쳐 놓인 복도 사진</dd></div>
-        </dl>
-        <a class="open" href="newsosom4/index.html">시안 4 열어 보기</a>
+        <p class="one">잡지 한 권을 넘기듯.</p>
+        <a class="open" href="newsosom4/index.html">열어 보기</a>
       </div>
     </li>
 
@@ -137,13 +105,8 @@ ol,ul{padding:0;list-style:none}
       <a class="plate" href="newsosom5/index.html" tabindex="-1" aria-hidden="true"><img src="thumbs/ns5.jpg" alt="" width="1440" height="900" loading="lazy"></a>
       <div class="info">
         <h2><span>5</span>아치</h2>
-        <p class="one">복도의 아치와 나무 문에서 가져온 짙은 호두나무색 시안입니다. 사진을 아치 모양 틀에 담아 묵직하고 따뜻합니다.</p>
-        <dl>
-          <div><dt>색</dt><dd>호두나무색, 아이보리, 놋쇠색</dd></div>
-          <div><dt>글꼴</dt><dd>명조 제목과 프리텐다드</dd></div>
-          <div><dt>첫 화면</dt><dd>아치 틀에 담긴 복도 사진</dd></div>
-        </dl>
-        <a class="open" href="newsosom5/index.html">시안 5 열어 보기</a>
+        <p class="one">짙은 호두나무색, 묵직하고 따뜻하게.</p>
+        <a class="open" href="newsosom5/index.html">열어 보기</a>
       </div>
     </li>
   </ol>
@@ -151,7 +114,7 @@ ol,ul{padding:0;list-style:none}
 
 <footer class="foot"><div class="wrap">
   <p>2026년 12월 25일에 만든 시안입니다.</p>
-  <p>검색에 나오지 않게 해 두었지만 주소를 아는 사람은 누구나 볼 수 있습니다. 원장님 확인 전의 내용이므로 다른 곳에 올리지 말아 주십시오.</p>
+  <p>원장님 확인 전의 내용이므로 다른 곳에 올리지 말아 주십시오.</p>
 </div></footer>
 
 </body>

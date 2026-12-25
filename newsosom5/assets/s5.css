@@ -48,6 +48,14 @@ body.clean .review{display:none}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--ivory);border-bottom-color:var(--brass-l)}
 .nav .tel{font-variant-numeric:tabular-nums;color:var(--brass-l)}
 .menu-btn{display:none;font:400 15px var(--sans);color:var(--ivory);background:none;border:1px solid rgba(242,236,224,.35);padding:7px 14px;cursor:pointer}
+.menu-btn{border:0;padding:0;width:44px;height:44px}
+.menu-btn i{position:relative;display:block;width:22px;height:1.5px;margin:0 auto;background:currentColor;transition:background .2s}
+.menu-btn i::before,.menu-btn i::after{content:'';position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .25s}
+.menu-btn i::before{top:-7px}
+.menu-btn i::after{top:7px}
+.menu-btn[aria-expanded="true"] i{background:transparent}
+.menu-btn[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
 
 /* 아치 틀 */
 .arch{border-radius:999px 999px 0 0;overflow:hidden;background:var(--walnut-2)}

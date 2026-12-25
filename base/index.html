@@ -47,6 +47,14 @@ body.clean .review{display:none}
 .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--ink);color:var(--ink)}
 .nav .tel{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
 .menu-btn{display:none;font:500 15px var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);padding:7px 14px;cursor:pointer}
+.menu-btn{border:0;padding:0;width:44px;height:44px}
+.menu-btn i{position:relative;display:block;width:22px;height:1.5px;margin:0 auto;background:currentColor;transition:background .2s}
+.menu-btn i::before,.menu-btn i::after{content:'';position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .25s}
+.menu-btn i::before{top:-7px}
+.menu-btn i::after{top:7px}
+.menu-btn[aria-expanded="true"] i{background:transparent}
+.menu-btn[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
 
 /* 첫 화면 */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:end;padding-top:84px;padding-bottom:96px}
@@ -191,7 +199,7 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:14px;line-height:1.6}
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#home">소솜피부과 <small>나의 인생 피부과</small></a>
-  <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav">메뉴</button>
+  <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><i aria-hidden="true"></i></button>
   <nav class="nav" id="nav" aria-label="주 메뉴">
     <a data-nav href="#about">소솜 이야기</a>
     <a data-nav href="#contour">안면윤곽 클리닉</a>
