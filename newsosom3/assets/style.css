@@ -1,311 +1,402 @@
-/* 소솜피부과 시안 3 · 살결
-   모래빛 바탕과 짙은 밤색 글자, 그리고 피부와 크림의 결을 찍은 사진으로 화면을 만듭니다.
-   사진은 화면 너비를 끝까지 쓰고, 글은 사진 사이에 짧게 둡니다.
-   움직임은 화면에 들어올 때 옅게 나타나는 것 하나뿐입니다. */
+/* 소솜피부과 시안 3 「결」
+   옅은 돌빛 바탕 위에 모서리가 둥근 사진을 여백을 두고 놓습니다.
+   상자, 선, 밑줄을 쓰지 않고 여백과 글자 크기, 굵기, 농도로만 구분합니다.
+   움직임은 세 가지를 되풀이해 씁니다.
+   1) 제목과 큰 문장은 한 줄씩 가려진 틀 안에서 올라옵니다.
+   2) 사진과 본문 덩어리는 아래에서 천천히 올라오며 나타납니다.
+   3) 스크롤에 묶인 것: 흐르는 글자, 띠 사진의 느린 움직임, 공간 구역의 사진 바뀜, 숨었다 나오는 메뉴 줄. */
 
 :root{
-  --sand:#EFE6DA;       /* 바탕 */
-  --sand2:#E5D8C7;      /* 한 톤 깊은 바탕 */
-  --ink:#2B2530;        /* 제목: 밤색이 도는 짙은 남색 */
-  --text:#463D3D;       /* 본문 */
-  --muted:#6A5D53;      /* 보조 글자 */
-  --line:#D6C7B4;       /* 가는 선 */
-  --deep:#2E2526;       /* 짙은 바닥 */
-  --on:#F5EEE4;         /* 사진과 짙은 바닥 위 글자 */
-  --on-muted:#BFB0A1;
-  --check:#9A6A1C;
-  --serif:'Gowun Batang','Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;
-  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --w:1440px; --pad:clamp(22px,4.6vw,72px);
-  --gap:clamp(76px,9vw,136px);
-  --strip:34px;         /* 검토용 띠의 높이 */
-  --bar:68px;           /* 머리의 높이 */
+  --bg:#f2efea;
+  --tone:#e7e2da;
+  --ink:#1c2634;
+  --soft:#474a50;
+  --faint:#81848b;
+  --pale:#dcd5ca;
+  --r:20px;
+  --r-s:16px;
+  --m:28px;                               /* 사진과 화면 끝 사이 여백 */
+  --gut:clamp(22px,5vw,88px);             /* 글 구역의 좌우 여백 */
+  --sp:clamp(96px,11.5vw,176px);          /* 글 구역 사이 */
+  --sp-l:clamp(104px,15.5vw,236px);       /* 사진이 있거나 흐름이 바뀌는 구역 앞 */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
-body{margin:0;background:var(--sand);color:var(--text);font:400 17px/1.9 var(--sans);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-h1,h2,h3,p,figure,ul,ol,dl,dd,table,blockquote{margin:0}
-ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:400;text-wrap:balance}
-p{text-wrap:pretty}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;font-weight:400;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
-.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+figure{margin:0}
+h1,h2,h3,p,ul,ol,dl,dd,table{margin:0}
+ul,ol{padding:0;list-style:none}
+i{font-style:normal}
+a{color:inherit;text-decoration:none;transition:opacity .5s var(--ease)}
+a:hover,a:focus,a:active{text-decoration:none}
+button{font:inherit;color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid rgba(28,38,52,.7);outline-offset:5px;border-radius:6px}
+main:focus{outline:none}
+.skip{position:absolute;left:-9999px;top:0;z-index:50;padding:10px 16px;background:var(--bg);border-radius:0 0 12px 0}
+.skip:focus{left:0}
+.warm{filter:sepia(.22) saturate(.92)}
+.calm{filter:saturate(.46) brightness(1.1) contrast(.96)}   /* 주황빛이 센 살결 사진을 돌빛 바탕에 맞게 가라앉힙니다. */      /* 푸른 기가 도는 임시 사진을 실내 사진의 색에 맞춥니다. */
 
-/* 쪽 바꾸기: 스크립트가 돌 때만 한 쪽씩 보입니다. 스크립트가 없으면 여섯 쪽이 모두 이어져 보입니다. */
-html.js .page{display:none}
-html.js[data-page="home"] #home,html.js[data-page="about"] #about,html.js[data-page="vitiligo"] #vitiligo,
-html.js[data-page="contour"] #contour,html.js[data-page="skin"] #skin,html.js[data-page="visit"] #visit{display:block}
+/* ───── 쪽 전환 ───── */
+.js .page{display:none}
+.js[data-page="home"] #home,
+.js[data-page="about"] #about,
+.js[data-page="contour"] #contour,
+.js[data-page="skin"] #skin,
+.js[data-page="vitiligo"] #vitiligo,
+.js[data-page="equipment"] #equipment,
+.js[data-page="visit"] #visit{display:block}
+.js main,.js .foot{transition:opacity .7s ease,transform .7s var(--ease)}
+.js.leaving main,.js.leaving .foot{opacity:0;transform:translateY(12px);transition-duration:.4s}
 
-/* 등장: 옅어짐만 */
-.anim .rv{opacity:0;transition:opacity 1.1s ease}
-.anim .rv.in{opacity:1}
+/* ───── 등장 ───── */
+.anim .rv{opacity:0;transform:translateY(46px)}
+.anim .rv.in{opacity:1;transform:none;transition:opacity 1.15s var(--ease),transform 1.15s var(--ease)}
+/* 한 줄씩 가려졌다 올라오는 글. app.js가 줄을 나눈 뒤 움직임이 끝나면 원래 글로 되돌립니다. */
+.anim [data-lines]{opacity:0}
+.anim [data-lines].sp,.anim [data-lines].done{opacity:1}
+.ln{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.14em;margin-bottom:-.14em}
+.li{display:block;transform:translateY(115%);transition:transform 1.35s var(--ease)}
+.go-in .li{transform:none}
 
-/* 검토용 띠 */
-.strip{background:var(--deep);color:var(--on);font-size:12.5px;line-height:1.6}
-.strip-in{max-width:var(--w);margin:0 auto;padding:7px var(--pad);display:flex;justify-content:flex-end}
-.strip a{text-underline-offset:4px}
-.q{text-decoration:underline dotted var(--check);text-decoration-thickness:1.5px;text-underline-offset:5px}
-body.clean .q{text-decoration:none}
+/* ───── 메뉴 줄 ───── */
+.bar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px calc(var(--m) + 26px);transition:transform .65s var(--ease),padding .7s var(--ease)}
+.bar::before{content:"";position:absolute;z-index:-1;inset:0;background:rgba(242,239,234,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 24px rgba(28,38,52,.06);transition:opacity .7s var(--ease)}
+.js:not(.scrolled) .bar{padding-top:calc(var(--m) + 20px);padding-bottom:20px}
+.js:not(.scrolled) .bar::before{opacity:0}
+.js.bar-hide:not(.menu-open) .bar{transform:translateY(-110%)}
 
-/* 머리 */
-.bar{position:sticky;top:0;z-index:20;background:var(--sand);transition:background-color .35s ease}
-/* 첫 화면 맨 위에서는 머리가 사진 위에 투명하게 놓이고, 내려가면 바탕색이 생깁니다. */
-html.js[data-page="home"]:not(.scrolled) body:not(.menu-open) .bar{background:transparent}
-html.js[data-page="home"]:not(.scrolled) body:not(.menu-open) .bar :is(.logo,.nav a,.menu-btn){color:var(--on)}
-html.js[data-page="home"]:not(.scrolled) body:not(.menu-open) .nav a:hover{border-bottom-color:var(--on)}
-.bar-in{max-width:var(--w);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;height:var(--bar)}
-.logo{font-family:var(--serif);font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.nav{display:flex;align-items:center;gap:36px;font-size:15.5px}
-.nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .4s ease}
-.nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--ink);color:var(--ink)}
-.nav .tel{color:var(--ink);font-weight:500;letter-spacing:.02em}
-.menu-btn{display:none;color:var(--ink);background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer}
-.menu-btn i{position:relative;display:block;width:22px;height:1.5px;margin:0 auto;background:currentColor;transition:background .2s}
-.menu-btn i::before,.menu-btn i::after{content:'';position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .25s}
-.menu-btn i::before{top:-7px}
-.menu-btn i::after{top:7px}
-.menu-btn[aria-expanded="true"] i{background:transparent}
-.menu-btn[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
+.js.bar-hide .bar:focus-within{transform:none}
+html:not(.js) .bar{position:static;flex-wrap:wrap}
+.logo{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(15px,2vw,32px);font-size:15px}
+.nav a{opacity:.66}
+.nav a:hover{opacity:1}
+.nav a[aria-current]{opacity:1;font-weight:600}
+.nav .tel{opacity:1;font-variant-numeric:tabular-nums}
+.nav .tel-w{display:none}
+.js:not(.scrolled) .nav a{opacity:.92}
+.js:not(.scrolled) .nav a[aria-current]{opacity:1}
+.menu-btn{display:none;background:none;border:0;padding:14px;margin:-14px;cursor:pointer}
+.menu-btn i{display:block;width:22px;height:1.5px;background:var(--ink);transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.menu-btn i + i{margin-top:6px}
 
-/* 단추와 글자 링크 */
-.actions{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:32px}
-.btn{display:inline-block;padding:13px 28px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:500;line-height:1.4;transition:background-color .4s ease,color .4s ease}
-.btn.solid,.btn:hover{background:var(--ink);color:var(--sand)}
-.btn.light{border-color:var(--on);color:var(--on)}
-.btn.light:hover{background:var(--on);color:var(--ink)}
-.txt-link{display:inline-block;color:var(--ink);font-weight:500;font-size:15.5px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--muted)}
-.txt-link.light{color:var(--on);text-decoration-color:var(--on-muted)}
+/* ───── 첫 화면 ───── */
+.hero{height:100vh;height:100svh;min-height:540px;padding:var(--m)}
+.hero-fig{position:relative;height:100%;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.hero-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.36) brightness(1.3) contrast(.9)}   /* 물방울 맺힌 살결 사진을 돌빛·모래빛으로 가라앉히고 밝혀 남색 글자가 읽히게 합니다. */
+/* 메뉴 글자와 아래쪽 문구가 읽히도록 사진의 위와 아래만 옅게 밝힙니다. */
+.hero-fig::before,.phead-fig::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:170px;background:linear-gradient(rgba(242,239,234,.78),rgba(242,239,234,0));pointer-events:none}
+.hero-fig::after{content:"";position:absolute;z-index:1;inset:0;background:rgba(242,239,234,.14);pointer-events:none}   /* 사진 전체에 고르게 얹는 아주 옅은 밝은 막 */
+.anim .hero-fig img,.anim .phead-fig img{animation:settle 7s var(--ease) both}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-txt{position:absolute;z-index:2;left:clamp(22px,4.4vw,72px);right:clamp(22px,4.4vw,72px);bottom:clamp(30px,6.5vh,68px)}
+/* 첫 화면의 h1은 작은 글줄이고, 큰 문구는 p입니다. 검색어가 든 이름을 h1에 두기 위해서입니다. */
+.hero-sub{font-size:clamp(16px,1.3vw,20px);font-weight:400;line-height:1.75;color:var(--ink)}
+.hero-copy{margin-top:6px;font-size:clamp(31px,4.3vw,66px);font-weight:400;letter-spacing:-.04em;line-height:1.25}
 
-/* 사진 공통: 틀 안을 가득 채웁니다. */
-.hero,.band,.phead,.tile,.split-ph,.portrait{position:relative;overflow:hidden;background:var(--sand2)}
-.hero > img,.band > img,.phead > img,.tile > img,.split-ph > img,.portrait > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 공지 자리: 상자나 선 없이 글 한 줄입니다. hidden이 붙어 있으면 자리를 차지하지 않습니다. */
+.notice{padding:clamp(22px,3vw,40px) var(--gut) 0;text-align:center;font-weight:500;color:var(--ink)}
+.notice[hidden],.notice:empty{display:none}
 
-/* ───── 첫 화면: 사진 한 장이 화면을 채웁니다 ───── */
-.hero{height:calc(100vh - var(--strip));height:calc(100svh - var(--strip));min-height:540px}
-html.js .hero{margin-top:calc(-1 * var(--bar))}
-.hero > img{object-position:50% 56%}
-.hero::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:150px;background:linear-gradient(to bottom,rgba(36,26,22,.42),rgba(36,26,22,0))}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(to top,rgba(36,26,22,.78),rgba(36,26,22,.38) 48%,rgba(36,26,22,0))}
-.hero-copy{position:absolute;z-index:1;left:0;right:0;bottom:clamp(44px,8vh,92px);padding:0 var(--pad);text-align:center;color:var(--on)}
-.hero-copy h1{color:var(--on);font-size:clamp(42px,min(5.4vw,9.6vh),80px);line-height:1.26;letter-spacing:-.03em}
-.hero-copy p{max-width:27em;margin:26px auto 0;font-size:clamp(16.5px,1.3vw,19px);line-height:1.9}
-.hero-copy .actions{justify-content:center;margin-top:34px}
-/* 넓은 화면: 글은 초점이 흐린 왼쪽 아래에 두고, 또렷한 손과 어깨는 가리지 않습니다. */
-@media (min-width:821px){
-  .hero::after{height:100%;background:linear-gradient(to top,rgba(36,26,22,.74),rgba(36,26,22,.3) 42%,rgba(36,26,22,0) 68%),linear-gradient(to right,rgba(36,26,22,.4),rgba(36,26,22,0) 58%)}
-  .hero-copy{max-width:var(--w);margin:0 auto;text-align:left}
-  .hero-copy p{margin-left:0}
-  .hero-copy .actions{justify-content:flex-start}
-}
+/* 스크롤한 만큼만 옆으로 움직이는 큰 글자 */
+.flow{overflow:hidden;padding-top:clamp(30px,5vw,72px)}
+.flow-track{display:flex;width:max-content;padding-left:var(--gut);will-change:transform}
+.flow-track span{flex:none;padding-right:.55em;font-size:clamp(56px,9.6vw,160px);font-weight:200;letter-spacing:-.045em;line-height:1.25;white-space:nowrap;color:var(--pale)}
 
 /* ───── 구역 공통 ───── */
-.sec{padding:var(--gap) 0}
-.sec + .sec{padding-top:0}
-.sec.tone{background:var(--sand2)}
-.sec + .sec.tone,.sec.tone + .sec{padding-top:var(--gap)}
-.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,88px)}
-.sec.item .cols{border-top:1px solid var(--line);padding-top:clamp(40px,4.4vw,64px)}
-.sec h2{font-size:clamp(27px,2.5vw,36px);line-height:1.45;letter-spacing:-.02em}
-.sec h2 small{display:block;font-family:var(--sans);font-size:14.5px;color:var(--muted);margin-top:10px;letter-spacing:0;line-height:1.6}
-.note{font-size:14.5px;color:var(--muted);line-height:1.75}
-.sec h2 + .note{margin-top:12px}
-.body > * + *{margin-top:22px}
-.body p{max-width:38em}
-.big{font-family:var(--serif);font-size:clamp(21px,1.9vw,27px);line-height:1.85;color:var(--ink);letter-spacing:-.015em}
-.body .txt-link{margin-top:32px}
-.item{scroll-margin-top:96px}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,48px)}
+.sec{padding:var(--sp) var(--gut) 0}
+.sec.big{padding-top:var(--sp-l)}
+.page > .sec:last-child{padding-bottom:var(--sp-l)}
+.sec.nogut{padding-left:0;padding-right:0}
+.ingut{padding:0 var(--gut)}
+.anchor{scroll-margin-top:84px}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(28px,5vw,104px);align-items:start}
+.cols.mid{align-items:center}
+h2{font-size:clamp(24px,2.25vw,33px);font-weight:500;letter-spacing:-.03em;line-height:1.35}
+h3{font-size:clamp(19px,1.45vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.5}
+.lab{font-size:15px;color:var(--soft)}
+h2 + .lab{margin-top:8px}
+.say{font-size:clamp(21px,2.1vw,31px);font-weight:400;letter-spacing:-.03em;line-height:1.55}
+.txt{max-width:36em;color:var(--soft)}
+h2 + .txt,.lab + .txt,h3 + .txt{margin-top:18px}
+.say + .txt{margin-top:1.5em}
+.txt + .txt{margin-top:1em}
+.center{text-align:center}
+.center .say{max-width:26em;margin-left:auto;margin-right:auto}
+.center .lab + .say{margin-top:14px}
+.center .txt{max-width:33em;margin-left:auto;margin-right:auto}
+.mark{width:clamp(96px,9vw,132px);height:auto;margin:0 auto clamp(26px,3vw,44px);mix-blend-mode:multiply}
 
-/* 결 사진 띠: 화면 너비를 다 쓰고 그 위에 한 줄만 올립니다. */
-.band{height:clamp(300px,58vh,600px)}
-.band-line{position:absolute;z-index:1;inset:0;display:flex;align-items:center;justify-content:center;padding:0 var(--pad);text-align:center;font-family:var(--serif);font-size:clamp(21px,2.7vw,40px);line-height:1.6;letter-spacing:-.02em;color:var(--ink)}
-.band.dark::after{content:"";position:absolute;inset:0;background:rgba(36,26,22,.46)}
-.band.dark .band-line{color:var(--on)}
+/* 글자 링크와 가는 화살표. 올리면 글자가 위로 빠지고 같은 글자가 아래에서 들어옵니다. */
+.go{display:inline-flex;align-items:baseline;gap:.6em;margin-top:clamp(22px,2.4vw,34px);font-size:16px;font-weight:600}
+.go::after{content:"\2192";font-weight:300;transition:transform .6s var(--ease)}
+.go:hover::after{transform:translateX(6px)}
+.sw{position:relative;display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.sw > span{display:block;transition:transform .45s cubic-bezier(.4,0,.1,1)}
+.sw > span + span{position:absolute;left:0;top:0;transform:translateY(110%)}
+.go:hover .sw > span:first-child{transform:translateY(-110%)}
+.go:hover .sw > span + span{transform:none}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(18px,2.6vw,40px);margin-top:clamp(20px,2.6vw,36px);font-weight:600}
+.jump.left{justify-content:flex-start}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.jump a:hover{opacity:.55}
+.jump .go{margin-top:0}
+.jump .go:hover{opacity:1}
 
-/* 진료 분야: 클리닉마다 가로로 긴 사진 한 장, 그 위에 이름 */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px)}
-.tile{display:block;text-decoration:none;color:var(--on);aspect-ratio:3/2}
-.tile.wide{grid-column:1 / -1;aspect-ratio:2.5/1}
-.tile::after,.phead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72%;background:linear-gradient(to top,rgba(36,26,22,.8),rgba(36,26,22,.4) 50%,rgba(36,26,22,0))}
-.tile-txt{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(22px,3vw,48px)}
-.tile h3{color:var(--on);font-size:clamp(26px,2.9vw,44px);line-height:1.35;letter-spacing:-.025em}
-.tile p{margin-top:8px;font-size:16px;line-height:1.75;max-width:30em}
+/* 진료 목록: 줄마다 그 클리닉의 사진이 놓이고, 올리면 사진이 조금 다가옵니다. */
+.tlist{margin-top:clamp(14px,2vw,30px)}
+.tlist a{position:relative;display:grid;grid-template-columns:clamp(150px,17vw,250px) minmax(0,5fr) minmax(0,4fr) auto;gap:6px clamp(20px,3.4vw,60px);align-items:center;padding:clamp(10px,1vw,16px) 0}
+.tlist strong{font-size:clamp(26px,2.95vw,43px);font-weight:400;letter-spacing:-.04em;line-height:1.25}
+.tlist span{color:var(--soft)}
+.tl-fig{order:-1;aspect-ratio:3/2;border-radius:var(--r-s);overflow:hidden;background:var(--tone)}
+.tl-fig img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.tlist a:hover .tl-fig img,.tlist a:focus-visible .tl-fig img{transform:scale(1.06)}
+.tlist .ar{font-size:clamp(20px,2vw,30px);font-weight:200;transition:transform .7s var(--ease)}
+.tlist a:hover .ar{transform:translateX(10px)}
+.tlist:hover a{opacity:.4}
+.tlist:hover a:hover{opacity:1}
 
-/* 사진과 글이 절반씩: 사진은 화면 가장자리까지 닿습니다. */
-.split{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);align-items:stretch}
-.split.rev{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
-.split.rev .split-ph{order:2}
-.split-ph{min-height:clamp(440px,74vh,760px)}
-.split-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vw,104px) var(--pad) clamp(48px,6vw,104px) clamp(32px,5.4vw,96px)}
-.split.rev .split-txt{padding:clamp(48px,6vw,104px) clamp(32px,5.4vw,96px) clamp(48px,6vw,104px) var(--pad)}
-.split-txt h2{font-size:clamp(27px,2.5vw,36px);line-height:1.45;letter-spacing:-.02em;margin-bottom:26px}
-.split-txt > * + *{margin-top:20px}
-.split-txt p{max-width:34em}
-.split.deep{background:var(--deep);color:var(--on)}
-.split.deep h2,.split.deep h3,.split.deep .big{color:var(--on)}
-.split.deep .plist li{border-color:#4A3E3D}
-.split + .sec.tone{padding-top:var(--gap)}
+/* 의료진: 원본 사진이 작아 크게 늘리지 않습니다. */
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:clamp(14px,2vw,28px)}
+.doc figure,.portrait{aspect-ratio:635/377;max-width:400px;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.doc img,.portrait img{width:100%;height:100%;object-fit:cover;filter:saturate(.72);transition:transform 1.6s var(--ease)}
+.doc:hover img{transform:scale(1.03)}
+.doc h3{margin-top:16px;font-size:clamp(19px,1.6vw,24px);font-weight:600}
+.doc p{font-size:15px;color:var(--soft)}
+.who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(28px,5vw,104px);align-items:center}
+.who.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.who.flip .who-id{order:2}
+.portrait{margin-bottom:22px}
+.who-say .say{max-width:22em}
 
-/* 원장 */
-.docs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,88px)}
-.doc{display:grid;grid-template-columns:clamp(180px,17vw,250px) minmax(0,1fr);gap:clamp(24px,2.8vw,44px);align-items:start}
-.portrait{aspect-ratio:4/5}
-.portrait > img{filter:grayscale(1) sepia(.2) brightness(.97)}
-.doc h3{font-size:25px;line-height:1.4;letter-spacing:-.02em}
-.doc .role{font-size:14.5px;color:var(--muted);margin-top:4px}
-.doc blockquote{font-family:var(--serif);font-size:18.5px;line-height:1.85;color:var(--ink);margin-top:18px}
-.doc .txt-link{margin-top:22px}
-.side-portrait{width:min(100%,300px);margin-top:32px}
-
-/* 원칙·목록 */
-.plist li{padding:28px 0;border-top:1px solid var(--line)}
-.plist li:last-child{border-bottom:1px solid var(--line)}
-.plist h3{font-size:22px;line-height:1.5;margin-bottom:8px;letter-spacing:-.015em}
-.plist p{max-width:36em}
-.plist.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
-.plist.four li{border-bottom:0;padding-bottom:0}
-
-/* 줄 목록(치료 방법) */
-.rows{border-bottom:1px solid var(--line)}
-.rows .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
-.rows h3{font-size:21px;line-height:1.5;letter-spacing:-.015em}
-.rows p{font-size:16.5px}
-
-/* 연표·순서 */
-.years li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:24px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
-.years li:last-child{border-bottom:1px solid var(--line)}
-.years b{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:19px}
-
-/* 표 */
-table{width:100%;border-collapse:collapse;font-size:16.5px}
-th,td{text-align:left;padding:16px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
-th{width:9.5em;color:var(--ink);font-weight:500;padding-right:16px}
-tr:last-child th,tr:last-child td{border-bottom:1px solid var(--line)}
-td small{display:block;color:var(--muted);font-size:14.5px;line-height:1.7}
-.fees th{width:auto}
-.fees thead th{font-size:14px;color:var(--muted);font-weight:400}
-.fees td{padding-right:16px}
-
-/* 자주 묻는 질문 */
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font-weight:500;color:var(--ink)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:22px;font-weight:300;line-height:1.5;color:var(--muted)}
-details[open] summary::after{content:"\2212"}
-details p{padding:0 0 26px;max-width:38em}
-
-/* 부작용 안내: 본문과 같은 크기 */
-.caution{background:var(--sand2);padding:28px 32px 30px}
-.sec.tone .caution{background:var(--sand)}
-.caution h3{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.6;margin-bottom:10px}
-.caution li{position:relative;padding-left:16px;max-width:38em}
-.caution li::before{content:"";position:absolute;left:0;top:.95em;width:6px;height:1px;background:var(--text)}
-.caution li + li{margin-top:6px}
-.use{font-size:15.5px;color:var(--muted)}
-
-/* ───── 하위 쪽 머리: 가로로 긴 사진 한 장, 그 위에 제목 ───── */
-.phead{height:clamp(400px,66vh,680px)}
-.phead-txt{position:absolute;z-index:1;left:0;right:0;bottom:clamp(32px,5.4vw,76px);color:var(--on)}
-.phead .kicker{font-size:15.5px;margin-bottom:14px}
-.phead h1{color:var(--on);font-size:clamp(32px,4.3vw,64px);line-height:1.32;letter-spacing:-.03em}
-.intro{padding:clamp(48px,5.6vw,88px) 0 var(--gap)}
-.intro + .sec{padding-top:0}
-.lead{font-family:var(--serif);font-size:clamp(19.5px,1.75vw,25px);line-height:1.9;color:var(--ink);max-width:34em;letter-spacing:-.015em}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.chips a{font-size:15px;text-decoration:none;border:1px solid var(--line);padding:8px 20px;color:var(--ink);transition:border-color .4s ease}
-.chips a:hover{border-color:var(--ink)}
-
-/* 인사말·약력 */
-.letter p{font-family:var(--serif);font-size:19px;line-height:2;color:var(--ink);max-width:33em;letter-spacing:-.01em}
-.letter p + p{margin-top:20px}
-.sign{margin-top:26px;font-size:15px;color:var(--muted)}
-.sign strong{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink);margin-left:10px}
-.cv{margin-top:52px}
-.cv h3{font-family:var(--sans);font-size:15.5px;font-weight:600;margin:38px 0 10px}
-.cv li{font-size:16px;line-height:1.8;padding:9px 0;border-top:1px solid var(--line)}
-.cv li:last-child{border-bottom:1px solid var(--line)}
-.cv li i{font-style:normal;color:var(--muted)}
-
-/* ───── 바닥 ───── */
-.foot{background:var(--deep);color:#CFC3B6;font-size:15px;line-height:1.9;padding:88px 0 80px}
-.foot-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:56px}
-.foot h2{font-family:var(--serif);font-size:23px;color:var(--on);font-weight:400;margin-bottom:8px}
-.foot a{text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:#7A6A63}
-.foot .motto{font-family:var(--serif);font-size:17px;color:var(--on);margin-bottom:20px}
-.foot li + li{margin-top:4px}
-.dock{display:none}
-
-/* ───── 좁은 화면 ───── */
-@media (max-width:1100px){
-  .nav{gap:22px;font-size:14.5px}
-  .docs{grid-template-columns:1fr}
-  .plist.four{grid-template-columns:1fr 1fr}
+/* 공간: 글이 지나가는 동안 왼쪽 사진이 겹쳐 바뀝니다(넓은 화면). 좁은 화면에서는 글마다 사진이 붙습니다. */
+.space{margin-top:clamp(36px,4.4vw,68px)}
+.nums{display:grid;gap:clamp(52px,6vw,80px)}
+.nums figure{aspect-ratio:3/2;margin-bottom:22px;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.nums img,.space-stage img{width:100%;height:100%;object-fit:cover}
+.nums i{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.2vw,34px);line-height:1;color:var(--faint);margin-bottom:12px}
+.nums p{margin-top:6px;color:var(--soft);max-width:24em}
+.space-stage{display:none}
+@media (min-width:821px){
+  .swap-on{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 clamp(28px,5vw,104px);align-items:start}
+  .swap-on .space-stage{display:block;position:-webkit-sticky;position:sticky;top:max(92px,calc(50vh - 18vw));aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+  .space-stage img{position:absolute;left:0;top:0;opacity:0;transform:scale(1.07);transition:opacity 1s var(--ease),transform 5s ease-in-out}
+  .space-stage img.on{opacity:1;transform:none}
+  .swap-on .nums{gap:0}
+  .swap-on .nums li{display:flex;align-items:center;min-height:54vh;opacity:.28;transition:opacity .9s var(--ease)}
+  .swap-on .nums li.on{opacity:1}
+  .swap-on .nums figure{display:none}
 }
+
+/* 손으로 넘기는 길쭉한 사진 줄 */
+.strip{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,20px);margin-top:clamp(8px,1.6vw,24px);padding:56px var(--gut) 34px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip.dragging{cursor:grabbing}
+.strip figure{flex:none;width:clamp(148px,15.6vw,236px);transition:transform .6s var(--ease)}
+.strip figure:nth-child(2),.strip figure:nth-child(7){margin-top:20px}
+.strip figure:nth-child(3),.strip figure:nth-child(6){margin-top:36px}
+.strip figure:nth-child(4),.strip figure:nth-child(5){margin-top:48px}
+.strip figure:hover{transform:translateY(-16px)}
+.strip img{width:100%;height:auto;aspect-ratio:5/11;object-fit:cover;border-radius:var(--r-s);background:var(--tone);-webkit-user-drag:none;user-select:none}
+.strip figcaption{margin-top:12px;padding-left:2px;font-size:15px;color:var(--soft)}
+
+/* 연락처, 진료 시간 */
+.bigtel{display:inline-block;margin-top:14px;font-size:clamp(26px,2.5vw,38px);font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bigtel:hover{opacity:.6}
+.info{display:grid;grid-template-columns:minmax(6.6em,auto) minmax(0,1fr);gap:15px clamp(20px,3.4vw,56px);max-width:780px;font-size:clamp(17px,1.3vw,19px)}
+.info dt{color:var(--soft)}
+/* 꼭 아셔야 하는 안내는 본문과 같은 크기, 같은 색으로 적습니다. */
+.notes{margin-top:26px;max-width:780px;font-size:clamp(17px,1.3vw,19px);color:var(--ink);font-weight:500}
+.notes li + li{margin-top:6px}
+.endcall{text-align:center}
+.endcall h2{margin-top:6px}
+.endcall .bigtel{margin-top:10px;font-size:clamp(30px,3.5vw,54px)}
+
+/* ───── 안쪽 쪽 머리 ───── */
+.phead{padding:var(--m) var(--m) 0}
+.phead-fig{position:relative;height:62vh;height:62svh;min-height:320px;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.phead-fig img{width:100%;height:100%;object-fit:cover}
+@media (min-width:821px){.phead-fig img.crop-r{width:134%;max-width:none;margin-left:-34%}}   /* 왼쪽의 빈 기둥을 잘라 냅니다. */
+.phead-txt{padding:clamp(40px,5.2vw,84px) calc(var(--gut) - var(--m)) 0;text-align:center}
+/* 쪽 이름이 h1이고(작은 글줄), 큰 문구는 p입니다. */
+.phead-txt h1{font-weight:400;line-height:1.75;letter-spacing:-.01em}
+.ptitle{margin-top:10px;font-size:clamp(29px,3.7vw,56px);font-weight:400;letter-spacing:-.04em;line-height:1.3}
+.lead{max-width:30em;margin:18px auto 0;color:var(--soft);font-size:clamp(17px,1.35vw,20px)}
+
+/* 연혁 */
+.years{display:grid;gap:clamp(18px,2vw,26px);margin-top:clamp(24px,2.6vw,36px)}
+.years li{display:grid;grid-template-columns:minmax(6.4em,8em) minmax(0,1fr);gap:4px clamp(16px,2.4vw,36px);font-size:clamp(17px,1.3vw,19px)}
+.years b{font-weight:600}
+.years span{color:var(--soft)}
+
+/* 두 덩어리를 나란히 */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,104px)}
+.pair h3 + .txt{margin-top:10px}
+
+/* 약력 */
+.cv{margin-top:clamp(30px,3.6vw,52px);max-width:44em}
+.cv.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(28px,5vw,104px);max-width:none;margin-top:clamp(52px,6vw,92px)}
+.cv h3{font-size:15px;font-weight:600;margin:26px 0 8px}
+.cv h3:first-child{margin-top:0}
+.cv li{font-size:15.5px;color:var(--soft);line-height:1.7}
+.cv li + li{margin-top:4px}
+
+/* 시술 한 가지: 이름, 설명, 부작용을 나란히 놓습니다. 부작용은 본문과 같은 크기입니다. */
+.tri{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4.5fr) minmax(0,4.5fr);gap:26px clamp(26px,4vw,72px);align-items:start}
+.tri h3 + .txt{margin-top:10px}
+.caution{max-width:36em;color:var(--ink)}
+.caution h3{font-size:inherit;font-weight:600;letter-spacing:-.01em;line-height:1.75}
+.caution li{margin-top:.5em}
+.duo .caution{margin-top:clamp(24px,2.8vw,38px)}
+.caution.wide3{margin-top:clamp(40px,4.6vw,68px);max-width:44em}
+
+/* 화면 폭 사진 띠: 틀보다 조금 큰 사진이 스크롤에 맞춰 천천히 움직입니다. */
+.wide{margin:var(--sp-l) var(--m) 0;border-radius:var(--r);overflow:hidden;aspect-ratio:21/9;background:var(--tone)}
+.wide img{width:100%;height:100%;object-fit:cover;transform:translate3d(0,calc(var(--p,0) * 7%),0) scale(1.17);will-change:transform}
+
+/* 사진과 글 나란히 */
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(28px,5vw,104px);align-items:center}
+.duo.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.duo.flip .duo-fig{order:2}
+.duo-fig{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.duo-fig.land{aspect-ratio:4/3}
+.duo-fig img{width:100%;height:100%;object-fit:cover}
+
+/* 치료 방법 */
+.rows{display:grid;gap:clamp(24px,2.6vw,36px);margin-top:clamp(24px,2.6vw,36px)}
+.rows.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3.4vw,48px) clamp(28px,5vw,104px);margin-top:clamp(32px,3.6vw,52px)}
+.rows dt{font-size:clamp(19px,1.45vw,22px);font-weight:600;letter-spacing:-.02em}
+.rows dd{margin-top:4px;color:var(--soft);max-width:36em}
+
+/* 자주 묻는 질문: 선 없이 여닫습니다. */
+.faq{max-width:46em}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:48px;padding:8px 0;font-size:clamp(18px,1.4vw,21px);font-weight:500;letter-spacing:-.02em;cursor:pointer;list-style:none;transition:opacity .5s var(--ease)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:translateY(-3px) rotate(45deg);transition:transform .5s var(--ease)}
+.faq details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.faq summary:hover{opacity:.6}
+.faq details p{padding:2px 2.4em 18px 0;color:var(--soft)}
+
+/* 지도(카카오 약도): 지도가 들어오기 전이나 받지 못했을 때에도 빈 상자로 보이지 않게 옅은 바탕과 주소를 둡니다. */
+.map{height:420px;margin-top:clamp(40px,5vw,72px);border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#ebe6de,#e3ddd3)}
+.map .root_daum_roughmap{width:100% !important;height:100%;padding:0 !important;border:0 !important;font-family:inherit}
+.map .root_daum_roughmap:empty{display:flex;align-items:center;justify-content:center;padding:24px !important;text-align:center}
+.map .root_daum_roughmap:empty::before{content:"서울 송파구 올림픽로 289 잠실시그마타워 4층";color:var(--soft)}
+/* 카카오가 정해 주는 고정 폭을 지도 자리의 폭에 맞춥니다. 지도 위의 카카오 표시는 그대로 두고, 지도 아래에 따로 붙는 글 묶음만 감춥니다. */
+.map .root_daum_roughmap .wrap_map{width:100% !important;height:100% !important;border:0 !important}
+.map .root_daum_roughmap .cont{display:none !important}
+.maplinks{display:flex;flex-wrap:wrap;gap:6px clamp(24px,3vw,44px);margin-top:6px}
+.maplinks .go{margin-top:18px}
+
+/* 장비 소개: 장비 이름 묶음과, 장비가 들어올 목록 자리. 목록에 항목이 없으면 아무것도 그리지 않습니다. */
+.eqnames{margin-top:0}
+.eqnames dt a:hover{opacity:.55}
+.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,5vw,80px) clamp(28px,5vw,104px);margin-bottom:clamp(48px,6vw,96px)}
+.eq:empty{display:none}
+.eq figure{aspect-ratio:3/2;margin-bottom:20px;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.eq figure img{width:100%;height:100%;object-fit:cover}
+.eq .lab{margin-top:4px}
+.eq .txt{margin-top:12px}
+.eq-care{margin-top:12px;color:var(--ink)}
+.eq-wait{text-align:center;color:var(--soft)}
+
+/* 비급여 진료비, 제증명수수료: 선 없는 표 */
+.feenote{margin-bottom:16px;color:var(--ink);font-weight:500}
+.fee{width:100%;max-width:720px;border-collapse:collapse;border:0}
+.fee th,.fee td{padding:8px 24px 8px 0;border:0;text-align:left;font-weight:400;vertical-align:top}
+.fee thead th{font-size:15px;color:var(--soft)}
+.fee tbody th{width:44%;color:var(--soft)}
+
+/* ───── 바닥글: 한 단계 짙은 돌빛 면으로 쪽의 끝을 알립니다. ───── */
+.foot{margin:0 var(--m) var(--m);padding:clamp(40px,4.6vw,72px) calc(var(--gut) - var(--m)) clamp(28px,3vw,40px);border-radius:var(--r);background:var(--tone);font-size:15px;color:var(--soft);line-height:1.8}
+.foot-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:32px clamp(24px,4vw,72px)}
+.foot-name{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.foot a:hover{opacity:.55}
+.foot li a{display:inline-block;padding:2px 0}
+.foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(36px,4vw,56px);font-size:13px}
+@media (min-width:821px){.foot-end{padding-right:64px}}   /* 떠 있는 연락 단추가 마지막 줄을 가리지 않게 합니다. */
+
+/* ───── 떠 있는 연락 단추(넓은 화면)와 아래 붙은 연락 띠(휴대폰) ───── */
+.quick{position:fixed;z-index:25;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px}
+.quick a,.quick button{display:flex;align-items:center;justify-content:center;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(28,38,52,.1);cursor:pointer;transition:transform .6s var(--ease),opacity .6s var(--ease),visibility 0s}
+.quick a:hover,.quick button:hover{transform:translateY(-3px)}
+.quick svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.quick .top{order:-1;opacity:0;visibility:hidden}
+.scrolled .quick .top{opacity:1;visibility:visible}
+.mbar{display:none}
+
+/* ───── 휴대폰 ───── */
 @media (max-width:820px){
-  :root{--strip:31px;--bar:58px}
-  body{font-size:16.5px;line-height:1.85}
-  .strip{font-size:12px}
-  .strip-in{padding-top:6px;padding-bottom:6px}
-  .logo{font-size:20px}
-  .menu-btn{display:block}
-  .nav{display:none;position:absolute;left:0;right:0;top:58px;background:var(--sand);border-bottom:1px solid var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:4px var(--pad) 18px;font-size:17.5px}
-  body.menu-open .nav{display:flex}
-  .nav a{padding:15px 0;border-bottom:1px solid var(--line)}
-  .nav .tel{font-size:19px}
+  :root{--m:12px}
+  body{font-size:16px;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+  .bar{padding:13px calc(var(--m) + 14px)}
+  .js:not(.scrolled) .bar{padding-top:calc(var(--m) + 16px);padding-bottom:14px}
+  .js .menu-btn{display:block;position:relative;z-index:2}
+  .js .logo{position:relative;z-index:2}
+  .js .nav{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:1;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:14px;padding:0 calc(var(--m) + 14px);background:var(--bg);font-size:25px;font-weight:400;letter-spacing:-.03em;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
+  .js.menu-open .nav{opacity:1;visibility:visible;transition:opacity .5s var(--ease),visibility 0s}
+  .js .nav a,.js:not(.scrolled) .nav a{opacity:.55}
+  .js .nav a[aria-current],.js .nav a.tel,.js:not(.scrolled) .nav a.tel{opacity:1;font-weight:500}
+  .js .nav .tel{margin-top:20px;font-size:19px}
+  .nav .tel-w{display:inline}
+  .menu-open body{overflow:hidden}
+  .menu-open .menu-btn i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .menu-open .menu-btn i:nth-child(2){opacity:0}
+  .menu-open .menu-btn i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 
-  .hero{min-height:480px}
-  .hero > img{object-position:34% 30%}
-  .hero::after{height:76%}
-  .hero-copy{bottom:86px} /* 화면 아래 고정 버튼 위로 올립니다. */
-  .hero-copy h1{font-size:40px}
-  .hero-copy p{margin-top:18px;font-size:16px;line-height:1.8}
-  .hero-copy .actions{display:none} /* 휴대폰에서는 화면 아래 고정 버튼이 같은 일을 합니다. */
-
-  .cols{grid-template-columns:1fr;gap:26px}
-  .band{height:clamp(260px,44vh,380px)}
-  .tiles{grid-template-columns:1fr}
-  .tile,.tile.wide{aspect-ratio:4/3}
-  .tile p{font-size:15.5px}
-  .split,.split.rev{grid-template-columns:1fr}
-  .split.rev .split-ph{order:0}
-  .split-ph{min-height:0;aspect-ratio:4/3}
-  .split-txt,.split.rev .split-txt{padding:44px var(--pad) 56px}
-  .split-txt h2{margin-bottom:18px}
-  .doc{grid-template-columns:128px minmax(0,1fr);gap:20px}
-  .doc h3{font-size:22px}
-  .doc blockquote{font-size:17px}
-  .side-portrait{width:200px;margin-top:22px}
-  .plist.four{grid-template-columns:1fr;gap:0}
-  .plist.four li{padding:22px 0}
-  .plist.four li:last-child{border-bottom:1px solid var(--line)}
-  .plist li{padding:24px 0}
-  .plist h3{font-size:20.5px}
-  .rows .row{grid-template-columns:1fr;gap:6px;padding:24px 0}
-  .rows h3{font-size:20.5px}
-  .years li{grid-template-columns:1fr;gap:2px;padding:20px 0}
-  th{width:6.4em}
-  table{font-size:16px}
-  .caution{padding:22px 20px 24px}
-  .phead{height:clamp(340px,56vh,460px)}
-  .phead h1{font-size:30px}
-  .intro .actions .btn{flex:1 1 100%;text-align:center}
-  .letter p{font-size:17.5px;line-height:1.95}
-  .foot{padding:60px 0 120px}
-  .foot-in{grid-template-columns:1fr;gap:30px}
-  .dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sand);border-top:1px solid var(--ink)}
-  .dock a{text-align:center;padding:15px 8px calc(15px + env(safe-area-inset-bottom));text-decoration:none;font-weight:500;color:var(--ink);font-size:16px}
-  .dock a:first-child{background:var(--ink);color:var(--sand)}
+  .anim .rv{transform:translateY(36px)}
+  .cols,.duo,.duo.flip,.who,.who.flip,.pair,.tri,.rows.grid2,.cv.two,.eq{grid-template-columns:minmax(0,1fr)}
+  .duo.flip .duo-fig,.who.flip .who-id{order:0}
+  .hero{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px) + var(--m))}   /* 아래 연락 줄이 둥근 사진 틀과 문구를 가리지 않게 틀을 그 위에서 끝냅니다. */
+  .hero-fig img{object-position:42% 50%}
+  .say br,.hero-copy br,.ptitle br{display:none}
+  .tlist a{grid-template-columns:92px minmax(0,1fr) auto;gap:2px 16px;padding:14px 0}
+  .tl-fig{grid-column:1;grid-row:1 / span 2;aspect-ratio:1/1;border-radius:14px}
+  .tlist a:hover .tl-fig img,.tlist a:focus-visible .tl-fig img{transform:none}
+  .tlist strong{grid-column:2;grid-row:1;align-self:end;font-size:23px}
+  .tlist span{grid-column:2;grid-row:2;align-self:start;font-size:15px}
+  .tlist .ar{grid-column:3;grid-row:1 / span 2}
+  .tlist:hover a{opacity:1}
+  .docs{grid-template-columns:minmax(0,400px)}
+  .phead-fig{height:52vh;height:52svh}
+  .phead-txt{padding-left:10px;padding-right:10px}
+  .wide{aspect-ratio:4/3}
+  .duo-fig,.duo-fig.land{aspect-ratio:4/3}
+  .map{height:320px}
+  .years li{grid-template-columns:minmax(0,1fr)}
+  .info{grid-template-columns:minmax(0,1fr);gap:2px}
+  .info dd{margin-bottom:14px}
+  .fee tbody th{width:46%}
+  .cv.two{gap:26px}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .foot{padding-left:18px;padding-right:18px}
+  .faq details p{padding-right:0}
+  .quick{display:none}
+  .mbar{position:fixed;z-index:25;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(242,239,234,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -8px 28px rgba(28,38,52,.07)}
+  .mbar a{display:flex;align-items:center;justify-content:center;height:56px;font-size:16px;font-weight:600;color:var(--ink)}
 }
 
+/* 메뉴가 좁아지는 중간 폭 */
+@media (min-width:821px) and (max-width:1040px){
+  .bar{padding-left:calc(var(--m) + 14px);padding-right:calc(var(--m) + 14px)}
+  .nav{font-size:14px;gap:6px 13px}
+  .nav .tel{display:none}
+  .eq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tri{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tri > :first-child{grid-column:1 / -1}
+}
+
+/* ───── 움직임을 줄이도록 설정한 경우 ───── */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-@media print{
-  .strip,.dock,.menu-btn{display:none}
-  .bar{position:static}
-  html.js .page{display:block}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .wide img{transform:none}
+  .flow-track{transform:none !important}
+  .js.bar-hide .bar{transform:none}
 }
