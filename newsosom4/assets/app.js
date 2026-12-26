@@ -1,5 +1,5 @@
 /* 소솜피부과 시안 4 · 지면
-   하는 일: 쪽을 바꿀 때 메뉴 표시와 제목 맞추기, 휴대폰 메뉴, 확인 표시 끄기, 화면에 들어올 때 천천히 나타나기.
+   하는 일: 쪽을 바꿀 때 메뉴 표시와 제목 맞추기, 휴대폰 메뉴, 화면에 들어올 때 천천히 나타나기.
    쪽을 바꾸는 일 자체는 index.html 머리의 짧은 스크립트와 CSS가 맡습니다. */
 (function(){
   var doc=document.documentElement;
@@ -28,19 +28,13 @@
   window.addEventListener('hashchange',show);
   show();
 
+  /* 지금 보는 쪽의 메뉴를 다시 눌러도 휴대폰 메뉴가 닫히게 합니다. */
+  [].forEach.call(document.querySelectorAll('.nav a'),function(a){a.addEventListener('click',closeMenu);});
+
   if(menuBtn){
     menuBtn.addEventListener('click',function(){
       var open=document.body.classList.toggle('menu-open');
       menuBtn.setAttribute('aria-expanded',open?'true':'false');
-    });
-  }
-
-  var cleanBtn=document.getElementById('clean-btn');
-  if(cleanBtn){
-    cleanBtn.addEventListener('click',function(){
-      var on=document.body.classList.toggle('clean');
-      cleanBtn.setAttribute('aria-pressed',on?'true':'false');
-      cleanBtn.textContent=on?'확인 표시 켜기':'확인 표시 끄기';
     });
   }
 

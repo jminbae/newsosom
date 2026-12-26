@@ -1,5 +1,5 @@
 /* 소솜피부과 시안 1 「밤」
-   하는 일: 쪽 바꾸기(#이름), 휴대폰 메뉴, 확인 표시 끄기, 첫 화면 문구 후보, 화면에 들어올 때 천천히 나타나기. */
+   하는 일: 쪽 바꾸기(#이름), 휴대폰 메뉴, 첫 화면 문구 후보, 화면에 들어올 때 천천히 나타나기. */
 (function () {
   var doc = document.documentElement;
   var pages = [].slice.call(document.querySelectorAll('.page'));
@@ -30,6 +30,9 @@
   window.addEventListener('hashchange', show);
   show();
 
+  /* 지금 보는 쪽의 메뉴를 다시 눌러도 휴대폰 메뉴가 닫히게 합니다. */
+  [].forEach.call(document.querySelectorAll('.nav a'), function (a) { a.addEventListener('click', closeMenu); });
+
   if (menuBtn) {
     menuBtn.addEventListener('click', function () {
       var open = document.body.classList.toggle('menu-open');
@@ -37,14 +40,10 @@
     });
   }
 
-  var cleanBtn = document.getElementById('clean-btn');
-  if (cleanBtn) {
-    cleanBtn.addEventListener('click', function () {
-      var on = document.body.classList.toggle('clean');
-      cleanBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      cleanBtn.textContent = on ? '확인 표시 켜기' : '확인 표시 끄기';
-    });
-  }
+  /* 맨 위에서는 머리가 사진 위에 얹히고, 내려가면 남색 면이 됩니다. */
+  function onScroll() { doc.classList.toggle('scrolled', window.pageYOffset > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* 화면에 들어올 때 한 번 천천히 나타납니다. */
   var items = [].slice.call(document.querySelectorAll('[data-rv]'));

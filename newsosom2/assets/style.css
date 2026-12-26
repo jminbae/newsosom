@@ -1,0 +1,291 @@
+/* 소솜피부과 시안 2 「아침」
+   아이보리와 흰 바탕, 딥네이비 글자. 화면 가득한 사진이 이끌고 글은 짧게 둡니다.
+   움직임은 화면에 들어올 때 한 번 천천히 나타나는 것뿐입니다. */
+
+:root{
+  --ivory:#F7F4EE;      /* 바탕 */
+  --white:#FFFFFF;      /* 번갈아 놓는 구역 */
+  --navy:#14233B;       /* 제목, 깊은 띠, 바닥 */
+  --ink:#333F52;        /* 본문 */
+  --muted:#626E7E;      /* 덧붙이는 말 */
+  --sand:#7F653D;       /* 포인트 */
+  --line:rgba(20,35,59,.14);
+  --serif:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --w:1440px; --pad:56px; --gap:132px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ivory)}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.9 var(--sans);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+h1,h2,h3,p,figure,ul,ol,table{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:400;text-wrap:balance}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+::selection{background:var(--navy);color:var(--ivory)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+
+/* 검토용 띠 */
+.draft{background:var(--navy);color:#C9CFD8;font-size:12.5px;line-height:1.6}
+.draft .wrap{display:flex;align-items:center;padding-top:8px;padding-bottom:8px;max-width:none}
+.draft .sp{flex:1}
+.draft a{text-underline-offset:4px}
+.q{text-decoration:underline dotted var(--sand);text-decoration-thickness:1px;text-underline-offset:6px}
+body.clean .q{text-decoration:none}
+body.clean .review{display:none}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid var(--line);transition:background-color .3s ease,border-color .3s ease}
+/* 첫 화면 맨 위에서는 머리를 사진 위에 얹습니다. */
+body.over .top{background:transparent;border-bottom-color:transparent}
+body.over.menu-open .top{background:var(--ivory);border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;max-width:none}
+.logo{font-family:var(--serif);font-size:21px;font-weight:500;color:var(--navy);text-decoration:none;display:flex;align-items:baseline;gap:14px}
+.logo i{font-family:var(--sans);font-style:normal;font-weight:400;font-size:13.5px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:36px;font-size:15.5px}
+.nav a{text-decoration:none;padding:6px 0;color:var(--ink);border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--navy)}
+.nav .tel{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:500}
+.nav .home-link{display:none}
+.menu-btn{display:none;color:var(--navy);background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer}
+.menu-btn i{position:relative;display:block;width:22px;height:1.5px;margin:0 auto;background:currentColor}
+.menu-btn i::before,.menu-btn i::after{content:'';position:absolute;left:0;width:22px;height:1.5px;background:currentColor}
+.menu-btn i::before{top:-7px}
+.menu-btn i::after{top:7px}
+.menu-btn[aria-expanded="true"] i{background:transparent}
+.menu-btn[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* 사진 틀 */
+.ph{position:relative;overflow:hidden;background:#E7E3DA}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+
+/* 첫 화면: 사진 한 장이 화면을 채우고, 밝은 벽 쪽에 글을 얹습니다. */
+.hero{position:relative;margin-top:-77px;height:calc(100svh - 36px);min-height:600px;display:flex;align-items:center;overflow:hidden;background:#E4E5E4}
+.hero-ph{position:absolute;inset:0}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:60% 34%;transform:scaleX(-1)}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,244,238,.8) 0%,rgba(247,244,238,.62) 20%,rgba(247,244,238,0) 38%)}
+.hero-t{position:relative;width:100%;padding:77px var(--pad) 0}
+.hero h1{font-size:clamp(36px,4.2vw,74px);line-height:1.32;letter-spacing:-.015em}
+.hero .lead{max-width:min(24em,26vw);margin-top:30px;font-size:17.5px;line-height:1.95;color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:40px}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--navy);background:var(--navy);color:var(--ivory);text-decoration:none;font-size:15.5px;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums}
+.btn:hover{background:#0C182B}
+.btn.ghost{background:none;color:var(--navy)}
+.btn.ghost:hover{background:var(--white)}
+.more{display:inline-block;color:var(--navy);text-decoration:none;font-size:15.5px;padding-bottom:4px;border-bottom:1px solid var(--navy)}
+.more:hover{color:var(--sand);border-bottom-color:var(--sand)}
+
+/* 세 클리닉: 화면 폭을 셋으로 나눈 긴 사진 */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:4px;background:var(--ivory)}
+.trio a{display:block;text-decoration:none;background:var(--ivory)}
+.trio .ph{height:clamp(440px,70svh,760px)}
+.trio .t{padding:30px var(--pad) 72px 40px}
+.trio a:first-child .t{padding-left:var(--pad)}
+.trio h2{font-size:28px;line-height:1.4}
+.trio p{margin-top:10px;max-width:22em}
+.trio .go{display:inline-block;margin-top:18px;font-size:15px;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:3px}
+.trio a:hover .go{color:var(--sand);border-bottom-color:var(--sand)}
+
+/* 사진과 글을 반씩 나눈 넓은 구역 */
+.split{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);background:var(--white)}
+.split.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.split.ground{background:var(--ivory)}
+.split .ph{min-height:clamp(480px,74svh,780px)}
+.split .t{align-self:center;padding:88px clamp(40px,6.5vw,120px)}
+.split h2{font-size:34px;line-height:1.45;margin-bottom:28px}
+.split .t > p + p{margin-top:20px}
+.split .t p{max-width:30em}
+.split .more{margin-top:32px}
+
+/* 화면 폭 사진 띠 */
+.band{height:clamp(340px,60svh,680px)}
+
+/* 구역 */
+.sec{padding:var(--gap) 0}
+.sec.alt{background:var(--white)}
+.sec.navy{background:var(--navy);color:#C9CFD8}
+.sec.navy h2,.sec.navy h3{color:var(--ivory)}
+.sec.navy .more{color:var(--ivory);border-bottom-color:rgba(247,244,238,.6)}
+.sec.navy .plist li{border-top-color:rgba(247,244,238,.22)}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+.sec h2{font-size:34px;line-height:1.45}
+.sec h2 small{display:block;font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--muted);margin-top:10px}
+.note{font-size:15px;color:var(--muted);line-height:1.8}
+h2 + .note{margin-top:12px}
+.body > * + *{margin-top:22px}
+.body p,.plist p{max-width:36em}
+.big{font-family:var(--serif);font-size:23px;line-height:1.85;color:var(--navy)}
+.sign{margin-top:24px;font-size:15px;color:var(--muted)}
+.sign strong{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--navy);margin-left:10px}
+.use{color:var(--muted)}
+
+/* 의료진 두 분 */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.duo .ph{aspect-ratio:4/3;background:#8D8D9B}
+.duo h2,.duo h3{font-size:28px;margin-top:32px}
+.duo .big{margin-top:16px;font-size:20px;max-width:26em}
+.duo p + p{margin-top:14px}
+.duo .more{margin-top:10px}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+.pair .ph{aspect-ratio:4/3;background:#8D8D9B}
+.letter p{font-family:var(--serif);font-size:18.5px;line-height:2.05;color:var(--navy);max-width:34em}
+.letter p + p{margin-top:20px}
+
+/* 짧은 항목을 가로로 늘어놓는 목록 */
+.plist li{padding:24px 0 26px;border-top:1px solid var(--line)}
+.plist h3{font-size:21px;font-weight:500;line-height:1.5;margin-bottom:8px}
+.plist.grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px 48px}
+.plist.grid li{padding-bottom:8px}
+.h-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px 40px;margin-bottom:56px}
+
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 40px}
+.years li{border-top:1px solid var(--navy);padding-top:20px}
+.years b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;color:var(--navy);margin-bottom:8px}
+.years.v{display:block}
+.years.v li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.years.v b{font-size:18px;margin:0}
+
+/* 시술 하나: 이름, 설명, 부작용을 가로로 나란히 */
+.treat{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:56px;align-items:start}
+.caution{background:var(--white);padding:30px 32px 32px}
+.sec.alt .caution{background:var(--ivory)}
+.caution h3{font-family:var(--sans);font-size:inherit;font-weight:600;color:var(--navy);margin-bottom:10px}
+.caution li{position:relative;padding-left:14px}
+.caution li::before{content:"";position:absolute;left:0;top:.9em;width:5px;height:1px;background:var(--navy)}
+.caution li + li{margin-top:6px}
+.plist + .caution{margin-top:48px}
+
+table{width:100%;border-collapse:collapse;font-size:16.5px}
+th,td{text-align:left;padding:17px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
+th{width:9.5em;color:var(--navy);font-weight:500;padding-right:20px}
+tr:last-child th,tr:last-child td{border-bottom:1px solid var(--line)}
+td small{display:block;color:var(--muted);font-size:14.5px}
+.fees th{width:auto}
+.fees thead th{font-size:14px;color:var(--muted);font-weight:400}
+.fees td{padding-right:14px}
+.fees td:last-child{white-space:nowrap;padding-right:0}
+
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:21px 40px 21px 0;position:relative;color:var(--navy);font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:15px;font-size:22px;font-weight:300;color:var(--navy)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 24px;max-width:36em}
+
+/* 하위 쪽 머리: 글 반, 사진 반 */
+.phead{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);background:var(--ivory)}
+.phead .ph{min-height:clamp(480px,calc(100svh - 190px),760px)}
+.phead .t{align-self:center;padding:72px clamp(32px,4.5vw,84px) 72px var(--pad)}
+.phead .kicker{font-size:15px;color:var(--sand);margin-bottom:20px}
+.phead h1{font-size:clamp(32px,3.5vw,54px);line-height:1.38;letter-spacing:-.012em}
+.phead .lead{margin-top:26px;max-width:27em}
+.chips{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:32px}
+.chips a{font-size:15.5px;text-decoration:none;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:3px}
+.chips a:hover{color:var(--sand);border-bottom-color:var(--sand)}
+/* 병원 사진을 쓰는 쪽은 사진을 화면 폭으로 두고 글을 그 아래에 둡니다. */
+.phead.wide{display:block}
+.phead.wide .ph{min-height:0;height:clamp(380px,64svh,660px)}
+.phead.wide .t{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end;padding:72px var(--pad) 96px}
+.phead.wide .kicker{margin-bottom:16px}
+.phead.wide .lead{margin-top:0}
+.phead.wide .actions{margin-top:28px}
+.item{scroll-margin-top:100px}
+
+.cv{margin-top:80px}
+.cv h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--navy);margin:40px 0 10px}
+.cv li{font-size:16px;line-height:1.8;padding:10px 0;border-top:1px solid var(--line)}
+.cv li i{font-style:normal;color:var(--muted)}
+
+.map{background:var(--white);color:var(--muted);font-size:14px;aspect-ratio:16/7;display:flex;align-items:flex-end;padding:20px 24px}
+
+/* 바닥 */
+.foot{background:var(--navy);color:#AEB6C2;font-size:14.5px;line-height:1.9;padding:84px 0 92px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:48px}
+.foot h2{font-family:var(--serif);font-size:22px;color:var(--ivory);margin-bottom:8px}
+.foot a{text-decoration-color:rgba(174,182,194,.5);text-underline-offset:5px}
+.foot a:hover{color:var(--ivory)}
+.foot .motto{font-family:var(--serif);font-size:16.5px;color:#D9DDE3;margin-bottom:16px}
+.foot li + li{margin-top:4px}
+.dock{display:none}
+
+/* 나타나기: 스크립트가 돌 때만 숨겨 둡니다. */
+.js [data-rv]{opacity:0;transition:opacity .9s ease}
+.js [data-rv].in,.rv-all [data-rv]{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important}
+  .js [data-rv]{opacity:1}
+}
+
+@media (max-width:1180px){
+  :root{--pad:36px;--gap:104px}
+  .nav{gap:22px;font-size:14.5px}
+  .logo i{display:none}
+  .treat{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 48px}
+  .treat .caution{grid-column:2}
+  .plist.grid{--n:2 !important}
+  .pair{gap:48px}
+}
+@media (max-width:900px){
+  :root{--pad:22px;--gap:76px}
+  body{font-size:16.5px;line-height:1.85}
+  .top .wrap{height:62px}
+  .logo{font-size:20px}
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:62px;background:var(--ivory);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:4px var(--pad) 22px;font-size:18px;max-height:calc(100svh - 62px);overflow:auto}
+  body.menu-open .nav{display:flex}
+  .nav a{padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif)}
+  .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--line);color:var(--sand)}
+  .nav .home-link{display:block}
+  .nav .tel{font-family:var(--sans)}
+
+  /* 휴대폰: 얼굴은 위쪽에 두고 글은 아래 밝은 셔츠 쪽에 얹습니다. */
+  .hero{margin-top:-63px;height:calc(100svh - 36px - 54px);min-height:520px;align-items:flex-end}
+  .hero-ph img{object-position:60% 50%}
+  .hero-ph::after{background:linear-gradient(180deg,rgba(247,244,238,0) 44%,rgba(247,244,238,.84) 62%,rgba(247,244,238,.96) 100%)}
+  .hero-t{padding:0 var(--pad) 30px}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+  .hero .lead{max-width:26em;margin-top:16px;font-size:16px;line-height:1.8}
+  .hero .actions{display:none} /* 휴대폰에서는 아래 고정 버튼이 같은 일을 합니다. */
+  .actions .btn{flex:1 1 100%;text-align:center}
+
+  .trio{grid-template-columns:1fr;gap:0}
+  .trio .ph{height:auto;aspect-ratio:1/1}
+  .trio .t,.trio a:first-child .t{padding:22px var(--pad) 48px}
+  .trio h2{font-size:24px}
+
+  .split,.split.half,.phead{grid-template-columns:1fr}
+  .split .ph,.phead .ph{min-height:0;aspect-ratio:4/3}
+  .split .t{padding:44px var(--pad) 64px}
+  .split h2,.sec h2{font-size:26px}
+  .split h2{margin-bottom:20px}
+  .band{height:auto;aspect-ratio:4/3}
+  .phead .ph{order:-1}
+  .phead .t{padding:40px var(--pad) 56px}
+  .phead.wide .ph{height:auto}
+  .phead.wide .t{grid-template-columns:1fr;gap:22px;padding:40px var(--pad) 56px}
+
+  .cols,.pair,.duo,.treat{grid-template-columns:1fr;gap:28px}
+  .duo{gap:56px}
+  .duo h2,.duo h3{font-size:24px;margin-top:22px}
+  .treat .caution{grid-column:auto}
+  .caution{padding:24px 22px 26px}
+  .big{font-size:19.5px}
+  .letter p{font-size:17.5px;line-height:1.95}
+  .plist.grid{--n:1 !important;gap:0}
+  .plist.grid li{padding-bottom:22px}
+  .h-row{margin-bottom:32px}
+  .years{grid-template-columns:1fr;gap:20px}
+  .years.v li{grid-template-columns:1fr;gap:2px}
+  .cv{margin-top:48px}
+  th{width:7.6em}
+  .foot{padding:60px 0 124px}
+  .foot .wrap{grid-template-columns:1fr;gap:28px}
+  .dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--white);border-top:1px solid var(--line)}
+  .dock a{text-align:center;padding:15px 8px calc(15px + env(safe-area-inset-bottom));text-decoration:none;color:var(--navy);font-size:15.5px}
+  .dock a:first-child{background:var(--navy);color:var(--ivory);font-weight:500}
+}
+@media print{.draft,.dock{display:none}.top{position:static}.page[hidden]{display:block !important}}
