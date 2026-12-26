@@ -489,3 +489,5 @@ main{transition:opacity .8s ease}
   *,*::before,*::after{transition:none !important;animation:none !important}
   .rail{scroll-behavior:auto}
 }
+/* 티맵 길찾기는 손가락으로 쓰는 기기에서만 보입니다 */
+@media (hover:hover) and (pointer:fine){.tmap-go{display:none!important}}

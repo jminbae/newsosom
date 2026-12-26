@@ -400,3 +400,5 @@ h2 + .txt,.lab + .txt,h3 + .txt{margin-top:18px}
   .flow-track{transform:none !important}
   .js.bar-hide .bar{transform:none}
 }
+/* 티맵 길찾기는 손가락으로 쓰는 기기에서만 보입니다 */
+@media (hover:hover) and (pointer:fine){.tmap-go{display:none!important}}

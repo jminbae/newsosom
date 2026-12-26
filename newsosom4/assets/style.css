@@ -435,3 +435,5 @@ html.at-foot .quick{opacity:0;visibility:hidden;transition:opacity .25s ease,vis
   *,*::before,*::after{animation:none !important;transition:none !important}
   .px img{transform:translate3d(0,-6.9%,0)}
 }
+/* 티맵 길찾기는 손가락으로 쓰는 기기에서만 보입니다 */
+@media (hover:hover) and (pointer:fine){.tmap-go{display:none!important}}

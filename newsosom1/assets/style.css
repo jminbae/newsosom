@@ -495,3 +495,5 @@ h3{font-size:clamp(19px,1.5vw,23px);font-weight:600;letter-spacing:-.03em;line-h
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* 티맵 길찾기는 손가락으로 쓰는 기기에서만 보입니다 */
+@media (hover:hover) and (pointer:fine){.tmap-go{display:none!important}}
