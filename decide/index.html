@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f2ea">
+<meta name="format-detection" content="telephone=no">
+<title>소솜피부과 홈페이지 결정</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top" hidden>
+  <div class="top-row top-main">
+    <a class="top-title" id="top-title" href="#">소솜피부과 홈페이지 결정</a>
+    <p class="top-side"><span id="save-soft"></span><span id="progress-text" aria-hidden="true"></span></p>
+  </div>
+  <div class="top-row" id="top-warn" hidden>
+    <button type="button" class="save" id="save-state"></button>
+  </div>
+  <div class="bar" id="bar" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i id="bar-fill"></i></div>
+</header>
+
+<main id="main"></main>
+
+<nav class="foot" id="foot" aria-label="질문 넘기기" hidden>
+  <div class="foot-in">
+    <button type="button" class="btn-text" id="prev">이전</button>
+    <button type="button" class="btn" id="next">다음</button>
+  </div>
+</nav>
+
+<dialog class="sheet" id="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">의견 남기기</h2>
+  <textarea class="inp" id="notes-field" rows="7" aria-labelledby="notes-title"></textarea>
+  <div class="sheet-end">
+    <button type="button" class="btn" id="notes-close">닫기</button>
+  </div>
+</dialog>
+
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+
+<noscript><p class="plain">이 화면은 자바스크립트를 켜야 보입니다.</p></noscript>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

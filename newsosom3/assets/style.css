@@ -175,6 +175,7 @@ h2 + .txt,.lab + .txt,h3 + .txt{margin-top:18px}
 .who.flip .who-id{order:2}
 .portrait{margin-bottom:22px}
 .who-say .say{max-width:22em}
+.who-say > .cv:first-child{margin-top:0}
 
 /* 공간: 글이 지나가는 동안 왼쪽 사진이 겹쳐 바뀝니다(넓은 화면). 좁은 화면에서는 글마다 사진이 붙습니다. */
 .space{margin-top:clamp(36px,4.4vw,68px)}
