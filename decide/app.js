@@ -577,58 +577,80 @@
 
   /* ---------- 첫 화면 ---------- */
 
-  function reviewLayout(previewPath, title, content) {
+  function reviewLayout(previewPath, title, content, question) {
     var route = previewPath.split(':');
     var page = route[0], spot = route[1], data = captures[page];
     if (!data) return content;
 
+    var desktop = '(min-width:960px)';
     var src = 'full-pages/' + page;
-    function capture(alt) {
-      return h('picture', null,
-        h('source', { media: '(min-width:1000px)', srcset: src + '-pc.jpg', width: data.pc.width, height: data.pc.height }),
-        h('img', { class: 'review-capture', src: src + '-mobile.jpg', width: data.mobile.width, height: data.mobile.height, alt: alt }));
-    }
+    var capture = h('picture', null,
+      h('source', { media: desktop, srcset: src + '-pc.jpg', width: data.pc.width, height: data.pc.height }),
+      h('img', { class: 'review-capture', src: src + '-mobile.jpg', width: data.mobile.width, height: data.mobile.height,
+        alt: title + ' · 2번 시안 전체 페이지' + (spot ? ', 해당 위치에 테두리 표시' : '') }));
+    var sheet = h('div', { class: 'review-page' }, capture);
+    var markers = {};
+    ['mobile', 'pc'].forEach(function (mode) {
+      var size = data[mode], rect = size.spots[spot];
+      if (!rect) return;
+      var marker = h('span', { class: 'review-mark review-mark-' + mode, 'aria-hidden': 'true' });
+      marker.style.left = rect[0] / size.width * 100 + '%';
+      marker.style.top = rect[1] / size.height * 100 + '%';
+      marker.style.width = rect[2] / size.width * 100 + '%';
+      marker.style.height = rect[3] / size.height * 100 + '%';
+      sheet.append(marker);
+      markers[mode] = marker;
+    });
 
-    var detailMark = h('span', { class: 'review-detail-mark', 'aria-hidden': 'true', hidden: !spot });
-    var pageMark = h('span', { class: 'review-page-mark', 'aria-hidden': 'true', hidden: !spot });
-    var detail = h('div', { class: 'review-detail' },
-      capture(title + ' · ' + (spot ? '수정 위치 주변' : '페이지 첫 화면')), detailMark);
-    var overview = h('div', { class: 'review-overview' },
-      capture(title + ' · 2번 시안 전체 페이지' + (spot ? ', 해당 위치 표시' : '')), pageMark);
-
-    function position(mode) {
-      var size = data[mode], rect = size.spots[spot], mobile = mode === 'mobile';
-      var height = rect
-        ? Math.min(mobile ? 270 : 395, Math.max(mobile ? 126 : 190, rect[3] + (mobile ? 46 : 78)))
-        : (mobile ? 205 : 345);
-      var visibleWidth = rect
-        ? Math.min(size.width, Math.max(mobile ? 274 : 625, rect[2] + (mobile ? 36 : 100)))
-        : size.width;
-      var start = 0, left = 0;
-      if (rect) {
-        var pad = rect[3] >= height ? 18 : (height - rect[3]) / 2;
-        start = Math.max(0, Math.min(rect[1] - pad, size.height - height));
-        left = Math.max(0, Math.min(rect[0] - (visibleWidth - rect[2]) / 2, size.width - visibleWidth));
-        detailMark.style.setProperty('--' + mode + '-left', (rect[0] - left) / visibleWidth * 100 + '%');
-        detailMark.style.setProperty('--' + mode + '-top', (rect[1] - start) / height * 100 + '%');
-        detailMark.style.setProperty('--' + mode + '-width', rect[2] / visibleWidth * 100 + '%');
-        detailMark.style.setProperty('--' + mode + '-height', rect[3] / height * 100 + '%');
-        pageMark.style.setProperty('--' + mode + '-start', rect[1] / size.height * 100 + '%');
-        pageMark.style.setProperty('--' + mode + '-size', rect[3] / size.height * 100 + '%');
-      }
-      detail.style.setProperty('--' + mode + '-ratio', visibleWidth + ' / ' + height);
-      detail.style.setProperty('--' + mode + '-image-width', size.width / visibleWidth * 100 + '%');
-      detail.style.setProperty('--' + mode + '-x-offset', -left / size.width * 100 + '%');
-      detail.style.setProperty('--' + mode + '-y-offset', -start / size.height * 100 + '%');
-      overview.style.setProperty('--' + mode + '-overview', size.width / size.height * (mobile ? 122 : 290) + 'px');
-    }
-    ['pc', 'mobile'].forEach(position);
-
-    var preview = h('aside', { class: 'review-panel', 'aria-label': '2번 시안 캡처' },
-      h('figure', null, h('figcaption', null, spot ? '수정할 부분' : '페이지 첫 화면'), detail),
-      h('figure', { class: 'review-map' }, h('figcaption', null, spot ? '전체 위치' : '전체 화면'), overview));
+    var preview = h('figure', { class: 'review-panel', 'aria-label': '2번 시안 전체 페이지' }, sheet);
     content.classList.add('review-content');
-    return h('div', { class: 'review-grid' }, preview, content);
+    var layout = h('div', { class: 'review-grid' + (question ? ' review-question' : '') }, content, preview);
+    if (question) layout.afterMount = function () {
+      var header = $('top'), footer = $('foot');
+      var wide = matchMedia(desktop).matches;
+      var marker = markers[wide ? 'pc' : 'mobile'];
+      layout.style.setProperty('--review-top', header.offsetHeight + 'px');
+
+      function showPosition() {
+        var room = window.innerHeight - header.offsetHeight - footer.offsetHeight;
+        var remaining = room - content.offsetHeight;
+        var pinned = remaining > (wide ? 10 : 110);
+        layout.classList.toggle('review-pinned', pinned);
+        if (!marker) return;
+        var bounds = marker.getBoundingClientRect();
+        if (wide && !pinned) {
+          content.style.marginTop = Math.max(0, bounds.top - layout.getBoundingClientRect().top - 50) + 'px';
+        }
+        var pageOffset = bounds.top - sheet.getBoundingClientRect().top;
+        var intro = wide
+          ? (pageOffset + Math.min(bounds.height, 60) < room - 24 ? pageOffset : Math.min(180, room * .27))
+          : Math.max(8, Math.min(245, remaining * .68, remaining - Math.min(bounds.height, remaining * .64) - 10));
+        var top = header.offsetHeight + (!wide && pinned ? content.offsetHeight : 0) + intro;
+        window.scrollTo(0, Math.max(0, window.scrollY + bounds.top - top));
+      }
+
+      if (marker && !wide && window.innerHeight - header.offsetHeight - footer.offsetHeight - content.offsetHeight < 245) {
+        var label = question.companion ? '두 줄 함께 수정하기' : (question.type === 'copy' ? '이 문구 수정하기' : '확인하고 답하기');
+        var editor = h('details', { class: 'review-editor' }, h('summary', null, label));
+        var body = content.querySelector('.q-body');
+        body.before(editor);
+        editor.append(body);
+        var note = content.querySelector('.note');
+        if (note) editor.append(note);
+        editor.addEventListener('toggle', function () {
+          if (!editor.open) { showPosition(); return; }
+          fitAll(editor);
+          if (window.innerHeight - header.offsetHeight - footer.offsetHeight - content.offsetHeight > 110) {
+            showPosition();
+          } else {
+            layout.classList.remove('review-pinned');
+            content.scrollIntoView({ block: 'start' });
+          }
+        });
+      }
+      showPosition();
+    };
+    return layout;
   }
 
   function viewHome() {
@@ -670,7 +692,7 @@
 
     return h('section', { class: 'home' },
       h('h1', { class: 'home-title', tabindex: '-1' }, '소솜피부과', h('br'), '2번 시안 피드백'),
-      h('p', { class: 'lead' }, '질문마다 수정할 구역과 전체 페이지에서의 위치를 보여 드립니다. 문구는 입력칸에서 바로 고칠 수 있습니다.'),
+      h('p', { class: 'lead' }, '질문을 열면 2번 시안 전체에서 수정할 위치에 테두리가 표시됩니다. 문구는 입력칸에서 바로 고칠 수 있습니다.'),
       scope,
       go,
       done ? h('p', { class: 'home-progress' }, list.length + '개 중 ' + done + '개 답변') : null,
@@ -729,10 +751,11 @@
 
     var where = h('a', { class: 'q-where', href: '#s=' + item.sec.id }, item.sec.title + (item.group ? ' · ' + item.group : ''));
     var title = h('h1', { class: 'q-title', id: 'q-title', tabindex: '-1' }, item.title);
-    var view = h('article', { class: 'q q-' + item.type }, where, title);
-    if (item.help) view.append(h('p', { class: 'q-help' }, item.help));
+    var view = h('article', { class: 'q q-' + item.type });
+    var intro = h('div', { class: 'question-intro' }, where, title,
+      item.help ? h('p', { class: 'q-help' }, item.help) : null,
+      item.image ? photo(item.image) : null);
     var preview = item.preview || item.sec.preview;
-    if (item.image) view.append(photo(item.image));
 
     var body;
     if (item.companion) {
@@ -742,9 +765,13 @@
         h('div', { class: 'paired-candidates' }, first.candidates, second.candidates));
     } else body = TYPES[item.type] ? TYPES[item.type](ctx, view) : h('p', { class: 'q-help' }, '이 질문은 지금 열 수 없습니다.');
     body.classList.add('q-body');
-    var content = h('div', { class: 'question-content' }, body);
-    if (preview) view.classList.add('with-review');
-    view.append(preview ? reviewLayout(preview, item.title, content) : content);
+    var content = h('div', { class: 'question-content' }, intro, body);
+    if (preview) {
+      view.classList.add('with-review');
+      var layout = reviewLayout(preview, item.title, content, item);
+      view.append(layout);
+      view.afterMount = layout.afterMount;
+    } else view.append(content);
 
     if (item.type !== 'text' && item.type !== 'page') {
       var toggle = h('button', { type: 'button', class: 'quiet note-open', 'aria-expanded': 'false' }, '덧붙일 말');
