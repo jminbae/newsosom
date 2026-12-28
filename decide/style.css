@@ -126,6 +126,7 @@ main>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 .review-grid{display:grid;gap:16px;width:100%;min-width:0}
 .review-content{min-width:0;align-self:start}
 .review-content{scroll-margin-top:var(--review-top)}
+.review-content :is(summary,textarea,input,button){scroll-margin-top:calc(var(--review-top) + 8px);scroll-margin-bottom:var(--foot-h)}
 .review-question .review-content{padding:8px 0 14px;background:var(--bg)}
 .review-pinned .review-content{position:sticky;top:var(--review-top);z-index:1}
 .review-content .q-body{margin-top:14px}

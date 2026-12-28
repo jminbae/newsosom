@@ -547,8 +547,16 @@
   }
 
   var firstRender = true;
+  var stopReviewResize;
+  function releaseReviewResize() {
+    if (!stopReviewResize) return;
+    stopReviewResize();
+    stopReviewResize = null;
+  }
+
   function render() {
     clearTimeout(advanceTimer);
+    releaseReviewResize();
     flushAll();
     cur = parseRoute();
     if (cur.v !== 'q' || (backToSum && backToSum !== cur.item.id)) backToSum = null;
@@ -569,6 +577,7 @@
   }
 
   function renderPlain(text) {
+    releaseReviewResize();
     $('top').hidden = true;
     $('foot').hidden = true;
     document.body.className = 'on-plain';
@@ -611,9 +620,13 @@
       var marker = markers[wide ? 'pc' : 'mobile'];
       layout.style.setProperty('--review-top', header.offsetHeight + 'px');
 
+      function roomAfterAnswer() {
+        return window.innerHeight - header.offsetHeight - footer.offsetHeight - content.offsetHeight;
+      }
+
       function showPosition() {
         var room = window.innerHeight - header.offsetHeight - footer.offsetHeight;
-        var remaining = room - content.offsetHeight;
+        var remaining = roomAfterAnswer();
         var pinned = remaining > (wide ? 10 : 110);
         layout.classList.toggle('review-pinned', pinned);
         if (!marker) return;
@@ -629,7 +642,7 @@
         window.scrollTo(0, Math.max(0, window.scrollY + bounds.top - top));
       }
 
-      if (marker && !wide && window.innerHeight - header.offsetHeight - footer.offsetHeight - content.offsetHeight < 245) {
+      if (marker && !wide && roomAfterAnswer() < 245) {
         var label = question.companion ? '두 줄 함께 수정하기' : (question.type === 'copy' ? '이 문구 수정하기' : '확인하고 답하기');
         var editor = h('details', { class: 'review-editor' }, h('summary', null, label));
         var body = content.querySelector('.q-body');
@@ -640,7 +653,7 @@
         editor.addEventListener('toggle', function () {
           if (!editor.open) { showPosition(); return; }
           fitAll(editor);
-          if (window.innerHeight - header.offsetHeight - footer.offsetHeight - content.offsetHeight > 110) {
+          if (roomAfterAnswer() > 110) {
             showPosition();
           } else {
             layout.classList.remove('review-pinned');
@@ -649,6 +662,21 @@
         });
       }
       showPosition();
+      if (typeof ResizeObserver !== 'undefined') {
+        var observer = new ResizeObserver(function () {
+          if (!layout.classList.contains('review-pinned') || roomAfterAnswer() >= 16) return;
+          var answerTop = content.getBoundingClientRect().top;
+          layout.classList.remove('review-pinned');
+          if (wide) {
+            content.style.marginTop = Math.max(0, answerTop - layout.getBoundingClientRect().top) + 'px';
+          } else {
+            var focused = document.activeElement;
+            (content.contains(focused) ? focused : content).scrollIntoView({ block: 'nearest' });
+          }
+        });
+        observer.observe(content);
+        stopReviewResize = function () { observer.disconnect(); };
+      }
     };
     return layout;
   }
