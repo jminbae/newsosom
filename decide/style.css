@@ -84,19 +84,21 @@ main>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 
 /* ---------- 첫 화면 ---------- */
 
-.home{padding-top:clamp(20px,9vh,96px)}
+.home{max-width:560px;padding-top:clamp(16px,5vh,60px)}
+.home-intro{padding-bottom:26px}
+.home-brand{margin-bottom:8px;font-size:15px;font-weight:650}
 .home-title{font-family:var(--serif);font-weight:600;font-size:clamp(36px,9.6vw,60px);line-height:1.24;letter-spacing:-.035em}
-.home-progress{margin-top:14px;font-size:16px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.home .btn-wide{margin-top:16px}
-.home-line{margin-top:14px;font-size:14px;color:var(--ink-3)}
-.home .rows{margin-top:28px}
-.home-notes{margin-top:18px}
-
-.scope{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px}
-.scope-opt{position:relative;display:inline-flex;align-items:baseline;gap:7px;min-height:48px;padding-top:12px;font-size:17px;color:var(--ink-3);cursor:pointer}
-.scope-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.scope-opt.on{color:var(--ink);font-weight:700}
-.scope-opt:focus-within{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.home-intro .btn{margin-top:21px;min-height:48px}
+.home-line{margin-top:10px;font-size:13px;color:var(--ink-3)}
+.home-pages-title{font-size:13px;font-weight:650;color:var(--ink-3);margin-bottom:7px}
+.home-pages{border-top:1px solid var(--soft)}
+.home-pages .row-link{min-height:46px;padding:10px 4px 10px 0;border-bottom:1px solid var(--soft);font-size:17px;font-weight:500}
+.home-pages .row-link::after{content:"";width:7px;height:7px;margin-left:auto;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.home-pages .row-link:has(.num){column-gap:12px}
+.home-pages .num{margin-left:auto;font-size:13px;font-weight:400}
+.home-pages .row-link:has(.num)::after{margin-left:0}
+.home-resources{display:flex;flex-wrap:wrap;gap:0 17px;margin-top:16px;font-size:13px;color:var(--ink-3)}
+.home-resources a,.home-resources .quiet{display:inline-flex;align-items:center;min-height:44px;font-size:inherit}
 
 .rows{margin-top:6px}
 .rows-head{margin:34px 0 0;font-size:14px;font-weight:600;color:var(--ink-3)}
@@ -123,27 +125,34 @@ main>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 .note .field{margin-top:0}
 
 .with-review.view{animation:none}
-.review-grid{display:grid;gap:16px;width:100%;min-width:0}
+.review-grid{display:grid;gap:20px;width:100%;min-width:0}
 .review-content{min-width:0;align-self:start}
-.review-content{scroll-margin-top:var(--review-top)}
-.review-content :is(summary,textarea,input,button){scroll-margin-top:calc(var(--review-top) + 8px);scroll-margin-bottom:var(--foot-h)}
-.review-question .review-content{padding:8px 0 14px;background:var(--bg)}
-.review-pinned .review-content{position:sticky;top:var(--review-top);z-index:1}
-.review-content .q-body{margin-top:14px}
+.review-content .q-body{margin-top:22px}
 .review-panel{min-width:0}
-.review-page{position:relative;background:var(--paper);outline:1px solid var(--soft)}
+.review-page{position:relative;background:var(--paper)}
 .review-page picture,.review-capture{display:block;width:100%;height:auto}
-.review-mark{position:absolute;pointer-events:none;border:3px solid #ab5e16}
+.review-mark{position:absolute;pointer-events:none;outline:2px solid #a76528;outline-offset:2px}
 .review-mark-pc{display:none}
-.review-editor summary{padding:8px 0;cursor:pointer;font-weight:600}
+.review-context{position:sticky;top:var(--review-top);z-index:2;display:flex;align-items:baseline;gap:10px;
+  padding:9px var(--pad);background:var(--paper);border-top:1px solid var(--soft);border-bottom:1px solid var(--soft)}
+.review-context a{flex:0 0 auto;color:var(--ink-3);font-size:12px}
+.review-context a::after{content:"";display:inline-block;width:1px;height:10px;margin-left:10px;background:var(--soft)}
+.review-context h1{font-size:14px;font-weight:650;line-height:1.45}
+.review-editor{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:87dvh;margin:0;
+  overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:14px 14px 0 0}
+.review-editor .review-content{padding:20px var(--pad) calc(26px + env(safe-area-inset-bottom))}
+.review-editor .question-intro{position:relative;padding-right:60px}
+.review-editor .q-title{font-size:23px;margin:0}
+.review-editor .q-help{font-size:14px;margin-top:8px}
+.review-done{position:absolute;right:0;top:-6px;min-width:48px;min-height:44px;font-size:15px;font-weight:650}
+.review-editor .inp,.review-question>.review-content .inp{background:#fff;border:1px solid #dcd7cd}
 .copy-candidate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.paired-copy{gap:10px}
+.paired-copy{gap:14px}
 .copy-editor>.field,.paired-copy>.field{margin-top:0}
-.paired-candidates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.paired-candidates .copy-candidates[open]{grid-column:1 / -1}
-.copy-candidates{margin:6px 0 0}
-.copy-candidates summary{cursor:pointer;padding:8px 0;color:var(--ink-2);font-size:15px}
-.copy-candidate{display:block;width:100%;padding:10px 12px;margin-top:4px;border-radius:3px;background:var(--paper);text-align:left}
+.copy-candidates{margin:8px 0 0;border-top:1px solid var(--soft)}
+.copy-candidates summary{cursor:pointer;padding:10px 0;color:var(--ink-2);font-size:14px}
+.candidate-group>p{margin-top:12px;color:var(--ink-3);font-size:13px;font-weight:600}
+.copy-candidate{display:block;width:100%;padding:9px 0;border-bottom:1px solid var(--soft);text-align:left}
 .copy-candidate-label{display:block;font-size:13px;color:var(--ink-3)}
 
 /* 고르는 질문은 선택지를 엄지 닿는 아래쪽에 둡니다(휴대폰). */
@@ -327,6 +336,13 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 .foot{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom))}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--col);margin:0 auto}
 .foot .btn{margin-left:auto;min-width:148px}
+.foot.with-edit{background:var(--paper);border-top:1px solid var(--soft);padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+.with-edit .foot-in{display:grid;grid-template-columns:minmax(45px,1fr) minmax(124px,1.7fr) minmax(45px,1fr);gap:8px}
+.with-edit .btn{width:100%;min-width:0;margin:0;padding:0 7px;font-size:14px;min-height:46px}
+.with-edit #prev{grid-column:1;grid-row:1;text-align:left;font-size:14px;padding:0}
+.with-edit #edit-review{grid-column:2;grid-row:1}
+.with-edit #next{grid-column:3;grid-row:1;background:none;color:var(--ink);text-align:right;justify-content:flex-end;padding:0}
+.with-edit #next:hover{color:var(--ink-2)}
 
 /* ---------- 넓은 화면 ---------- */
 
@@ -367,21 +383,22 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 }
 
 @media (min-width:960px){
-  main>.with-review{max-width:1360px}
-  .review-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-areas:"page answers";align-items:start;gap:30px}
+  main>.with-review{max-width:1240px}
+  .review-mode .top-row,.review-mode .foot-in{max-width:1240px}
+  .review-grid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);grid-template-areas:"page answers";align-items:start;gap:40px}
   .review-panel{grid-area:page}
   .review-content{grid-area:answers}
+  .review-question .review-content{position:sticky;top:calc(var(--review-top) + 20px);padding-left:24px;border-left:1px solid var(--soft);
+    max-height:calc(100dvh - var(--review-top) - var(--foot-h) - 38px);overflow-y:auto;scrollbar-gutter:stable}
+  .review-question .q-title{font-size:clamp(24px,2.25vw,34px)}
+  .review-question .q-help{font-size:15px}
   .review-mark-pc{display:block}
   .review-mark-mobile{display:none}
 }
 
 @media (max-width:959px){
-  .with-review .q-where{min-height:27px}
-  .review-question .q-title{font-size:clamp(21px,5.9vw,28px)}
-  .review-question .q-help{margin-top:4px;font-size:14px}
-  .review-content .q-body{margin-top:10px}
-  .review-content .note{margin-top:4px}
-  .review-content .note-open{min-height:31px}
-  .paired-candidates summary{padding:4px 0}
-  .review-pinned .review-content{box-shadow:0 1px var(--soft)}
+  body:has(.review-context) main{padding-top:0;padding-left:0;padding-right:0}
+  body:has(.review-context) .top{background:var(--paper)}
+  .review-question{gap:0}
+  .review-context,.review-question .review-panel{width:100%}
 }
