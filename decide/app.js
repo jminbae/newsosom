@@ -581,51 +581,53 @@
     var route = previewPath.split(':');
     var page = route[0], spot = route[1], data = captures[page];
     if (!data) return content;
+
     var src = 'full-pages/' + page;
-    var desktop = '(min-width:1000px)';
-    var capture = h('picture', null,
-      h('source', { media: desktop, srcset: src + '-pc.jpg', width: data.pc.width, height: data.pc.height }),
-      h('img', { class: 'review-capture', src: src + '-mobile.jpg', width: data.mobile.width, height: data.mobile.height,
-        alt: title + ' · 2번 시안 전체 페이지' + (spot ? ', 해당 위치에 테두리 표시' : '') }));
-    var sheet = h('div', { class: 'review-page' }, capture);
-    var scroll = h('div', { class: 'review-scroll', tabindex: '0', role: 'region', 'aria-label': '2번 시안 전체 페이지' }, sheet);
-    var controls = h('div', { class: 'review-controls' });
-    function mark(mode) {
-      var size = data[mode], rect = size.spots[spot];
-      if (!rect) return;
-      var marker = h('span', { class: 'review-mark review-mark-' + mode, 'aria-hidden': 'true' });
-      marker.style.left = rect[0] / size.width * 100 + '%';
-      marker.style.top = rect[1] / size.height * 100 + '%';
-      marker.style.width = rect[2] / size.width * 100 + '%';
-      marker.style.height = rect[3] / size.height * 100 + '%';
-      sheet.append(marker);
+    function capture(alt) {
+      return h('picture', null,
+        h('source', { media: '(min-width:1000px)', srcset: src + '-pc.jpg', width: data.pc.width, height: data.pc.height }),
+        h('img', { class: 'review-capture', src: src + '-mobile.jpg', width: data.mobile.width, height: data.mobile.height, alt: alt }));
     }
-    function showSpot() {
-      var mode = matchMedia(desktop).matches ? 'pc' : 'mobile';
-      var marker = sheet.querySelector('.review-mark-' + mode);
-      if (marker) scroll.scrollTop = Math.max(0, marker.offsetTop - 44);
+
+    var detailMark = h('span', { class: 'review-detail-mark', 'aria-hidden': 'true', hidden: !spot });
+    var pageMark = h('span', { class: 'review-page-mark', 'aria-hidden': 'true', hidden: !spot });
+    var detail = h('div', { class: 'review-detail' },
+      capture(title + ' · ' + (spot ? '수정 위치 주변' : '페이지 첫 화면')), detailMark);
+    var overview = h('div', { class: 'review-overview' },
+      capture(title + ' · 2번 시안 전체 페이지' + (spot ? ', 해당 위치 표시' : '')), pageMark);
+
+    function position(mode) {
+      var size = data[mode], rect = size.spots[spot], mobile = mode === 'mobile';
+      var height = rect
+        ? Math.min(mobile ? 270 : 395, Math.max(mobile ? 126 : 190, rect[3] + (mobile ? 46 : 78)))
+        : (mobile ? 205 : 345);
+      var visibleWidth = rect
+        ? Math.min(size.width, Math.max(mobile ? 274 : 625, rect[2] + (mobile ? 36 : 100)))
+        : size.width;
+      var start = 0, left = 0;
+      if (rect) {
+        var pad = rect[3] >= height ? 18 : (height - rect[3]) / 2;
+        start = Math.max(0, Math.min(rect[1] - pad, size.height - height));
+        left = Math.max(0, Math.min(rect[0] - (visibleWidth - rect[2]) / 2, size.width - visibleWidth));
+        detailMark.style.setProperty('--' + mode + '-left', (rect[0] - left) / visibleWidth * 100 + '%');
+        detailMark.style.setProperty('--' + mode + '-top', (rect[1] - start) / height * 100 + '%');
+        detailMark.style.setProperty('--' + mode + '-width', rect[2] / visibleWidth * 100 + '%');
+        detailMark.style.setProperty('--' + mode + '-height', rect[3] / height * 100 + '%');
+        pageMark.style.setProperty('--' + mode + '-start', rect[1] / size.height * 100 + '%');
+        pageMark.style.setProperty('--' + mode + '-size', rect[3] / size.height * 100 + '%');
+      }
+      detail.style.setProperty('--' + mode + '-ratio', visibleWidth + ' / ' + height);
+      detail.style.setProperty('--' + mode + '-image-width', size.width / visibleWidth * 100 + '%');
+      detail.style.setProperty('--' + mode + '-x-offset', -left / size.width * 100 + '%');
+      detail.style.setProperty('--' + mode + '-y-offset', -start / size.height * 100 + '%');
+      overview.style.setProperty('--' + mode + '-overview', size.width / size.height * (mobile ? 122 : 290) + 'px');
     }
-    if (spot) {
-      ['pc', 'mobile'].forEach(mark);
-      var top = h('button', { type: 'button', class: 'quiet' }, '페이지 맨 위');
-      var target = h('button', { type: 'button', class: 'quiet' }, '수정 위치로');
-      top.addEventListener('click', function () { scroll.scrollTop = 0; });
-      target.addEventListener('click', showSpot);
-      controls.append(top, target);
-      requestAnimationFrame(showSpot);
-    }
-    var jump = h('button', { type: 'button', class: 'quiet review-jump' }, '질문으로 이동');
-    jump.addEventListener('click', function () {
-      content.focus({ preventScroll: true });
-      content.scrollIntoView({ block: 'start' });
-    });
-    content.classList.add('review-content');
-    content.tabIndex = -1;
-    controls.append(jump);
+    ['pc', 'mobile'].forEach(position);
+
     var preview = h('aside', { class: 'review-panel', 'aria-label': '2번 시안 캡처' },
-      h('p', { class: 'review-caption' }, spot ? '전체 페이지에서 수정할 위치를 표시했습니다.' : '2번 시안 전체 페이지'),
-      scroll,
-      controls);
+      h('figure', null, h('figcaption', null, spot ? '수정할 부분' : '페이지 첫 화면'), detail),
+      h('figure', { class: 'review-map' }, h('figcaption', null, spot ? '전체 위치' : '전체 화면'), overview));
+    content.classList.add('review-content');
     return h('div', { class: 'review-grid' }, preview, content);
   }
 
@@ -668,7 +670,7 @@
 
     return h('section', { class: 'home' },
       h('h1', { class: 'home-title', tabindex: '-1' }, '소솜피부과', h('br'), '2번 시안 피드백'),
-      h('p', { class: 'lead' }, '질문을 열면 2번 시안의 전체 페이지에서 수정할 위치가 표시됩니다. 문구는 입력칸에서 바로 고칠 수 있습니다.'),
+      h('p', { class: 'lead' }, '질문마다 수정할 구역과 전체 페이지에서의 위치를 보여 드립니다. 문구는 입력칸에서 바로 고칠 수 있습니다.'),
       scope,
       go,
       done ? h('p', { class: 'home-progress' }, list.length + '개 중 ' + done + '개 답변') : null,
@@ -732,12 +734,14 @@
     var preview = item.preview || item.sec.preview;
     if (item.image) view.append(photo(item.image));
 
-    var body = TYPES[item.type] ? TYPES[item.type](ctx, view) : h('p', { class: 'q-help' }, '이 질문은 지금 열 수 없습니다.');
-    body.classList.add('q-body');
+    var body;
     if (item.companion) {
-      var second = contextFor(byId[item.companion]);
-      body = h('div', { class: 'q-body paired-copy' }, body, TYPES[second.item.type](second, view));
-    }
+      var first = copyEditor(ctx);
+      var second = copyEditor(contextFor(byId[item.companion]));
+      body = h('div', { class: 'paired-copy' }, first.field, second.field,
+        h('div', { class: 'paired-candidates' }, first.candidates, second.candidates));
+    } else body = TYPES[item.type] ? TYPES[item.type](ctx, view) : h('p', { class: 'q-help' }, '이 질문은 지금 열 수 없습니다.');
+    body.classList.add('q-body');
     var content = h('div', { class: 'question-content' }, body);
     if (preview) view.classList.add('with-review');
     view.append(preview ? reviewLayout(preview, item.title, content) : content);
@@ -883,11 +887,12 @@
     return h('div', null, sentence, h('div', { class: 'pin' }, group, f.el));
   };
 
-  TYPES.copy = function (c) {
+  function copyEditor(c) {
     var item = c.item, m = c.model;
     var current = findBy(item.options, 'id', 'current');
     var initial = m.pick === 'blank' ? '' : (m.text || current.text);
-    var f = field(item.label || (item.parent ? item.title : '문구 수정'), initial, { multiline: true, rows: 2 });
+    var label = item.label || (item.parent ? item.title : '');
+    var f = field(label || '문구 수정', initial, { multiline: true, rows: label ? 1 : 2 });
 
     function save(delay) {
       var text = f.input.value;
@@ -899,7 +904,7 @@
 
     f.input.addEventListener('input', function () { save(700); });
     var candidates = h('details', { class: 'copy-candidates' },
-      h('summary', null, '문구 후보 보기'),
+      h('summary', null, label ? label + ' 후보' : '문구 후보 보기'),
       item.options.map(function (option) {
         var button = h('button', { type: 'button', class: 'copy-candidate' },
           h('span', { class: 'copy-candidate-label' }, option.from), option.text);
@@ -912,7 +917,12 @@
         });
         return button;
       }));
-    return h('div', { class: 'copy-editor' }, f.el, candidates);
+    return { field: f.el, candidates: candidates };
+  }
+
+  TYPES.copy = function (c) {
+    var editor = copyEditor(c);
+    return h('div', { class: 'copy-editor' }, editor.field, editor.candidates);
   };
 
   TYPES.text = function (c) {
@@ -1596,7 +1606,7 @@
     readStore();
     try { if (history.state && history.state.ov) history.replaceState(null, ''); } catch (e) { /* 방문 기록을 못 쓰는 브라우저 */ }
     if (reducedMotion()) document.documentElement.classList.add('still');
-    Promise.all(['questions.json?v=6', 'full-pages/positions.json'].map(function (path) {
+    Promise.all(['questions.json?v=7', 'full-pages/positions.json'].map(function (path) {
       return fetch(path, { cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error(path);
         return r.json();
