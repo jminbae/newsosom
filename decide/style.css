@@ -127,8 +127,20 @@ main>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 .review-content{scroll-margin-top:calc(var(--top-h) + 14px)}
 .review-content .q-body{margin-top:0}
 .review-caption{margin-bottom:8px;font-size:14px;color:var(--ink-2)}
-.review-capture{width:100%;height:auto;border:1px solid var(--soft);border-radius:4px;background:var(--paper)}
-.review-panel .review-jump{margin-top:0}
+.review-scroll{height:330px;height:clamp(270px,41svh,390px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--soft);border-radius:4px;background:var(--paper)}
+.review-scroll:focus-visible,.copy-candidate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.review-page{position:relative}
+.review-page picture,.review-capture{display:block;width:100%;height:auto}
+.review-mark{position:absolute;border:3px solid #ab5e16;pointer-events:none}
+.review-mark-pc{display:none}
+.review-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.review-panel .quiet{margin-top:0}
+.paired-copy{gap:14px}
+.copy-editor>.field{margin-top:0}
+.copy-candidates{margin:6px 0 0}
+.copy-candidates summary{cursor:pointer;padding:8px 0;color:var(--ink-2);font-size:15px}
+.copy-candidate{display:block;width:100%;padding:10px 12px;margin-top:4px;border-radius:3px;background:var(--paper);text-align:left}
+.copy-candidate-label{display:block;font-size:13px;color:var(--ink-3)}
 
 /* 고르는 질문은 선택지를 엄지 닿는 아래쪽에 둡니다(휴대폰). */
 .q-choice .q-body>.opts,
@@ -160,7 +172,6 @@ main>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 }
 .on>.tick{opacity:1;transform:rotate(45deg)}
 
-.opts.copy .opt-text{font-family:var(--serif);font-size:19px;line-height:1.5}
 
 .opts.seg{grid-template-columns:repeat(3,1fr);gap:6px}
 .seg .opt{align-items:center;text-align:center;padding:12px 6px;min-height:64px;transition:background-color .18s,color .18s}
@@ -183,8 +194,6 @@ textarea.inp{overflow:hidden}
 .inp-big{font-size:19px;padding:16px 18px}
 .q-text .field{margin-top:0}
 .q-copy .field,.q-choice .field{scroll-margin-bottom:calc(var(--foot-h) + 28px)}
-.q-copy .q-body>.quiet{margin-top:6px}
-.q-copy .q-body>.field{margin-top:10px}
 
 /* ---------- 목록 ---------- */
 
@@ -357,5 +366,8 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
   main>.with-review{max-width:1360px}
   .review-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:32px}
   .review-panel{position:sticky;top:calc(var(--top-h) + 12px)}
+  .review-scroll{height:clamp(390px,58vh,610px)}
+  .review-mark-pc{display:block}
+  .review-mark-mobile{display:none}
   .review-panel .review-jump{display:none}
 }

@@ -9,17 +9,20 @@
     {
      "id": "review.copy.hero",
      "type": "copy",
-     "title": "첫 화면의 대표 문장",
-     "help": "사진 옆 한글 문구의 첫 문장입니다. 환자가 홈페이지를 열었을 때 가장 먼저 읽게 됩니다.",
+     "title": "첫 화면의 한글 문구 두 줄",
+     "label": "첫째 줄",
+     "help": "사진 위에 나란히 보이는 두 문장입니다. 아래 두 칸에서 함께 고쳐 주세요.",
+     "companion": "review.copy.hero_sub",
+     "retiredText": "웃을 때 생기는 잔주름은 일부러 남깁니다.",
      "options": [
       {
        "id": "current",
-       "text": "웃을 때 생기는 잔주름은 일부러 남깁니다.",
+       "text": "피부와 얼굴의 변화를 살피며 진료합니다.",
        "from": "2번 시안 · 현재 문구"
       },
       {
        "id": "candidate1",
-       "text": "웃을 때의 표정까지 살피고, 필요한 곳에 필요한 만큼만 시술합니다.",
+       "text": "피부 상태를 먼저 살피고 필요한 치료를 정합니다.",
        "from": "후보 1"
       },
       {
@@ -30,13 +33,13 @@
      ],
      "allowCustom": true,
      "essential": true,
-     "preview": "home:hero-main"
+     "preview": "home:hero-copy-lines"
     },
     {
      "id": "review.copy.hero_sub",
      "type": "copy",
-     "title": "대표 문장에 이어지는 한 줄",
-     "help": "첫 문장 바로 다음에 붙습니다. 앞에서 고른 문장과 함께 읽고 선택해 주세요.",
+     "title": "둘째 줄",
+     "parent": "review.copy.hero",
      "options": [
       {
        "id": "current",

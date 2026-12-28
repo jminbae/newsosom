@@ -127,6 +127,7 @@
   var byId = Object.create(null);
   var secById = Object.create(null);
   var hasScope = false;
+  var captures;
 
   function indexQuestions(q) {
     sections = (q && q.sections) || [];
@@ -136,8 +137,9 @@
       s.items.forEach(function (it) {
         it.sec = s;
         byId[it.id] = it;
-        items.push(it);
+        if (!it.parent) items.push(it);
       });
+      s.items = s.items.filter(function (it) { return !it.parent; });
     });
     /* 「꼭 필요한 것」 표시가 일부 질문에만 있을 때만 범위를 고르게 합니다. */
     var n = items.filter(function (it) { return it.essential; }).length;
@@ -389,7 +391,36 @@
     return Object.keys(o).length ? o : null;
   }
 
-  function answered(item) { return store.answers[item.id] != null; }
+  function readAnswer(item) {
+    var answer = store.answers[item.id];
+    if (answer && item.retiredText && answer.text === item.retiredText) {
+      return answer.note ? { note: answer.note } : null;
+    }
+    return answer;
+  }
+
+  function answered(item) {
+    return !!readAnswer(item) || !!(item.companion && readAnswer(byId[item.companion]));
+  }
+
+  function reviewed(item) {
+    if (!item.companion) return answered(item);
+    return [item, byId[item.companion]].every(function (part) {
+      var answer = readAnswer(part);
+      return answer && (answer.text || answer.pick === 'blank');
+    });
+  }
+
+  function questionAnswers(item) {
+    var parts = item.companion ? [item, byId[item.companion]] : [item];
+    return parts.reduce(function (lines, part) {
+      var answer = readAnswer(part);
+      if (!answer) return lines;
+      var values = answerLines(part, answer);
+      if (item.companion && values.length) return lines.concat((part.label || part.title) + ' · ' + values.join('\n'));
+      return lines.concat(values);
+    }, []);
+  }
 
   function answerLines(item, v) {
     var L = [], t = item.type, o;
@@ -397,6 +428,7 @@
       if (v.pick) { o = findBy(item.options, 'n', v.pick); L.push('시안 ' + v.pick + (o ? ' ' + o.name : '')); }
     } else if (t === 'copy' || t === 'text') {
       if (v.text) L.push(v.text);
+      else if (t === 'copy' && v.pick === 'blank') L.push('이 문구를 뺍니다');
     } else if (t === 'confirm') {
       if (v.state === 'ok') L.push('맞습니다');
       else if (v.state === 'remove') L.push('뺍니다');
@@ -447,7 +479,7 @@
   }
 
   function firstOpen(list) {
-    for (var i = 0; i < list.length; i++) if (!answered(list[i])) return list[i];
+    for (var i = 0; i < list.length; i++) if (!reviewed(list[i])) return list[i];
     return null;
   }
 
@@ -455,7 +487,7 @@
     var s = location.hash.replace(/^#/, ''), m, id;
     if ((m = /^q=([^&]+)(&section)?$/.exec(s))) {
       try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
-      if (byId[id]) return { v: 'q', item: byId[id], inSection: !!m[2] };
+      if (byId[id]) return { v: 'q', item: byId[byId[id].parent || id], inSection: !!m[2] };
     }
     if ((m = /^s=(.+)$/.exec(s)) && secById[m[1]]) return { v: 's', sec: secById[m[1]] };
     if (s === 'sum') return { v: 'sum' };
@@ -484,7 +516,7 @@
 
   function paintProgress() {
     var list = cur.v === 'q' ? navList(cur.item) : scopeList();
-    var done = list.filter(answered).length;
+    var done = list.filter(reviewed).length;
     $('progress-text').textContent = done + ' / ' + list.length;
     $('bar').setAttribute('aria-valuetext', list.length + '개 가운데 ' + done + '개 끝남');
     $('bar-fill').style.width = (list.length ? done / list.length * 100 : 0) + '%';
@@ -545,13 +577,43 @@
 
   /* ---------- 첫 화면 ---------- */
 
-  function reviewLayout(page, title, content) {
-    var src = 'captures/' + page.replace(':', '--');
-    var targeted = page.indexOf(':') !== -1;
+  function reviewLayout(previewPath, title, content) {
+    var route = previewPath.split(':');
+    var page = route[0], spot = route[1], data = captures[page];
+    if (!data) return content;
+    var src = 'full-pages/' + page;
+    var desktop = '(min-width:1000px)';
     var capture = h('picture', null,
-      h('source', { media: '(min-width:1000px)', srcset: src + '-pc.webp', width: 900, height: 475 }),
-      h('img', { class: 'review-capture', src: src + '-mobile.webp', width: 390, height: 375,
-        alt: title + ' · 2번 시안 캡처' + (targeted ? ', 해당 위치에 테두리 표시' : '') }));
+      h('source', { media: desktop, srcset: src + '-pc.jpg', width: data.pc.width, height: data.pc.height }),
+      h('img', { class: 'review-capture', src: src + '-mobile.jpg', width: data.mobile.width, height: data.mobile.height,
+        alt: title + ' · 2번 시안 전체 페이지' + (spot ? ', 해당 위치에 테두리 표시' : '') }));
+    var sheet = h('div', { class: 'review-page' }, capture);
+    var scroll = h('div', { class: 'review-scroll', tabindex: '0', role: 'region', 'aria-label': '2번 시안 전체 페이지' }, sheet);
+    var controls = h('div', { class: 'review-controls' });
+    function mark(mode) {
+      var size = data[mode], rect = size.spots[spot];
+      if (!rect) return;
+      var marker = h('span', { class: 'review-mark review-mark-' + mode, 'aria-hidden': 'true' });
+      marker.style.left = rect[0] / size.width * 100 + '%';
+      marker.style.top = rect[1] / size.height * 100 + '%';
+      marker.style.width = rect[2] / size.width * 100 + '%';
+      marker.style.height = rect[3] / size.height * 100 + '%';
+      sheet.append(marker);
+    }
+    function showSpot() {
+      var mode = matchMedia(desktop).matches ? 'pc' : 'mobile';
+      var marker = sheet.querySelector('.review-mark-' + mode);
+      if (marker) scroll.scrollTop = Math.max(0, marker.offsetTop - 44);
+    }
+    if (spot) {
+      ['pc', 'mobile'].forEach(mark);
+      var top = h('button', { type: 'button', class: 'quiet' }, '페이지 맨 위');
+      var target = h('button', { type: 'button', class: 'quiet' }, '수정 위치로');
+      top.addEventListener('click', function () { scroll.scrollTop = 0; });
+      target.addEventListener('click', showSpot);
+      controls.append(top, target);
+      requestAnimationFrame(showSpot);
+    }
     var jump = h('button', { type: 'button', class: 'quiet review-jump' }, '질문으로 이동');
     jump.addEventListener('click', function () {
       content.focus({ preventScroll: true });
@@ -559,16 +621,17 @@
     });
     content.classList.add('review-content');
     content.tabIndex = -1;
+    controls.append(jump);
     var preview = h('aside', { class: 'review-panel', 'aria-label': '2번 시안 캡처' },
-      h('p', { class: 'review-caption' }, targeted ? '수정할 위치에 테두리를 표시했습니다.' : '2번 시안 페이지 첫 화면'),
-      capture,
-      jump);
+      h('p', { class: 'review-caption' }, spot ? '전체 페이지에서 수정할 위치를 표시했습니다.' : '2번 시안 전체 페이지'),
+      scroll,
+      controls);
     return h('div', { class: 'review-grid' }, preview, content);
   }
 
   function viewHome() {
     var list = scopeList();
-    var done = list.filter(answered).length;
+    var done = list.filter(reviewed).length;
     var any = items.some(answered) || !!store.answers[NOTES_KEY];
     var open = firstOpen(list);
     var go = h('button', { type: 'button', class: 'btn btn-wide' }, !open ? '정리 보기' : (any ? '이어서 하기' : '시작하기'));
@@ -596,7 +659,7 @@
     var rows = h('ul', { class: 'rows' });
     sections.forEach(function (s) {
       var its = s.items;
-      var d = its.filter(answered).length;
+      var d = its.filter(reviewed).length;
       rows.append(h('li', null, h('a', { class: 'row-link', href: '#s=' + s.id },
         h('span', { class: 'row-title' }, s.title),
         d ? h('span', { class: 'num' }, '답변 ' + d + '개') : null)));
@@ -605,7 +668,7 @@
 
     return h('section', { class: 'home' },
       h('h1', { class: 'home-title', tabindex: '-1' }, '소솜피부과', h('br'), '2번 시안 피드백'),
-      h('p', { class: 'lead' }, '문구 질문을 열면 2번 시안에서 수정할 곳을 캡처한 이미지가 함께 나옵니다. 표시된 문구를 보며 후보를 고르거나 직접 적어 주세요.'),
+      h('p', { class: 'lead' }, '질문을 열면 2번 시안의 전체 페이지에서 수정할 위치가 표시됩니다. 문구는 입력칸에서 바로 고칠 수 있습니다.'),
       scope,
       go,
       done ? h('p', { class: 'home-progress' }, list.length + '개 중 ' + done + '개 답변') : null,
@@ -626,8 +689,8 @@
         ul = h('ul', { class: 'rows' });
         box.append(ul);
       }
-      var v = store.answers[it.id];
-      var line = v ? answerLines(it, v)[0] : '';
+      var v = answered(it);
+      var line = v ? questionAnswers(it)[0] : '';
       ul.append(h('li', null, h('a', { class: 'row-link' + (v ? ' is-done' : ''), href: '#q=' + it.id + '&section' },
         h('span', { class: 'row-title' }, it.title),
         v ? h('span', { class: 'row-answer' }, line || '답변함') : null)));
@@ -642,21 +705,24 @@
   /* ---------- 질문 한 화면 ---------- */
 
   function viewQuestion(item) {
-    var model = clone(store.answers[item.id]) || {};
     var noteOpen = false;
-    var ctx = {
-      item: item,
-      model: model,
-      commit: function (delay) {
-        setAnswer(item.id, normalize(item, model), delay || 0);
-        paintFoot();
-      },
-      advance: function () {
-        if (Date.now() - lastTap > 900 || noteOpen || document.querySelector('dialog[open]')) return;
-        clearTimeout(advanceTimer);
-        advanceTimer = setTimeout(function () { step(1); }, 520);
-      }
-    };
+    function contextFor(question) {
+      var model = clone(readAnswer(question)) || {};
+      return {
+        item: question,
+        model: model,
+        commit: function (delay) {
+          setAnswer(question.id, normalize(question, model), delay || 0);
+          paintFoot();
+        },
+        advance: function () {
+          if (Date.now() - lastTap > 900 || noteOpen || document.querySelector('dialog[open]')) return;
+          clearTimeout(advanceTimer);
+          advanceTimer = setTimeout(function () { step(1); }, 520);
+        }
+      };
+    }
+    var ctx = contextFor(item), model = ctx.model;
     backToSum = backToSum === item.id ? item.id : null;
 
     var where = h('a', { class: 'q-where', href: '#s=' + item.sec.id }, item.sec.title + (item.group ? ' · ' + item.group : ''));
@@ -668,6 +734,10 @@
 
     var body = TYPES[item.type] ? TYPES[item.type](ctx, view) : h('p', { class: 'q-help' }, '이 질문은 지금 열 수 없습니다.');
     body.classList.add('q-body');
+    if (item.companion) {
+      var second = contextFor(byId[item.companion]);
+      body = h('div', { class: 'q-body paired-copy' }, body, TYPES[second.item.type](second, view));
+    }
     var content = h('div', { class: 'question-content' }, body);
     if (preview) view.classList.add('with-review');
     view.append(preview ? reviewLayout(preview, item.title, content) : content);
@@ -815,77 +885,34 @@
 
   TYPES.copy = function (c) {
     var item = c.item, m = c.model;
-    var opts = item.options.map(function (o) { return { value: o.id, label: o.text, sub: o.from }; });
-    if (item.allowCustom) opts.push({ value: 'custom', label: '새로 쓰기' });
+    var current = findBy(item.options, 'id', 'current');
+    var initial = m.pick === 'blank' ? '' : (m.text || current.text);
+    var f = field(item.label || (item.parent ? item.title : '문구 수정'), initial, { multiline: true, rows: 2 });
 
-    var mem = draftsOf(item.id);
-    var sel = m.pick || null;
-    /* 「새로 쓰기」가 비어 있는 동안 지킬 앞선 답 */
-    var keep = sel && sel !== 'custom' ? { pick: m.pick, text: m.text } : null;
-    if (sel) mem[sel] = m.text || '';
-
-    function base(v) { var o = findBy(item.options, 'id', v); return o ? o.text : ''; }
-    function draft(v) {
-      var t = mem[v];
-      if (v === 'custom') return t || '';
-      return t && t.trim() ? t : base(v);
+    function save(delay) {
+      var text = f.input.value;
+      var match = findBy(item.options, 'text', text);
+      m.pick = !text.trim() ? 'blank' : (match ? match.id : 'custom');
+      m.text = text;
+      c.commit(delay);
     }
 
-    var open = !!sel && sel !== 'custom' && draft(sel) !== base(sel);
-    var f = field('고쳐 쓰기', sel ? draft(sel) : '', { multiline: true, rows: 2 });
-    var lab = f.el.querySelector('label');
-    var edit = h('button', { type: 'button', class: 'quiet' }, '선택한 문구 고쳐 쓰기');
-
-    function paint() {
-      var custom = sel === 'custom';
-      f.el.hidden = !sel || !(custom || open);
-      edit.hidden = !sel || custom || open;
-      lab.textContent = custom ? '새로 쓰기' : '고쳐 쓰기';
-    }
-
-    function apply() {
-      var t = f.input.value;
-      if (sel !== 'custom') {
-        m.pick = sel;
-        m.text = t.trim() ? t : base(sel);
-        keep = { pick: m.pick, text: m.text };
-      } else if (t.trim()) {
-        m.pick = 'custom';
-        m.text = t;
-      } else if (keep) {
-        m.pick = keep.pick;
-        m.text = keep.text;
-      } else {
-        delete m.pick;
-        delete m.text;
-      }
-    }
-
-    f.input.addEventListener('input', function () {
-      mem[sel] = f.input.value;
-      apply();
-      c.commit(700);
-    });
-    edit.addEventListener('click', function () {
-      clearTimeout(advanceTimer);
-      open = true;
-      paint();
-      fit(f.input);
-      f.input.focus();
-    });
-    var group = radios(opts, sel, function (v) {
-      sel = v;
-      f.input.value = draft(v);
-      open = v !== 'custom' && f.input.value !== base(v);
-      apply();
-      paint();
-      fit(f.input);
-      c.commit();
-      if (v === 'custom') { clearTimeout(advanceTimer); f.input.focus(); }
-      else if (open) f.el.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
-    }, 'copy');
-    paint();
-    return h('div', null, group, edit, f.el);
+    f.input.addEventListener('input', function () { save(700); });
+    var candidates = h('details', { class: 'copy-candidates' },
+      h('summary', null, '문구 후보 보기'),
+      item.options.map(function (option) {
+        var button = h('button', { type: 'button', class: 'copy-candidate' },
+          h('span', { class: 'copy-candidate-label' }, option.from), option.text);
+        button.addEventListener('click', function () {
+          f.input.value = option.text;
+          save();
+          candidates.open = false;
+          fit(f.input);
+          f.input.focus();
+        });
+        return button;
+      }));
+    return h('div', { class: 'copy-editor' }, f.el, candidates);
   };
 
   TYPES.text = function (c) {
@@ -1406,9 +1433,8 @@
     sections.forEach(function (s) {
       var lines = [];
       s.items.forEach(function (it) {
-        var v = store.answers[it.id];
-        if (!v) return;
-        var L = answerLines(it, v);
+        if (!answered(it)) return;
+        var L = questionAnswers(it);
         L = L.join('\n').split('\n');
         lines.push(it.title + ':' + (L.length > 1 ? '\n  ' + L.join('\n  ') : ' ' + (L[0] || '')));
       });
@@ -1485,7 +1511,7 @@
         edit.addEventListener('click', function () { backToSum = it.id; });
         block.append(h('div', { class: 'sum-item' },
           h('p', { class: 'sum-q' }, it.title),
-          h('p', { class: 'sum-a' }, answerLines(it, store.answers[it.id]).join('\n')),
+          h('p', { class: 'sum-a' }, questionAnswers(it).join('\n')),
           edit));
       });
       if (left.length) {
@@ -1570,11 +1596,14 @@
     readStore();
     try { if (history.state && history.state.ov) history.replaceState(null, ''); } catch (e) { /* 방문 기록을 못 쓰는 브라우저 */ }
     if (reducedMotion()) document.documentElement.classList.add('still');
-    fetch('questions.json?v=5', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('questions');
-      return r.json();
-    }).then(function (q) {
-      indexQuestions(q);
+    Promise.all(['questions.json?v=6', 'full-pages/positions.json'].map(function (path) {
+      return fetch(path, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(path);
+        return r.json();
+      });
+    })).then(function (data) {
+      indexQuestions(data[0]);
+      captures = data[1];
       return SERVER ? loadServer() : 'ok';
     }).then(function (r) {
       if (r === 'unknown') {
