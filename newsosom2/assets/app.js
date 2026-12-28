@@ -3,8 +3,6 @@
    영문 제목을 한 글자씩 나타내기, 화면에 들어올 때 나타나기, 화면 폭 사진의 창문 효과, 사진 줄 넘기기. */
 (function(){
   var doc=document.documentElement;
-  var feedback=doc.classList.contains('feedback-preview');
-  var markedSpot=null;
   var BASE='잠실역 피부과 소솜피부과 | 안면윤곽·백반증';
   var motion=doc.classList.contains('anim')&&'IntersectionObserver' in window;
   var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
@@ -32,16 +30,6 @@
     return {page:page,sub:sub};
   }
 
-  function showFeedbackSpot(sub){
-    if(markedSpot){markedSpot.classList.remove('feedback-target');}
-    markedSpot=sub;
-    if(!sub){window.scrollTo(0,0);return;}
-    sub.classList.add('feedback-target');
-    var box=sub.getBoundingClientRect();
-    var inset=Math.max(86,(window.innerHeight-box.height)/2);
-    window.scrollTo(0,Math.max(0,window.scrollY+box.top-inset));
-  }
-
   /* 보이는 쪽을 실제로 바꿉니다. 화면이 투명한 동안에 불러서 스크롤 위치도 여기서 맞춥니다.
      y가 숫자이면(뒤로 가기) 그 위치로, 아니면 딸린 구역이나 맨 위로 갑니다. */
   function apply(r,y){
@@ -54,9 +42,8 @@
     document.title=r.page.getAttribute('data-title')||BASE;
     onShow.forEach(function(fn){fn();});
     /* 카카오 약도는 진료 안내 쪽이 보일 때 처음 그립니다(index.html의 지도 자리에 있는 스크립트). */
-    if(!feedback&&r.page.id==='visit'&&typeof window.__sosomMap==='function'){window.__sosomMap();}
-    if(feedback){showFeedbackSpot(r.sub);}
-    else if(typeof y==='number'){window.scrollTo(0,y);}
+    if(r.page.id==='visit'&&typeof window.__sosomMap==='function'){window.__sosomMap();}
+    if(typeof y==='number'){window.scrollTo(0,y);}
     else if(r.sub){r.sub.scrollIntoView();}
     else{window.scrollTo(0,0);}
     onScroll();
@@ -72,7 +59,6 @@
     clickedAt=0;
     closeMenu();
     if(r.page===current){
-      if(feedback){showFeedbackSpot(r.sub);return;}
       var smooth=motion?'smooth':'auto';
       if(y!==null){window.scrollTo({top:y,behavior:smooth});}
       else if(r.sub){r.sub.scrollIntoView({behavior:smooth});}

@@ -545,28 +545,13 @@
 
   /* ---------- 첫 화면 ---------- */
 
-  function reviewLink(page) {
-    return h('a', {
-      class: 'quiet review-link', href: draftUrl(2, page), target: '_blank', rel: 'noopener noreferrer'
-    }, '2번 시안 화면 보기 ↗');
-  }
-
   function reviewLayout(page, title, content) {
-    var src = '../newsosom2/index.html?feedback=1#' + page;
+    var src = 'captures/' + page.replace(':', '--');
     var targeted = page.indexOf(':') !== -1;
-    function makeFrame() {
-      return h('iframe', {
-        class: 'review-frame', src: src, title: '2번 시안 미리보기 · ' + title,
-        sandbox: 'allow-scripts', referrerpolicy: 'no-referrer'
-      });
-    }
-    var frame = makeFrame();
-    var reset = h('button', { type: 'button', class: 'quiet' }, targeted ? '표시된 위치로' : '페이지 맨 위로');
-    reset.addEventListener('click', function () {
-      var next = makeFrame();
-      frame.replaceWith(next);
-      frame = next;
-    });
+    var capture = h('picture', null,
+      h('source', { media: '(min-width:1000px)', srcset: src + '-pc.webp', width: 900, height: 475 }),
+      h('img', { class: 'review-capture', src: src + '-mobile.webp', width: 390, height: 375,
+        alt: title + ' · 2번 시안 캡처' + (targeted ? ', 해당 위치에 테두리 표시' : '') }));
     var jump = h('button', { type: 'button', class: 'quiet review-jump' }, '질문으로 이동');
     jump.addEventListener('click', function () {
       content.focus({ preventScroll: true });
@@ -574,12 +559,10 @@
     });
     content.classList.add('review-content');
     content.tabIndex = -1;
-    var preview = h('aside', { class: 'review-panel', 'aria-label': '2번 시안 참고 화면' },
-      h('p', { class: 'review-caption' }, targeted ? '테두리로 표시한 부분을 봐 주세요.' : '화면을 스크롤해 페이지를 살펴보세요.'),
-      frame,
-      h('div', { class: 'review-actions' }, reset,
-        h('a', { class: 'quiet', href: draftUrl(2, page), target: '_blank', rel: 'noopener noreferrer' }, '새 탭에서 보기 ↗'),
-        jump));
+    var preview = h('aside', { class: 'review-panel', 'aria-label': '2번 시안 캡처' },
+      h('p', { class: 'review-caption' }, targeted ? '수정할 위치에 테두리를 표시했습니다.' : '2번 시안 페이지 첫 화면'),
+      capture,
+      jump);
     return h('div', { class: 'review-grid' }, preview, content);
   }
 
@@ -622,8 +605,7 @@
 
     return h('section', { class: 'home' },
       h('h1', { class: 'home-title', tabindex: '-1' }, '소솜피부과', h('br'), '2번 시안 피드백'),
-      h('p', { class: 'lead' }, '질문을 열면 2번 시안의 해당 화면을 폼 안에서 보실 수 있습니다. 표시된 문구를 보며 후보를 고르거나 직접 적어 주세요.'),
-      reviewLink('home'),
+      h('p', { class: 'lead' }, '문구 질문을 열면 2번 시안에서 수정할 곳을 캡처한 이미지가 함께 나옵니다. 표시된 문구를 보며 후보를 고르거나 직접 적어 주세요.'),
       scope,
       go,
       done ? h('p', { class: 'home-progress' }, list.length + '개 중 ' + done + '개 답변') : null,
@@ -1588,7 +1570,7 @@
     readStore();
     try { if (history.state && history.state.ov) history.replaceState(null, ''); } catch (e) { /* 방문 기록을 못 쓰는 브라우저 */ }
     if (reducedMotion()) document.documentElement.classList.add('still');
-    fetch('questions.json?v=4', { cache: 'no-cache' }).then(function (r) {
+    fetch('questions.json?v=5', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('questions');
       return r.json();
     }).then(function (q) {
