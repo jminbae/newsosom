@@ -404,3 +404,63 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
   .review-question{gap:0}
   .review-context,.review-question .review-panel{width:100%}
 }
+
+/* ---------- 페이지 안에서 검토 ---------- */
+.on-doc main{padding:0 0 42px}
+.on-doc main>.document-view{max-width:none}
+.on-doc .top{padding-top:0}
+.on-doc .top-main,.on-doc .bar{display:none}
+.document-toolbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:0 var(--pad);min-height:54px;background:var(--paper);border-bottom:1px solid var(--soft)}
+.on-doc:has(#top-warn:not([hidden])) .document-toolbar{top:48px}
+.document-pages,.document-actions{display:flex;align-items:center;gap:12px;font-size:14px}
+.document-pages{min-width:0}
+.document-pages a{display:flex;align-items:center;min-height:54px;padding:0 2px;white-space:nowrap;border-bottom:2px solid transparent}
+.document-pages a[aria-current]{font-weight:700;border-color:var(--ink)}
+.document-actions{flex-shrink:0}
+.document-actions .quiet{font-size:13px;color:var(--ink)}
+.document-pages select,.document-fields select{min-height:44px;padding:6px 10px;border:1px solid #dcd7cd;
+  border-radius:4px;background:var(--paper);color:var(--ink);font:inherit}
+.document-pages select{max-width:100%;font-weight:650}
+.document-hint{margin:0 auto;padding:8px var(--pad);max-width:1360px;font-size:13px;color:var(--ink-3)}
+.document-layout{display:grid;max-width:1360px;margin:0 auto;min-width:0}
+.document-canvas{position:relative;min-width:0;background:var(--paper);isolation:isolate}
+.document-canvas picture,.document-canvas img{display:block;width:100%;height:auto}
+.document-target{position:absolute;touch-action:manipulation}
+.document-text{z-index:1;border-radius:2px}
+.document-text:where(:hover,:focus-visible,.is-selected){z-index:3;outline:2px solid #30465e;outline-offset:2px;background:#fff2}
+.document-text.has-feedback{outline:1px solid #a76528;outline-offset:2px}
+.document-text.has-options:not(.has-feedback):not(.is-selected){box-shadow:0 1px #a7652899}
+.document-section{z-index:4;right:6px;width:28px;height:28px;transform:translateY(-3px);border:1px solid #b9afa0;
+  border-radius:50%;background:var(--paper);font-size:19px;line-height:1;color:var(--ink)}
+.document-section:where(:hover,:focus-visible,.is-selected,.has-feedback){background:var(--ink);color:white;border-color:var(--ink)}
+.document-side{min-width:0}
+.document-dialog .document-side{padding:20px var(--pad) calc(26px + env(safe-area-inset-bottom))}
+.document-editor-head{margin-bottom:16px}
+.document-dialog .document-editor-head{margin-bottom:12px}
+.document-editor-head h2{font:600 22px/1.4 var(--serif)}
+.document-editor-kind{font-size:13px;color:var(--ink-3);margin-bottom:4px}
+.document-fields>.field:first-child{margin-top:0}
+.document-fields .inp{border:1px solid #dcd7cd;background:#fff}
+.document-fields select{width:100%;margin-top:8px;font-size:15px}
+.document-option-name{font-size:14px;font-weight:600;margin-top:5px}
+.document-original summary,.document-section-texts summary{cursor:pointer;font-size:13px;color:var(--ink-3);padding:7px 0}
+.document-section-texts{border-top:1px solid var(--soft);margin-top:14px}
+.document-original p,.document-empty{font-size:15px;color:var(--ink-3);white-space:pre-line}
+.document-legacy-link{margin-left:16px}
+.document-dialog .document-fields{padding:0}
+@media (min-width:960px){
+  .document-toolbar{justify-content:space-between;gap:20px;padding-inline:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)))}
+  .document-pages{gap:clamp(9px,1.8vw,28px)}
+  .document-layout{grid-template-columns:minmax(0,1fr) minmax(280px,335px);gap:28px;padding:0 var(--pad)}
+  .document-hint{padding-inline:var(--pad)}
+  .document-inspector{position:sticky;top:72px;align-self:start;min-height:122px;padding:21px;
+    max-height:calc(100dvh - 88px);overflow-y:auto;scrollbar-gutter:stable;background:var(--paper);border:1px solid var(--soft)}
+  .document-section{right:8px;width:30px;height:30px}
+}
+@media (max-width:959px){
+  .document-toolbar,.document-hint{padding-inline:16px}
+  .document-toolbar{min-height:52px}
+  .document-pages select{max-width:min(100%,210px);min-height:38px;padding:4px 5px}
+  .document-actions{gap:10px}
+}

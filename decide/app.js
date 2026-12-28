@@ -128,6 +128,8 @@
   var secById = Object.create(null);
   var hasScope = false;
   var captures;
+  var documents;
+  var documentReview;
 
   function indexQuestions(q) {
     sections = (q && q.sections) || [];
@@ -485,13 +487,17 @@
 
   function parseRoute() {
     var s = location.hash.replace(/^#/, ''), m, id;
+    if ((m = /^review=([a-z]+)(?:&at=([a-z0-9]+))?$/.exec(s)) && documents && Object.hasOwn(documents, m[1])) {
+      return { v: 'doc', page: m[1], target: m[2] };
+    }
     if ((m = /^q=([^&]+)(&section)?$/.exec(s))) {
       try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
       if (byId[id]) return { v: 'q', item: byId[byId[id].parent || id], inSection: !!m[2] };
     }
     if ((m = /^s=(.+)$/.exec(s)) && secById[m[1]]) return { v: 's', sec: secById[m[1]] };
     if (s === 'sum') return { v: 'sum' };
-    return { v: 'home' };
+    if (s === 'form') return { v: 'home' };
+    return { v: 'doc', page: 'home' };
   }
 
   function goTo(hash) {
@@ -563,7 +569,8 @@
     document.body.className = 'on-' + cur.v + (cur.v === 'q' && (cur.item.type === 'design' || cur.item.type === 'list') ? ' is-broad' : '');
     $('top').hidden = false;
     var view, head;
-    if (cur.v === 'q') view = viewQuestion(cur.item);
+    if (cur.v === 'doc') view = documentReview.view(cur.page, cur.target);
+    else if (cur.v === 'q') view = viewQuestion(cur.item);
     else if (cur.v === 's') view = viewSection(cur.sec);
     else if (cur.v === 'sum') view = viewSummary();
     else view = viewHome();
@@ -594,8 +601,8 @@
 
     var src = 'full-pages/' + page;
     var capture = h('picture', null,
-      h('source', { media: reviewMedia.media, srcset: src + '-pc.jpg', width: data.pc.width, height: data.pc.height }),
-      h('img', { class: 'review-capture', src: src + '-mobile.jpg', width: data.mobile.width, height: data.mobile.height,
+      h('source', { media: reviewMedia.media, srcset: src + '-pc.jpg?v=2', width: data.pc.width, height: data.pc.height }),
+      h('img', { class: 'review-capture', src: src + '-mobile.jpg?v=2', width: data.mobile.width, height: data.mobile.height,
         alt: title + ' · 2번 시안 전체 페이지' + (spot ? ', 해당 위치에 테두리 표시' : '') }));
     var sheet = h('div', { class: 'review-page' }, capture);
     var markers = {};
@@ -1464,11 +1471,18 @@
   /* ---------- 정리 ---------- */
 
   function summaryText() {
-    var out = ['소솜피부과 홈페이지 2번 시안 피드백'];
+    var out = ['소솜피부과 홈페이지 검토 의견'];
+    var feedback = documentReview.feedback();
+    var mapped = new Set(feedback.map(function (entry) { return entry.key; }));
+    feedback.forEach(function (entry) {
+      out.push('', '[' + entry.pageTitle + '] ' + entry.heading);
+      if (entry.change) out.push(entry.changeLabel + ' · ' + entry.change);
+      if (entry.note) out.push('코멘트 · ' + entry.note);
+    });
     sections.forEach(function (s) {
       var lines = [];
       s.items.forEach(function (it) {
-        if (!answered(it)) return;
+        if (!answered(it) || mapped.has(it.id) || mapped.has(it.companion)) return;
         var L = questionAnswers(it);
         L = L.join('\n').split('\n');
         lines.push(it.title + ':' + (L.length > 1 ? '\n  ' + L.join('\n  ') : ' ' + (L[0] || '')));
@@ -1497,9 +1511,11 @@
   }
 
   function viewSummary() {
-    var list = scopeList();
-    var view = h('section', { class: 'sum' }, h('h1', { class: 'page-title', tabindex: '-1' }, '답변 정리'));
-    var total = items.filter(answered).length;
+    var feedback = documentReview.feedback();
+    var mapped = new Set(feedback.map(function (entry) { return entry.key; }));
+    var view = h('section', { class: 'sum' }, h('h1', { class: 'page-title', tabindex: '-1' }, '의견 정리'));
+    var legacy = items.filter(function (it) { return answered(it) && !mapped.has(it.id) && !mapped.has(it.companion); });
+    var total = legacy.length + feedback.length;
     var note = store.answers[NOTES_KEY];
 
     if (!total && !(note && note.text)) {
@@ -1518,28 +1534,25 @@
       view.append(copy);
     }
 
-    var open = firstOpen(list);
-    if (SERVER && total && !open && saveState() === 'saved') {
-      view.insertBefore(h('p', { class: 'lead sum-done' }, '답은 모두 저장됐습니다. 닫으셔도 됩니다.'), view.children[1] || null);
-    }
-    if (open) {
-      var cont = h('button', { type: 'button', class: 'btn' }, '이어서 하기');
-      cont.addEventListener('click', start);
-      view.append(cont);
-    } else if (store.scope !== 'all' && firstOpen(items)) {
-      var rest = h('button', { type: 'button', class: 'btn' }, '나머지 질문 보기');
-      rest.addEventListener('click', function () {
-        store.scope = 'all';
-        writeStore();
-        start();
-      });
-      view.append(rest);
-    }
+    view.append(h('a', { class: 'quiet document-legacy-link', href: '#form' }, '별도 확인 질문과 자료'));
+
+    var pageBlocks = new Map();
+    feedback.forEach(function (entry) {
+      if (!pageBlocks.has(entry.page)) {
+        var block = h('div', { class: 'sum-sec' }, h('h2', { class: 'sum-head' }, entry.pageTitle));
+        pageBlocks.set(entry.page, block);
+        view.append(block);
+      }
+      pageBlocks.get(entry.page).append(h('div', { class: 'sum-item' },
+        h('p', { class: 'sum-q' }, entry.heading),
+        entry.change ? h('p', { class: 'sum-a' }, entry.changeLabel + ' · ' + entry.change) : null,
+        entry.note ? h('p', { class: 'sum-a' }, '코멘트 · ' + entry.note) : null,
+        h('a', { class: 'quiet', href: '#review=' + entry.page + '&at=' + entry.id }, '위치 보기')));
+    });
 
     sections.forEach(function (s) {
-      var done = s.items.filter(answered);
-      var left = s.items.filter(function (it) { return list.indexOf(it) >= 0 && !answered(it); });
-      if (!done.length && !left.length) return;
+      var done = s.items.filter(function (it) { return legacy.indexOf(it) >= 0; });
+      if (!done.length) return;
       var block = h('div', { class: 'sum-sec' }, h('h2', { class: 'sum-head' }, s.title));
       done.forEach(function (it) {
         var edit = h('a', { class: 'quiet', href: '#q=' + it.id, 'aria-label': it.title + ' 고치기' }, '고치기');
@@ -1549,13 +1562,6 @@
           h('p', { class: 'sum-a' }, questionAnswers(it).join('\n')),
           edit));
       });
-      if (left.length) {
-        var ul = h('ul', { class: 'rows' });
-        left.forEach(function (it) {
-          ul.append(h('li', null, h('a', { class: 'row-link', href: '#q=' + it.id }, h('span', { class: 'row-title' }, it.title))));
-        });
-        block.append(h('details', { class: 'left' }, h('summary', null, '남은 것 ' + left.length + '개'), ul));
-      }
       view.append(block);
     });
 
@@ -1608,7 +1614,7 @@
     $('next').addEventListener('click', function () { step(1); });
     $('edit-review').addEventListener('click', function () { if (openReview) openReview(); });
     reviewMedia.addEventListener('change', function () {
-      if (cur.v !== 'q' || !(cur.item.preview || cur.item.sec.preview)) return;
+      if (cur.v !== 'doc' && (cur.v !== 'q' || !(cur.item.preview || cur.item.sec.preview))) return;
       closeOverlays();
       render();
     });
@@ -1637,7 +1643,7 @@
     readStore();
     try { if (history.state && history.state.ov) history.replaceState(null, ''); } catch (e) { /* 방문 기록을 못 쓰는 브라우저 */ }
     if (reducedMotion()) document.documentElement.classList.add('still');
-    Promise.all(['questions.json?v=7', 'full-pages/positions.json'].map(function (path) {
+    Promise.all(['questions.json?v=7', 'full-pages/positions.json?v=2', 'full-pages/review.json'].map(function (path) {
       return fetch(path, { cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error(path);
         return r.json();
@@ -1645,6 +1651,21 @@
     })).then(function (data) {
       indexQuestions(data[0]);
       captures = data[1];
+      documents = data[2];
+      documentReview = window.makeDocumentReview({
+        element: h, field: field, fit: fit, fitAll: fitAll, media: reviewMedia,
+        captures: captures, documents: documents,
+        title: function (page) { return secById[page].title; },
+        question: function (id) { return byId[id]; },
+        get: function (key) { return byId[key] ? readAnswer(byId[key]) : store.answers[key]; },
+        save: function (key, value) { setAnswer(key, value, 700); },
+        go: goTo, openDialog: showDialog, closeDialog: closeDialog,
+        closeFeedback: function () {
+          document.documentElement.classList.remove('locked');
+          flushAll();
+          popOverlay();
+        }
+      });
       return SERVER ? loadServer() : 'ok';
     }).then(function (r) {
       if (r === 'unknown') {

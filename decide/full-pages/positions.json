@@ -64,7 +64,7 @@
  "contour": {
   "pc": {
    "width": 960,
-   "height": 3600,
+   "height": 3764,
    "spots": {
     "sculptra": [
      0,
@@ -94,7 +94,7 @@
   },
   "mobile": {
    "width": 390,
-   "height": 4613,
+   "height": 4797,
    "spots": {
     "sculptra": [
      0,
@@ -274,7 +274,7 @@
  "visit": {
   "pc": {
    "width": 960,
-   "height": 4402,
+   "height": 4923,
    "spots": {
     "way": [
      0,
@@ -298,7 +298,7 @@
   },
   "mobile": {
    "width": 390,
-   "height": 4680,
+   "height": 5260,
    "spots": {
     "way": [
      0,
@@ -324,7 +324,7 @@
  "vitiligo": {
   "pc": {
    "width": 960,
-   "height": 3723,
+   "height": 3917,
    "spots": {
     "vitiligo-care": [
      501,
@@ -340,7 +340,7 @@
     ],
     "insurance": [
      404,
-     3005,
+     3117,
      490,
      139
     ],
@@ -354,7 +354,7 @@
   },
   "mobile": {
    "width": 390,
-   "height": 4289,
+   "height": 4529,
    "spots": {
     "vitiligo-care": [
      20,
@@ -370,7 +370,7 @@
     ],
     "insurance": [
      20,
-     3323,
+     3457,
      350,
      162
     ],
