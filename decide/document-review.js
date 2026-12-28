@@ -78,26 +78,29 @@
     }
 
     function toolbar(page, pageNote) {
-      var menu = page === 'brief' ? pages.concat('brief') : pages;
-      function route(id) { return id === 'brief' ? 'brief' : 'review=' + id; }
-      function label(id) { return id === 'brief' ? briefTitle : api.title(id); }
-
-      var selector = h('select', { 'aria-label': '검토할 페이지' }, menu.map(function (id) {
-        return h('option', { value: id }, label(id));
-      }));
-      selector.value = page;
-      selector.addEventListener('change', function () { api.go(route(selector.value)); });
-      var nav = h('nav', { class: 'document-pages', 'aria-label': '페이지 선택' },
-        api.media.matches ? menu.map(function (id) {
-          return h('a', { href: '#' + route(id), 'aria-current': id === page ? 'page' : null }, label(id));
-        }) : selector);
-      var guidance = api.media.matches ? '오른쪽에서 문구 검토 · +를 눌러 구역 의견' : '하단에서 문구 검토 · +는 구역 의견';
+      var wide = api.media.matches;
+      var brief = h('a', { class: 'brief-shortcut', href: '#brief',
+        'aria-current': page === 'brief' ? 'page' : null }, briefTitle);
+      var nav = h('nav', { class: 'document-nav', 'aria-label': '검토 메뉴' }, brief);
+      var selector = null;
+      if (wide) {
+        nav.append(h('div', { class: 'document-pages' }, pages.map(function (id) {
+          return h('a', { href: '#review=' + id, 'aria-current': id === page ? 'page' : null }, api.title(id));
+        })));
+      } else {
+        selector = h('select', { 'aria-label': '검토할 페이지' },
+          h('option', { value: '', disabled: true, hidden: true }, '페이지 선택'),
+          pages.map(function (id) { return h('option', { value: id }, api.title(id)); }));
+        selector.value = page === 'brief' ? '' : page;
+        selector.addEventListener('change', function () { api.go('review=' + selector.value); });
+      }
+      var guidance = wide ? '오른쪽에서 문구 검토 · +를 눌러 구역 의견' : '하단에서 문구 검토 · +는 구역 의견';
       return h('div', { class: 'document-header' },
         h('div', { class: 'document-toolbar' }, nav,
           h('div', { class: 'document-actions' }, pageNote, h('a', { href: '#sum', class: 'quiet' }, '의견 정리'))),
-        page === 'brief' ? null : h('div', { class: 'document-guide' },
-          h('p', { class: 'document-hint' }, guidance),
-          h('a', { class: 'brief-shortcut', href: '#brief' }, briefTitle)));
+        wide && page === 'brief' ? null : h('div', { class: 'document-guide' },
+          selector ? h('div', { class: 'document-pages' }, selector) : null,
+          page === 'brief' ? null : h('p', { class: 'document-hint' }, guidance)));
     }
 
     function briefView(target) {

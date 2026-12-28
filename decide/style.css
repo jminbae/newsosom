@@ -414,6 +414,7 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 .document-toolbar{display:flex;align-items:center;justify-content:space-between;
   gap:10px;padding:0 var(--pad);min-height:54px;background:var(--paper);border-bottom:1px solid var(--soft)}
 .on-doc:has(#top-warn:not([hidden])) .document-header{top:52px}
+.document-nav{display:flex;align-items:center;min-width:0;gap:clamp(12px,1.8vw,26px)}
 .document-pages,.document-actions{display:flex;align-items:center;gap:12px;font-size:14px}
 .document-pages{min-width:0}
 .document-pages a{display:flex;align-items:center;min-height:54px;padding:0 2px;white-space:nowrap;border-bottom:2px solid transparent}
@@ -429,6 +430,7 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 .brief-shortcut{display:inline-flex;flex:none;align-items:center;min-height:35px;padding:2px 9px;border-radius:4px;
   background:#eee6d8;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
 .brief-shortcut:hover{background:#e8ddca}
+.brief-shortcut[aria-current=page]{background:var(--ink);color:#fff}
 .document-layout{display:grid;max-width:1360px;margin:0 auto;min-width:0}
 .document-canvas{position:relative;min-width:0;background:var(--paper);isolation:isolate}
 .document-canvas picture,.document-canvas img{display:block;width:100%;height:auto}
