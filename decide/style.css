@@ -408,6 +408,7 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 /* ---------- 페이지 안에서 검토 ---------- */
 .on-doc main{padding:0 0 42px}
 .on-doc main>.document-view{max-width:none}
+.document-view.view{animation:none}
 .on-doc .top{padding-top:0}
 .on-doc .top-main,.on-doc .bar{display:none}
 .document-toolbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
@@ -446,16 +447,45 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 .document-option-name{font-size:14px;font-weight:600;margin-top:5px}
 .document-original summary,.document-section-texts summary{cursor:pointer;font-size:13px;color:var(--ink-3);padding:7px 0}
 .document-section-texts{border-top:1px solid var(--soft);margin-top:14px}
-.document-original p,.document-empty{font-size:15px;color:var(--ink-3);white-space:pre-line}
+.document-original p{font-size:15px;color:var(--ink-3);white-space:pre-line}
 .document-legacy-link{margin-left:16px}
 .document-dialog .document-fields{padding:0}
+.review-rail{position:relative;min-width:0;align-self:start}
+.review-card{position:absolute;width:100%;padding:13px 14px 12px;background:var(--paper);
+  border:1px solid #ded8cc;border-radius:6px}
+.review-card.is-active{border-color:#8d7353}
+.review-card-title{display:block;font-size:14px;font-weight:700;line-height:1.45;text-align:left;margin:0 0 9px;min-height:23px}
+.review-connector{position:absolute;left:-30px;height:1px;background:#baa389;transform-origin:left center;pointer-events:none}
+.review-card:focus-within .review-connector{background:#916c41}
+.review-choices{display:grid;gap:5px}
+.review-choices:empty{display:none}
+.review-choice{display:flex;width:100%;align-items:baseline;gap:7px;padding:6px 7px;
+  border:1px solid transparent;border-radius:4px;background:#f3eee4;font-size:14px;line-height:1.4;text-align:left}
+.review-choice::before{content:"";flex:0 0 9px;height:9px;border:1px solid #8d7353;border-radius:50%}
+.review-choice[aria-pressed=true]{border-color:#8d7353;background:#f6ecd9}
+.review-choice[aria-pressed=true]::before{background:#8d7353}
+.review-card .field,.review-dock .field{margin-top:9px}
+.review-card .lab,.review-dock .lab{margin-bottom:3px;font-size:12px}
+.review-card .inp,.review-dock .inp{min-height:36px;padding:6px 8px;font-size:14px;line-height:1.45}
+.review-comment-options{margin-top:6px}
+.review-comment-options>summary{cursor:pointer;font-size:12px;padding:4px 0;color:var(--ink-3)}
+.review-original-actions{display:flex;gap:14px}
+.review-original-actions .quiet{min-height:36px;font-size:13px}
+.review-dock{position:fixed;z-index:4;left:0;right:0;bottom:0;
+  max-height:min(38dvh,270px);overflow:auto;overscroll-behavior:contain;
+  border-top:1px solid #cfc4b2;padding:0 16px calc(8px + env(safe-area-inset-bottom));background:var(--paper)}
+.review-dock-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;min-height:35px;background:var(--paper)}
+.review-dock-title{font-size:13px;font-weight:700;line-height:1.35}
+.review-dock-switch{display:flex;align-items:center;flex-shrink:0;gap:3px;font-size:12px}
+.review-dock-arrow{width:32px;height:32px;font-size:22px;line-height:1;color:var(--ink)}
+.review-dock-arrow:disabled{color:var(--ink-3);opacity:.45;cursor:default}
+.document-view.has-review-dock{padding-bottom:270px}
 @media (min-width:960px){
   .document-toolbar{justify-content:space-between;gap:20px;padding-inline:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)))}
   .document-pages{gap:clamp(9px,1.8vw,28px)}
-  .document-layout{grid-template-columns:minmax(0,1fr) minmax(280px,335px);gap:28px;padding:0 var(--pad)}
+  .document-layout{grid-template-columns:minmax(0,1fr) minmax(300px,375px);gap:30px;padding:0 var(--pad)}
   .document-hint{padding-inline:var(--pad)}
-  .document-inspector{position:sticky;top:72px;align-self:start;min-height:122px;padding:21px;
-    max-height:calc(100dvh - 88px);overflow-y:auto;scrollbar-gutter:stable;background:var(--paper);border:1px solid var(--soft)}
   .document-section{right:8px;width:30px;height:30px}
 }
 @media (max-width:959px){

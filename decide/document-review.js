@@ -69,7 +69,7 @@
       return (question ? question.options : []).filter(function (option) { return option.id !== 'current'; });
     }
 
-    function editor(page, entry, mark, lineName) {
+    function editor(page, entry, mark, lineName, onSave, visibleOptions) {
       var answer = get(page, entry);
       var wholePage = entry.id === 'page';
       var text = null;
@@ -101,35 +101,61 @@
         });
         save(page, entry, Object.keys(value).length ? value : null);
         if (mark) mark.classList.toggle('has-feedback', !!Object.keys(value).length);
+        if (onSave) onSave(entry);
       }
 
       if (entry.text) {
         pick = answer.pick || null;
         var initial = pick === 'blank' ? '' : (answer.text || entry.text);
-        text = api.field(lineName || '수정 문구', initial, { multiline: true, rows: lineName ? 1 : 2 });
+        var fieldLabel = lineName && visibleOptions ? lineName + ' 수정 문구' : (lineName || '수정 문구');
+        text = api.field(fieldLabel, initial, { multiline: true, rows: lineName ? 1 : 2 });
         text.input.maxLength = 3000;
         original = h('details', { class: 'document-original' }, h('summary', null, '원문 보기'), h('p', null, entry.text));
-        options = h('select', { 'aria-label': lineName ? lineName + ' 후보' : '문구 선택' },
+        var select = h('select', { 'aria-label': lineName ? lineName + ' 후보' : '문구 선택' },
           h('option', { value: '' }, '문구 선택'),
           h('option', { value: 'current' }, '원문 그대로'),
           candidates.map(function (option, i) { return h('option', { value: option.id }, '후보 ' + (i + 1) + ' · ' + option.text); }),
           h('option', { value: 'custom' }, '직접 수정'),
           h('option', { value: 'blank' }, '이 문구 삭제'));
-        if (pick && Array.from(options.options).some(function (option) { return option.value === pick; })) options.value = pick;
-        options.addEventListener('change', function () {
-          if (!options.value) return;
-          pick = options.value;
-          var candidate = candidates.find(function (it) { return it.id === pick; });
+        var buttons = Object.create(null);
+        function syncChoice() {
+          select.value = pick || '';
+          Object.keys(buttons).forEach(function (value) {
+            buttons[value].setAttribute('aria-pressed', String(value === pick));
+          });
+        }
+        function choose(value) {
+          if (!value) return;
+          pick = value;
+          var candidate = candidates.find(function (it) { return it.id === value; });
           if (pick === 'current') text.input.value = entry.text;
           else if (pick === 'blank') text.input.value = '';
           else if (candidate) text.input.value = candidate.text;
+          syncChoice();
           api.fit(text.input);
           if (pick === 'custom') text.input.focus();
           else commit(true);
-        });
+        }
+        select.addEventListener('change', function () { choose(select.value); });
+        options = select;
+        if (visibleOptions) {
+          options = h('div', { class: 'review-choices', role: 'group', 'aria-label': '문구 후보' },
+            candidates.map(function (candidate) {
+              var button = h('button', { type: 'button', class: 'review-choice' }, candidate.text);
+              button.addEventListener('click', function () { choose(candidate.id); });
+              buttons[candidate.id] = button;
+              return button;
+            }));
+          original.append(h('div', { class: 'review-original-actions' },
+            h('button', { type: 'button', class: 'quiet' }, '원문 사용'),
+            h('button', { type: 'button', class: 'quiet' }, '문구 삭제')));
+          original.querySelectorAll('button')[0].addEventListener('click', function () { choose('current'); });
+          original.querySelectorAll('button')[1].addEventListener('click', function () { choose('blank'); });
+        }
+        syncChoice();
         text.input.addEventListener('input', function () {
           pick = text.input.value.trim() ? 'custom' : 'blank';
-          options.value = pick;
+          syncChoice();
           commit(true);
         });
       }
@@ -143,17 +169,189 @@
       var doc = api.documents[page];
       var pageTitle = api.title(page);
       var wide = api.media.matches;
+      var mode = wide ? 'pc' : 'mobile';
+      var all = entries(page);
+      var cards = new Map();
+      var selectedCard;
+      var dockEntry;
+      var dockOrder;
+      var pendingFrame;
+      var observer;
       var activeButton;
       var body = h('div', { class: 'document-side' });
       var close = h('button', { type: 'button', class: 'review-done' }, '완료');
       var dialog = wide ? null : h('dialog', { class: 'document-dialog review-editor', 'aria-labelledby': 'document-edit-title' }, body);
-      var panel = wide ? h('aside', { class: 'document-inspector', 'aria-label': '문구 수정과 코멘트' }, body) : dialog;
+      var rail = h('aside', { class: 'review-rail', 'aria-label': '문구 후보와 수정안' });
+      var dock = h('aside', { class: 'review-dock', 'aria-label': '현재 위치의 문구 검토', hidden: true });
       var sheet = h('div', { class: 'document-canvas' }, h('picture', null,
         h('source', { media: api.media.media, srcset: 'full-pages/' + page + '-pc.jpg?v=2', width: screenshot.pc.width, height: screenshot.pc.height }),
         h('img', { src: 'full-pages/' + page + '-mobile.jpg?v=2', width: screenshot.mobile.width, height: screenshot.mobile.height,
           alt: pageTitle + ' 전체 시안' })));
 
-      function open(entry, button) {
+      function titleFor(entry) {
+        if (entry.anchor === 'hero-main') return '첫 화면 · 첫째 줄';
+        if (entry.anchor === 'hero-sub') return '첫 화면 · 둘째 줄';
+        var question = api.question(legacyCopy[entry.anchor]);
+        if (question) return question.title;
+        var section = doc.sections.find(function (it) { return it.block === entry.block; });
+        return entry.title || (section ? section.title : pageTitle);
+      }
+
+      function anchorFor(entry) {
+        var button = buttons[entry.id] || buttons['s' + entry.block];
+        if (!button || !sheet.contains(button)) return 0;
+        return button.offsetTop + Math.min(button.offsetHeight / 2, 22);
+      }
+
+      function hasReview(entry) {
+        var answer = get(page, entry);
+        return choices(entry).length || answer.text || answer.note || answer.pick;
+      }
+
+      function showTarget(entry, center) {
+        if (activeButton) activeButton.classList.remove('is-selected');
+        activeButton = buttons[entry.id] || buttons['s' + entry.block];
+        if (!activeButton || !sheet.contains(activeButton)) return;
+        activeButton.classList.add('is-selected');
+        if (center && wide) activeButton.scrollIntoView({ block: 'center', inline: 'nearest' });
+        else if (center) {
+          var point = sheet.getBoundingClientRect().top + window.scrollY + anchorFor(entry);
+          window.scrollTo(0, Math.max(0, point - window.innerHeight * .43));
+        }
+      }
+
+      function cardBody(entry) {
+        var pairedLabel = entry.anchor === 'hero-main' ? '첫째 줄' : entry.anchor === 'hero-sub' ? '둘째 줄' : null;
+        var form = editor(page, entry, buttons[entry.id], pairedLabel, schedule, true);
+        if (!entry.text) return h('div', { class: 'document-fields' }, form.note, relatedText(entry));
+        var extras = h('details', { class: 'review-comment-options', open: !!get(page, entry).note },
+          h('summary', null, '원문 · 코멘트'), form.original, form.note);
+        return h('div', { class: 'document-fields' }, form.options, form.field, extras);
+      }
+
+      function addCard(entry) {
+        if (cards.has(entry.id)) return cards.get(entry.id);
+        var leader = h('i', { class: 'review-connector', 'aria-hidden': 'true' });
+        var locate = h('button', { type: 'button', class: 'review-card-title' }, titleFor(entry));
+        var card = h('section', { class: 'review-card', 'aria-label': titleFor(entry) }, leader, locate, cardBody(entry));
+        locate.addEventListener('click', function () { showTarget(entry, true); });
+        card.addEventListener('focusin', function () {
+          if (selectedCard) selectedCard.classList.remove('is-active');
+          selectedCard = card;
+          card.classList.add('is-active');
+          showTarget(entry, false);
+        });
+        var next = Array.from(rail.children).find(function (child) {
+          return anchorFor(cards.get(child.dataset.entry).entry) > anchorFor(entry);
+        });
+        card.dataset.entry = entry.id;
+        rail.insertBefore(card, next || null);
+        var record = { entry: entry, card: card, leader: leader };
+        cards.set(entry.id, record);
+        if (observer) observer.observe(card);
+        if (card.isConnected) api.fitAll(card);
+        return record;
+      }
+
+      function railLayout() {
+        var end = 0;
+        Array.from(cards.values()).sort(function (a, b) { return anchorFor(a.entry) - anchorFor(b.entry); }).forEach(function (record) {
+          var anchor = anchorFor(record.entry);
+          var top = Math.max(end, anchor - 36);
+          record.card.style.top = top + 'px';
+          var dy = top + 20 - anchor;
+          record.leader.style.top = (anchor - top) + 'px';
+          record.leader.style.width = Math.hypot(30, dy) + 'px';
+          record.leader.style.transform = 'rotate(' + Math.atan2(dy, 30) + 'rad)';
+          end = top + record.card.offsetHeight + 12;
+        });
+        rail.style.minHeight = Math.max(0, end - 12) + 'px';
+      }
+
+      function mobileEntries() {
+        return all.filter(hasReview).sort(function (a, b) { return anchorFor(a) - anchorFor(b); });
+      }
+
+      function showDock(entry) {
+        var list = mobileEntries();
+        var order = list.map(function (item) { return item.id; }).join('|');
+        if (dockEntry === entry && dockOrder === order) return;
+        dockEntry = entry;
+        dockOrder = order;
+        dock.hidden = !entry;
+        view.classList.toggle('has-review-dock', !!entry);
+        if (!entry) return;
+        var index = list.indexOf(entry);
+        function arrow(label, text, offset) {
+          var other = list[index + offset];
+          var button = h('button', { type: 'button', class: 'review-dock-arrow', 'aria-label': label, disabled: !other }, text);
+          button.addEventListener('click', function () {
+            showTarget(other, true);
+            showDock(other);
+            dock.querySelector('.review-dock-title').focus({ preventScroll: true });
+          });
+          return button;
+        }
+        var title = h('h2', { class: 'review-dock-title', tabindex: '-1' }, titleFor(entry));
+        var controls = h('div', { class: 'review-dock-switch' }, arrow('이전 검토 항목', '‹', -1),
+          h('span', { class: 'num' }, (index + 1) + ' / ' + list.length), arrow('다음 검토 항목', '›', 1));
+        dock.replaceChildren(h('div', { class: 'review-dock-heading' }, title, controls), cardBody(entry));
+        dock.scrollTop = 0;
+        api.fitAll(dock);
+      }
+
+      function updateDock() {
+        if (dialog.open || (dock.contains(document.activeElement) && document.activeElement.matches('input, textarea, select'))) return;
+        var point = window.innerHeight * .43 - sheet.getBoundingClientRect().top;
+        var closest;
+        var distance = Infinity;
+        mobileEntries().forEach(function (entry) {
+          var next = Math.abs(anchorFor(entry) - point);
+          if (next < distance) { closest = entry; distance = next; }
+        });
+        if (closest && closest !== dockEntry) showTarget(closest, false);
+        showDock(closest);
+      }
+
+      function schedule() {
+        if (pendingFrame) return;
+        pendingFrame = requestAnimationFrame(function () {
+          pendingFrame = 0;
+          if (!view.isConnected) return;
+          if (wide) railLayout();
+          else updateDock();
+        });
+      }
+
+      function relatedText(entry) {
+        var related = doc.text.filter(function (item) { return entry.id === 'page' || item.block === entry.block; });
+        if (!related.length) return null;
+        return h('details', { class: 'document-section-texts' },
+          h('summary', null, entry.id === 'page' ? '이 페이지의 문구 목록' : '이 구역의 문구 목록'),
+          h('ul', null, related.map(function (item) {
+            var link = h('button', { type: 'button', class: 'copy-candidate' }, item.text);
+            link.addEventListener('click', function () { open(item, buttons[item.id]); });
+            return h('li', null, link);
+          })));
+      }
+
+      function open(entry, button, together) {
+        if (wide) {
+          var record = addCard(entry);
+          railLayout();
+          showTarget(entry, false);
+          var field = record.card.querySelector('textarea');
+          record.card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (field) field.focus({ preventScroll: true });
+          return;
+        }
+        if (hasReview(entry) && !together) {
+          showTarget(entry, false);
+          showDock(entry);
+          if (dialog.open) api.closeDialog(dialog);
+          dock.querySelector('.review-dock-title').focus({ preventScroll: true });
+          return;
+        }
         if (activeButton) activeButton.classList.remove('is-selected');
         activeButton = button;
         if (button) button.classList.add('is-selected');
@@ -165,15 +363,15 @@
         if (paired) {
           var first = doc.text.find(function (it) { return it.anchor === 'hero-main'; });
           var second = doc.text.find(function (it) { return it.anchor === 'hero-sub'; });
-          var a = editor(page, first, buttons[first.id], '첫째 줄');
-          var b = editor(page, second, buttons[second.id], '둘째 줄');
+          var a = editor(page, first, buttons[first.id], '첫째 줄', schedule);
+          var b = editor(page, second, buttons[second.id], '둘째 줄', schedule);
           fields = h('div', { class: 'document-fields' }, a.field, b.field,
             h('details', { class: 'document-section-texts' }, h('summary', null, '문구 후보와 원문'),
               h('p', { class: 'document-option-name' }, '첫째 줄'), a.options, a.original,
               h('p', { class: 'document-option-name' }, '둘째 줄'), b.options, b.original),
             entry === first ? a.note : b.note);
         } else {
-          var selectedEditor = editor(page, entry, button);
+          var selectedEditor = editor(page, entry, button, null, schedule);
           fields = h('div', { class: 'document-fields' }, selectedEditor.field, selectedEditor.options, selectedEditor.original, selectedEditor.note);
         }
         body.replaceChildren(
@@ -182,18 +380,8 @@
             heading, wide ? null : close),
           fields);
         if (!entry.text) {
-          var related = doc.text.filter(function (item) { return entry.id === 'page' || item.block === entry.block; });
-          if (related.length) body.append(h('details', { class: 'document-section-texts' },
-            h('summary', null, entry.id === 'page' ? '이 페이지의 문구 목록' : '이 구역의 문구 목록'),
-            h('ul', null, related.map(function (item) {
-              var link = h('button', { type: 'button', class: 'copy-candidate' }, item.text);
-              link.addEventListener('click', function () {
-                var target = buttons[item.id];
-                if (wide && target) target.scrollIntoView({ block: 'center' });
-                open(item, target || button);
-              });
-              return h('li', null, link);
-            }))));
+          var related = relatedText(entry);
+          if (related) body.append(related);
         }
         if (!wide && !dialog.open) api.openDialog(dialog);
         api.fitAll(body);
@@ -204,12 +392,12 @@
         close.addEventListener('click', function () { api.closeDialog(dialog); });
         dialog.addEventListener('close', function () {
           api.closeFeedback();
+          schedule();
           if (activeButton && activeButton.isConnected) activeButton.focus({ preventScroll: true });
         });
       }
 
       var buttons = Object.create(null);
-      var mode = wide ? 'pc' : 'mobile';
       doc.sections.concat(doc.text).forEach(function (entry) {
         var box = entry.positions[mode];
         if (!box) return;
@@ -226,7 +414,9 @@
         } else {
           button.style.top = box[4] / screenshot[mode].height * 100 + '%';
         }
-        button.addEventListener('click', function () { open(entry, button); });
+        button.addEventListener('click', function () {
+          open(entry, button, entry.anchor === 'hero-main' || entry.anchor === 'hero-sub');
+        });
         buttons[entry.id] = button;
         sheet.append(button);
       });
@@ -244,21 +434,39 @@
       buttons.page = pageNote;
       pageNote.addEventListener('click', function () { open(entries(page)[0], pageNote); });
 
-      body.append(h('p', { class: 'document-empty' }, '문장을 누르면 글을 고칠 수 있습니다. 구역의 +를 누르면 사진이나 배치에 의견을 남길 수 있습니다.'));
       var view = h('section', { class: 'document-view' },
         h('h1', { class: 'sr', tabindex: '-1' }, pageTitle),
         h('div', { class: 'document-toolbar' }, nav,
           h('div', { class: 'document-actions' }, pageNote, h('a', { href: '#sum', class: 'quiet' }, '의견 정리'))),
-        h('p', { class: 'document-hint' }, '문장을 눌러 수정 · +를 눌러 구역 의견'),
-        h('div', { class: 'document-layout' }, sheet, panel));
+        h('p', { class: 'document-hint' }, wide ? '오른쪽에서 문구 검토 · +를 눌러 구역 의견' : '하단에서 문구 검토 · +를 눌러 구역 의견'),
+        h('div', { class: 'document-layout' }, sheet, wide ? rail : dialog),
+        wide ? null : dock);
 
       view.afterMount = function () {
+        if (wide) {
+          if (typeof ResizeObserver !== 'undefined') {
+            observer = new ResizeObserver(schedule);
+            observer.observe(sheet);
+          }
+          all.filter(hasReview).forEach(addCard);
+          railLayout();
+        } else {
+          window.addEventListener('scroll', schedule, { passive: true });
+          updateDock();
+        }
+        window.addEventListener('resize', schedule);
         var target = selected && buttons[selected];
         var entry = selected && entries(page).find(function (item) { return item.id === selected; });
         if (!entry) return;
         var location = target || (entry.block && buttons['s' + entry.block]);
         if (location) location.scrollIntoView({ block: 'center' });
         open(entry, location);
+      };
+      view.dispose = function () {
+        window.removeEventListener('resize', schedule);
+        window.removeEventListener('scroll', schedule);
+        if (observer) observer.disconnect();
+        if (pendingFrame) cancelAnimationFrame(pendingFrame);
       };
       return view;
     }

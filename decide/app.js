@@ -557,11 +557,13 @@
   }
 
   var firstRender = true;
+  var disposeView;
   var reviewMedia = matchMedia('(min-width:960px)');
   var openReview;
 
   function render() {
     clearTimeout(advanceTimer);
+    if (disposeView) disposeView();
     openReview = null;
     flushAll();
     cur = parseRoute();
@@ -577,6 +579,7 @@
     document.body.classList.toggle('review-mode', !!view.querySelector('.review-question'));
     head = view.querySelector('h1');
     mount(view, firstRender ? null : head);
+    disposeView = view.dispose;
     firstRender = false;
     paintProgress();
     paintFoot();
@@ -585,6 +588,8 @@
   }
 
   function renderPlain(text) {
+    if (disposeView) disposeView();
+    disposeView = null;
     openReview = null;
     $('top').hidden = true;
     $('foot').hidden = true;
