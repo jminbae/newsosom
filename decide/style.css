@@ -481,6 +481,18 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 .review-dock-arrow{width:32px;height:32px;font-size:22px;line-height:1;color:var(--ink)}
 .review-dock-arrow:disabled{color:var(--ink-3);opacity:.45;cursor:default}
 .document-view.has-review-dock{padding-bottom:270px}
+.brief-content{max-width:700px;margin:0 auto;padding:clamp(28px,5vw,50px) var(--pad) 12px}
+.brief-content .page-title{font-size:clamp(28px,5.8vw,42px)}
+.brief-list{margin-top:28px}
+.brief-question{scroll-margin-top:70px}
+.brief-question+.brief-question{margin-top:25px}
+.brief-question>.field{margin-top:0}
+.brief-question>.field>.lab{font-size:17px;color:var(--ink)}
+.brief-help{margin-bottom:9px;color:var(--ink-3);font-size:14px}
+.brief-question .inp{background:var(--paper);border:1px solid #dcd7cd}
+.brief-placement{margin-top:13px}
+.brief-placement select{min-height:40px;padding:6px 10px;border:1px solid #dcd7cd;border-radius:4px;
+  background:var(--paper);color:var(--ink);font:inherit}
 @media (min-width:960px){
   .document-toolbar{justify-content:space-between;gap:20px;padding-inline:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)))}
   .document-pages{gap:clamp(9px,1.8vw,28px)}

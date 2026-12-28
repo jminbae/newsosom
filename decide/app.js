@@ -490,6 +490,7 @@
     if ((m = /^review=([a-z]+)(?:&at=([a-z0-9]+))?$/.exec(s)) && documents && Object.hasOwn(documents, m[1])) {
       return { v: 'doc', page: m[1], target: m[2] };
     }
+    if ((m = /^brief(?:&at=([a-z]+))?$/.exec(s))) return { v: 'brief', target: m[1] };
     if ((m = /^q=([^&]+)(&section)?$/.exec(s))) {
       try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
       if (byId[id]) return { v: 'q', item: byId[byId[id].parent || id], inSection: !!m[2] };
@@ -568,10 +569,12 @@
     flushAll();
     cur = parseRoute();
     if (cur.v !== 'q' || (backToSum && backToSum !== cur.item.id)) backToSum = null;
-    document.body.className = 'on-' + cur.v + (cur.v === 'q' && (cur.item.type === 'design' || cur.item.type === 'list') ? ' is-broad' : '');
+    document.body.className = 'on-' + (cur.v === 'brief' ? 'doc' : cur.v)
+      + (cur.v === 'q' && (cur.item.type === 'design' || cur.item.type === 'list') ? ' is-broad' : '');
     $('top').hidden = false;
     var view, head;
     if (cur.v === 'doc') view = documentReview.view(cur.page, cur.target);
+    else if (cur.v === 'brief') view = documentReview.briefView(cur.target);
     else if (cur.v === 'q') view = viewQuestion(cur.item);
     else if (cur.v === 's') view = viewSection(cur.sec);
     else if (cur.v === 'sum') view = viewSummary();
@@ -1482,7 +1485,7 @@
     feedback.forEach(function (entry) {
       out.push('', '[' + entry.pageTitle + '] ' + entry.heading);
       if (entry.change) out.push(entry.changeLabel + ' · ' + entry.change);
-      if (entry.note) out.push('코멘트 · ' + entry.note);
+      if (entry.note) out.push((entry.noteLabel || '코멘트') + ' · ' + entry.note);
     });
     sections.forEach(function (s) {
       var lines = [];
@@ -1551,8 +1554,8 @@
       pageBlocks.get(entry.page).append(h('div', { class: 'sum-item' },
         h('p', { class: 'sum-q' }, entry.heading),
         entry.change ? h('p', { class: 'sum-a' }, entry.changeLabel + ' · ' + entry.change) : null,
-        entry.note ? h('p', { class: 'sum-a' }, '코멘트 · ' + entry.note) : null,
-        h('a', { class: 'quiet', href: '#review=' + entry.page + '&at=' + entry.id }, '위치 보기')));
+        entry.note ? h('p', { class: 'sum-a' }, (entry.noteLabel || '코멘트') + ' · ' + entry.note) : null,
+        h('a', { class: 'quiet', href: '#' + (entry.route || 'review=' + entry.page + '&at=' + entry.id) }, '위치 보기')));
     });
 
     sections.forEach(function (s) {
@@ -1619,7 +1622,7 @@
     $('next').addEventListener('click', function () { step(1); });
     $('edit-review').addEventListener('click', function () { if (openReview) openReview(); });
     reviewMedia.addEventListener('change', function () {
-      if (cur.v !== 'doc' && (cur.v !== 'q' || !(cur.item.preview || cur.item.sec.preview))) return;
+      if (cur.v !== 'doc' && cur.v !== 'brief' && (cur.v !== 'q' || !(cur.item.preview || cur.item.sec.preview))) return;
       closeOverlays();
       render();
     });
@@ -1658,7 +1661,7 @@
       captures = data[1];
       documents = data[2];
       documentReview = window.makeDocumentReview({
-        element: h, field: field, fit: fit, fitAll: fitAll, media: reviewMedia,
+        element: h, field: field, fit: fit, fitAll: fitAll, media: reviewMedia, connected: SERVER,
         captures: captures, documents: documents,
         title: function (page) { return secById[page].title; },
         question: function (id) { return byId[id]; },
