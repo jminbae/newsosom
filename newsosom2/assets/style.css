@@ -94,6 +94,10 @@ main{transition:opacity .8s ease}
 .bleed>.top,.bleed>.more{padding-left:var(--side);padding-right:var(--side)}
 .stack>*+*{margin-top:clamp(72px,8.4vw,132px)}
 .item{scroll-margin-top:110px}
+.review-spot{scroll-margin-top:110px}
+.feedback-preview .feedback-target{outline:3px solid #ab5e16;outline-offset:2px}
+.feedback-preview section.feedback-target{outline-offset:-4px}
+.feedback-preview .quick,.feedback-preview .dock,.feedback-preview [data-map]{display:none}
 
 /* ── 나타나기 ──
    기본: 46px 아래에서 1초. 옆에서 들어오기, 줄 단위 가림, 펼쳐지며 올라오기가 따로 있습니다. */

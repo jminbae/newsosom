@@ -119,8 +119,18 @@ main>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 .q-photo{width:100%;max-width:560px;margin-top:22px;border-radius:3px}
 .q-body{flex:1;display:flex;flex-direction:column;margin-top:30px}
 .q-body>.quiet{align-self:flex-start}
+.question-content{display:flex;flex:1;flex-direction:column;min-width:0}
 .note{margin-top:10px}
 .note .field{margin-top:0}
+
+.review-grid{display:grid;gap:16px;margin-top:18px;width:100%;min-width:0}
+.review-panel,.review-content{min-width:0}
+.review-content{scroll-margin-top:calc(var(--top-h) + 14px)}
+.review-content .q-body{margin-top:0}
+.review-caption{margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.review-frame{display:block;width:100%;height:360px;height:clamp(300px,45svh,420px);border:1px solid var(--soft);border-radius:4px;background:var(--paper)}
+.review-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.review-actions .quiet{margin-top:0}
 
 /* 고르는 질문은 선택지를 엄지 닿는 아래쪽에 둡니다(휴대폰). */
 .q-choice .q-body>.opts,
@@ -343,4 +353,12 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 @media (prefers-reduced-motion:reduce){
   .view{animation:none}
   .bar i,.tick,.opt,.btn{transition:none}
+}
+
+@media (min-width:1000px){
+  main>.with-review{max-width:1360px}
+  .review-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:32px}
+  .review-panel{position:sticky;top:calc(var(--top-h) + 12px)}
+  .review-frame{height:clamp(360px,60vh,640px)}
+  .review-actions .review-jump{display:none}
 }

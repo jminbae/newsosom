@@ -551,6 +551,38 @@
     }, '2번 시안 화면 보기 ↗');
   }
 
+  function reviewLayout(page, title, content) {
+    var src = '../newsosom2/index.html?feedback=1#' + page;
+    var targeted = page.indexOf(':') !== -1;
+    function makeFrame() {
+      return h('iframe', {
+        class: 'review-frame', src: src, title: '2번 시안 미리보기 · ' + title,
+        sandbox: 'allow-scripts', referrerpolicy: 'no-referrer'
+      });
+    }
+    var frame = makeFrame();
+    var reset = h('button', { type: 'button', class: 'quiet' }, targeted ? '표시된 위치로' : '페이지 맨 위로');
+    reset.addEventListener('click', function () {
+      var next = makeFrame();
+      frame.replaceWith(next);
+      frame = next;
+    });
+    var jump = h('button', { type: 'button', class: 'quiet review-jump' }, '질문으로 이동');
+    jump.addEventListener('click', function () {
+      content.focus({ preventScroll: true });
+      content.scrollIntoView({ block: 'start' });
+    });
+    content.classList.add('review-content');
+    content.tabIndex = -1;
+    var preview = h('aside', { class: 'review-panel', 'aria-label': '2번 시안 참고 화면' },
+      h('p', { class: 'review-caption' }, targeted ? '테두리로 표시한 부분을 봐 주세요.' : '화면을 스크롤해 페이지를 살펴보세요.'),
+      frame,
+      h('div', { class: 'review-actions' }, reset,
+        h('a', { class: 'quiet', href: draftUrl(2, page), target: '_blank', rel: 'noopener noreferrer' }, '새 탭에서 보기 ↗'),
+        jump));
+    return h('div', { class: 'review-grid' }, preview, content);
+  }
+
   function viewHome() {
     var list = scopeList();
     var done = list.filter(answered).length;
@@ -590,7 +622,7 @@
 
     return h('section', { class: 'home' },
       h('h1', { class: 'home-title', tabindex: '-1' }, '소솜피부과', h('br'), '2번 시안 피드백'),
-      h('p', { class: 'lead' }, '2번 시안의 구성을 바탕으로 문구와 화면의 세부 사항을 다듬습니다. 문구를 고르거나 직접 고쳐 쓰실 수 있습니다. 의견이 없는 항목은 건너뛰셔도 됩니다.'),
+      h('p', { class: 'lead' }, '질문을 열면 2번 시안의 해당 화면을 폼 안에서 보실 수 있습니다. 표시된 문구를 보며 후보를 고르거나 직접 적어 주세요.'),
       reviewLink('home'),
       scope,
       go,
@@ -619,11 +651,10 @@
         v ? h('span', { class: 'row-answer' }, line || '답변함') : null)));
     });
 
-    return h('section', { class: 'sec' },
+    return h('section', { class: 'sec' + (sec.preview ? ' with-review' : '') },
       h('h1', { class: 'page-title', tabindex: '-1' }, sec.title),
       sec.lead ? h('p', { class: 'lead' }, sec.lead) : null,
-      sec.preview ? reviewLink(sec.preview) : null,
-      box);
+      sec.preview ? reviewLayout(sec.preview, sec.title, box) : box);
   }
 
   /* ---------- 질문 한 화면 ---------- */
@@ -651,12 +682,13 @@
     var view = h('article', { class: 'q q-' + item.type }, where, title);
     if (item.help) view.append(h('p', { class: 'q-help' }, item.help));
     var preview = item.preview || item.sec.preview;
-    if (preview) view.append(reviewLink(preview));
     if (item.image) view.append(photo(item.image));
 
     var body = TYPES[item.type] ? TYPES[item.type](ctx, view) : h('p', { class: 'q-help' }, '이 질문은 지금 열 수 없습니다.');
     body.classList.add('q-body');
-    view.append(body);
+    var content = h('div', { class: 'question-content' }, body);
+    if (preview) view.classList.add('with-review');
+    view.append(preview ? reviewLayout(preview, item.title, content) : content);
 
     if (item.type !== 'text' && item.type !== 'page') {
       var toggle = h('button', { type: 'button', class: 'quiet note-open', 'aria-expanded': 'false' }, '덧붙일 말');
@@ -672,7 +704,7 @@
       f.el.hidden = true;
       f.input.addEventListener('input', function () { model.note = f.input.value; ctx.commit(700); });
       toggle.addEventListener('click', function () { openNote(true); });
-      view.append(h('div', { class: 'note' }, toggle, f.el));
+      content.append(h('div', { class: 'note' }, toggle, f.el));
       if (model.note) openNote(false);
     }
     return view;
@@ -1556,7 +1588,7 @@
     readStore();
     try { if (history.state && history.state.ov) history.replaceState(null, ''); } catch (e) { /* 방문 기록을 못 쓰는 브라우저 */ }
     if (reducedMotion()) document.documentElement.classList.add('still');
-    fetch('questions.json?v=3', { cache: 'no-cache' }).then(function (r) {
+    fetch('questions.json?v=4', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('questions');
       return r.json();
     }).then(function (q) {
