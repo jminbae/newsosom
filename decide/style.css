@@ -141,10 +141,12 @@ main>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 .review-editor{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:87dvh;margin:0;
   overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:14px 14px 0 0}
 .review-editor .review-content{padding:20px var(--pad) calc(26px + env(safe-area-inset-bottom))}
-.review-editor .question-intro{position:relative;padding-right:60px}
+.review-editor .question-intro{position:sticky;top:0;z-index:1;margin:-20px calc(var(--pad) * -1) 0;
+  padding:20px calc(var(--pad) + 60px) 10px var(--pad);background:var(--paper)}
+.review-editor .q-body{margin-top:12px}
 .review-editor .q-title{font-size:23px;margin:0}
 .review-editor .q-help{font-size:14px;margin-top:8px}
-.review-done{position:absolute;right:0;top:-6px;min-width:48px;min-height:44px;font-size:15px;font-weight:650}
+.review-done{position:absolute;right:var(--pad);top:12px;min-width:48px;min-height:44px;font-size:15px;font-weight:650}
 .review-editor .inp,.review-question>.review-content .inp{background:#fff;border:1px solid #dcd7cd}
 .copy-candidate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .paired-copy{gap:14px}
