@@ -78,7 +78,7 @@
     }
 
     function toolbar(page, pageNote) {
-      var menu = pages.concat('brief');
+      var menu = page === 'brief' ? pages.concat('brief') : pages;
       function route(id) { return id === 'brief' ? 'brief' : 'review=' + id; }
       function label(id) { return id === 'brief' ? briefTitle : api.title(id); }
 
@@ -91,8 +91,13 @@
         api.media.matches ? menu.map(function (id) {
           return h('a', { href: '#' + route(id), 'aria-current': id === page ? 'page' : null }, label(id));
         }) : selector);
-      return h('div', { class: 'document-toolbar' }, nav,
-        h('div', { class: 'document-actions' }, pageNote, h('a', { href: '#sum', class: 'quiet' }, '의견 정리')));
+      var guidance = api.media.matches ? '오른쪽에서 문구 검토 · +를 눌러 구역 의견' : '하단에서 문구 검토 · +는 구역 의견';
+      return h('div', { class: 'document-header' },
+        h('div', { class: 'document-toolbar' }, nav,
+          h('div', { class: 'document-actions' }, pageNote, h('a', { href: '#sum', class: 'quiet' }, '의견 정리'))),
+        page === 'brief' ? null : h('div', { class: 'document-guide' },
+          h('p', { class: 'document-hint' }, guidance),
+          h('a', { class: 'brief-shortcut', href: '#brief' }, briefTitle)));
     }
 
     function briefView(target) {
@@ -520,7 +525,6 @@
       var view = h('section', { class: 'document-view' },
         h('h1', { class: 'sr', tabindex: '-1' }, pageTitle),
         toolbar(page, pageNote),
-        h('p', { class: 'document-hint' }, wide ? '오른쪽에서 문구 검토 · +를 눌러 구역 의견' : '하단에서 문구 검토 · +를 눌러 구역 의견'),
         h('div', { class: 'document-layout' }, sheet, wide ? rail : dialog),
         wide ? null : dock);
 
