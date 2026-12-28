@@ -126,9 +126,10 @@
         }
         function choose(value) {
           if (!value) return;
-          pick = value;
           var candidate = candidates.find(function (it) { return it.id === value; });
-          if (pick === 'current') text.input.value = entry.text;
+          var deselect = visibleOptions && candidate && pick === value;
+          pick = deselect ? null : value;
+          if (deselect || pick === 'current') text.input.value = entry.text;
           else if (pick === 'blank') text.input.value = '';
           else if (candidate) text.input.value = candidate.text;
           syncChoice();
