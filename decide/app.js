@@ -1,4 +1,4 @@
-/* 소솜피부과 홈페이지 결정
+/* 소솜피부과 홈페이지 2번 시안 피드백
    질문은 questions.json, 저장소 연결 값은 config.js에 있습니다.
    불러오거나 입력받은 글은 모두 textContent와 value로만 화면에 넣습니다. */
 (function () {
@@ -443,7 +443,7 @@
 
   function navList(item) {
     var list = scopeList();
-    return (item && list.indexOf(item) < 0) ? items : list;
+    return cur.inSection || list.indexOf(item) < 0 ? item.sec.items : list;
   }
 
   function firstOpen(list) {
@@ -453,9 +453,9 @@
 
   function parseRoute() {
     var s = location.hash.replace(/^#/, ''), m, id;
-    if ((m = /^q=(.+)$/.exec(s))) {
+    if ((m = /^q=([^&]+)(&section)?$/.exec(s))) {
       try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
-      if (byId[id]) return { v: 'q', item: byId[id] };
+      if (byId[id]) return { v: 'q', item: byId[id], inSection: !!m[2] };
     }
     if ((m = /^s=(.+)$/.exec(s)) && secById[m[1]]) return { v: 's', sec: secById[m[1]] };
     if (s === 'sum') return { v: 'sum' };
@@ -472,7 +472,9 @@
     if (backToSum) { goTo('sum'); return; }
     var list = navList(cur.item);
     var t = list[list.indexOf(cur.item) + dir];
-    goTo(t ? 'q=' + t.id : (dir > 0 ? 'sum' : ''));
+    var inSection = list === cur.item.sec.items;
+    var end = inSection ? 's=' + cur.item.sec.id : (dir > 0 ? 'sum' : '');
+    goTo(t ? 'q=' + t.id + (inSection ? '&section' : '') : end);
   }
 
   function start() {
@@ -496,7 +498,9 @@
     var list = navList(cur.item), i = list.indexOf(cur.item), done = answered(cur.item);
     var prev = $('prev'), next = $('next');
     prev.hidden = !!backToSum || i <= 0;
-    next.textContent = backToSum ? '정리로' : (!done ? '나중에' : (i === list.length - 1 ? '정리 보기' : '다음'));
+    next.textContent = backToSum ? '답변 정리'
+      : i === list.length - 1 ? (list === cur.item.sec.items ? '질문 목록' : '답변 정리')
+      : (done ? '다음' : '건너뛰기');
     next.className = 'btn' + (!done && !backToSum ? ' is-soft' : '');
   }
 
@@ -541,6 +545,12 @@
 
   /* ---------- 첫 화면 ---------- */
 
+  function reviewLink(page) {
+    return h('a', {
+      class: 'quiet review-link', href: draftUrl(2, page), target: '_blank', rel: 'noopener noreferrer'
+    }, '2번 시안 화면 보기 ↗');
+  }
+
   function viewHome() {
     var list = scopeList();
     var done = list.filter(answered).length;
@@ -549,21 +559,13 @@
     var go = h('button', { type: 'button', class: 'btn btn-wide' }, !open ? '정리 보기' : (any ? '이어서 하기' : '시작하기'));
     go.addEventListener('click', start);
 
-    var peek = h('nav', { class: 'peek', 'aria-label': '시안 먼저 보기' },
-      h('span', { class: 'peek-lab', 'aria-hidden': 'true' }, '시안 먼저 보기'),
-      DRAFTS.map(function (d) {
-        return h('a', { class: 'quiet', href: draftUrl(d[0]), target: '_blank', rel: 'noopener noreferrer' },
-          h('span', { class: 'num' }, String(d[0])), d[1]);
-      }));
-
-    var notes = h('button', { type: 'button', class: 'quiet home-notes' }, '의견 남기기');
+    var notes = h('button', { type: 'button', class: 'quiet home-notes' }, '사이트 전체에 대한 의견 남기기');
     notes.addEventListener('click', openNotes);
 
     var name = 'scope' + (++uid);
     var scope = h('div', { class: 'scope', role: 'radiogroup', 'aria-label': '답할 범위' });
     if (!hasScope) scope = null;
-    else [['essential', '꼭 필요한 것만'], ['all', '전부']].forEach(function (p) {
-      var n = p[0] === 'all' ? items.length : items.filter(function (it) { return it.essential; }).length;
+    else [['essential', '주요 문구부터'], ['all', '세부 의견과 자료까지']].forEach(function (p) {
       var input = h('input', { type: 'radio', name: name, value: p[0] });
       input.checked = store.scope === p[0];
       input.addEventListener('change', function () {
@@ -573,27 +575,27 @@
         var again = main.querySelector('.scope input:checked');
         if (again) again.focus();
       });
-      scope.append(h('label', { class: 'scope-opt' + (input.checked ? ' on' : '') }, input, h('span', null, p[1]), h('span', { class: 'num' }, String(n))));
+      scope.append(h('label', { class: 'scope-opt' + (input.checked ? ' on' : '') }, input, h('span', null, p[1])));
     });
 
     var rows = h('ul', { class: 'rows' });
     sections.forEach(function (s) {
-      var its = s.items.filter(function (it) { return list.indexOf(it) >= 0; });
-      if (!its.length) return;
+      var its = s.items;
       var d = its.filter(answered).length;
       rows.append(h('li', null, h('a', { class: 'row-link', href: '#s=' + s.id },
         h('span', { class: 'row-title' }, s.title),
-        h('span', { class: 'num' }, d + ' / ' + its.length))));
+        d ? h('span', { class: 'num' }, '답변 ' + d + '개') : null)));
     });
-    rows.append(h('li', null, h('a', { class: 'row-link', href: '#sum' }, h('span', { class: 'row-title' }, '정리'))));
+    rows.append(h('li', null, h('a', { class: 'row-link', href: '#sum' }, h('span', { class: 'row-title' }, '답변 정리'))));
 
     return h('section', { class: 'home' },
-      h('h1', { class: 'home-title', tabindex: '-1' }, '소솜피부과', h('br'), '홈페이지 결정'),
-      h('p', { class: 'home-progress' }, list.length + '개 가운데 ' + done + '개 끝남'),
-      go,
-      h('p', { class: 'home-line' }, SERVER ? '답은 바로 저장됩니다' : TEXT.local),
-      peek,
+      h('h1', { class: 'home-title', tabindex: '-1' }, '소솜피부과', h('br'), '2번 시안 피드백'),
+      h('p', { class: 'lead' }, '2번 시안의 구성을 바탕으로 문구와 화면의 세부 사항을 다듬습니다. 문구를 고르거나 직접 고쳐 쓰실 수 있습니다. 의견이 없는 항목은 건너뛰셔도 됩니다.'),
+      reviewLink('home'),
       scope,
+      go,
+      done ? h('p', { class: 'home-progress' }, list.length + '개 중 ' + done + '개 답변') : null,
+      h('p', { class: 'home-line' }, SERVER ? '답변은 자동으로 저장됩니다.' : '이 주소에서 작성한 답변은 이 브라우저에만 저장됩니다.'),
       rows,
       notes);
   }
@@ -601,40 +603,27 @@
   /* ---------- 구역 ---------- */
 
   function viewSection(sec) {
-    var scoped = sec.items.filter(function (it) { return scopeList().indexOf(it) >= 0; });
-    var showAll = !scoped.length || scoped.length === sec.items.length;
     var box = h('div');
-    var more = null;
-
-    function fill() {
-      var list = showAll ? sec.items : scoped;
-      var group = null, ul = null;
-      box.replaceChildren();
-      list.forEach(function (it) {
-        if (!ul || (it.group || '') !== group) {
-          group = it.group || '';
-          if (group) box.append(h('h2', { class: 'rows-head' }, group));
-          ul = h('ul', { class: 'rows' });
-          box.append(ul);
-        }
-        var v = store.answers[it.id];
-        var line = v ? answerLines(it, v)[0] : '';
-        ul.append(h('li', null, h('a', { class: 'row-link' + (v ? ' is-done' : ''), href: '#q=' + it.id },
-          h('span', { class: 'row-title' }, it.title),
-          v ? h('span', { class: 'row-answer' }, line || '답함') : null)));
-      });
-    }
-    fill();
-
-    if (!showAll) {
-      more = h('button', { type: 'button', class: 'quiet' }, '이 구역 전부 보기 ' + sec.items.length);
-      more.addEventListener('click', function () { showAll = true; fill(); more.remove(); });
-    }
+    var group = null, ul = null;
+    sec.items.forEach(function (it) {
+      if (!ul || (it.group || '') !== group) {
+        group = it.group || '';
+        if (group) box.append(h('h2', { class: 'rows-head' }, group));
+        ul = h('ul', { class: 'rows' });
+        box.append(ul);
+      }
+      var v = store.answers[it.id];
+      var line = v ? answerLines(it, v)[0] : '';
+      ul.append(h('li', null, h('a', { class: 'row-link' + (v ? ' is-done' : ''), href: '#q=' + it.id + '&section' },
+        h('span', { class: 'row-title' }, it.title),
+        v ? h('span', { class: 'row-answer' }, line || '답변함') : null)));
+    });
 
     return h('section', { class: 'sec' },
       h('h1', { class: 'page-title', tabindex: '-1' }, sec.title),
       sec.lead ? h('p', { class: 'lead' }, sec.lead) : null,
-      box, more);
+      sec.preview ? reviewLink(sec.preview) : null,
+      box);
   }
 
   /* ---------- 질문 한 화면 ---------- */
@@ -661,6 +650,8 @@
     var title = h('h1', { class: 'q-title', id: 'q-title', tabindex: '-1' }, item.title);
     var view = h('article', { class: 'q q-' + item.type }, where, title);
     if (item.help) view.append(h('p', { class: 'q-help' }, item.help));
+    var preview = item.preview || item.sec.preview;
+    if (preview) view.append(reviewLink(preview));
     if (item.image) view.append(photo(item.image));
 
     var body = TYPES[item.type] ? TYPES[item.type](ctx, view) : h('p', { class: 'q-help' }, '이 질문은 지금 열 수 없습니다.');
@@ -829,7 +820,7 @@
     var open = !!sel && sel !== 'custom' && draft(sel) !== base(sel);
     var f = field('고쳐 쓰기', sel ? draft(sel) : '', { multiline: true, rows: 2 });
     var lab = f.el.querySelector('label');
-    var edit = h('button', { type: 'button', class: 'quiet' }, '고쳐 쓰기');
+    var edit = h('button', { type: 'button', class: 'quiet' }, '선택한 문구 고쳐 쓰기');
 
     function paint() {
       var custom = sel === 'custom';
@@ -878,7 +869,6 @@
       c.commit();
       if (v === 'custom') { clearTimeout(advanceTimer); f.input.focus(); }
       else if (open) f.el.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
-      else c.advance();
     }, 'copy');
     paint();
     return h('div', null, group, edit, f.el);
@@ -1249,8 +1239,6 @@
 
   /* ---------- 시안 고르기 ---------- */
 
-  var DRAFTS = [[1, '공간'], [2, '정물'], [3, '결'], [4, '지면'], [5, '산책']];
-
   function shotUrl(n, page, kind) { return 'shots/c' + n + '-' + page + '-' + kind + '.jpg'; }
 
   function draftUrl(n, page) {
@@ -1400,7 +1388,7 @@
   /* ---------- 정리 ---------- */
 
   function summaryText() {
-    var out = ['소솜피부과 홈페이지 결정'];
+    var out = ['소솜피부과 홈페이지 2번 시안 피드백'];
     sections.forEach(function (s) {
       var lines = [];
       s.items.forEach(function (it) {
@@ -1435,7 +1423,7 @@
 
   function viewSummary() {
     var list = scopeList();
-    var view = h('section', { class: 'sum' }, h('h1', { class: 'page-title', tabindex: '-1' }, '정리'));
+    var view = h('section', { class: 'sum' }, h('h1', { class: 'page-title', tabindex: '-1' }, '답변 정리'));
     var total = items.filter(answered).length;
     var note = store.answers[NOTES_KEY];
 
@@ -1568,7 +1556,7 @@
     readStore();
     try { if (history.state && history.state.ov) history.replaceState(null, ''); } catch (e) { /* 방문 기록을 못 쓰는 브라우저 */ }
     if (reducedMotion()) document.documentElement.classList.add('still');
-    fetch('questions.json', { cache: 'no-cache' }).then(function (r) {
+    fetch('questions.json?v=3', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('questions');
       return r.json();
     }).then(function (q) {
