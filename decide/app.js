@@ -490,7 +490,7 @@
     if ((m = /^review=([a-z]+)(?:&at=([a-z0-9]+))?$/.exec(s)) && documents && Object.hasOwn(documents, m[1])) {
       return { v: 'doc', page: m[1], target: m[2] };
     }
-    if ((m = /^brief(?:&at=([a-z]+))?$/.exec(s))) return { v: 'brief', target: m[1] };
+    if ((m = /^brief(?:&at=([a-z]+(?:-[a-z]+)*))?$/.exec(s))) return { v: 'brief', target: m[1] };
     if ((m = /^q=([^&]+)(&section)?$/.exec(s))) {
       try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
       if (byId[id]) return { v: 'q', item: byId[byId[id].parent || id], inSection: !!m[2] };
