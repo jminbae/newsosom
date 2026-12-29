@@ -15,12 +15,22 @@
   };
   var briefTitle = '담고 싶은 내용';
   var briefQuestions = [
+    { id: 'signature', title: '소솜피부과의 시그니처 진료는 무엇인가요?',
+      help: '홈페이지에 표기할 정확한 이름을 모두 적어 주세요.' },
+    { id: 'patient-concerns', title: '그 진료를 찾는 환자분들은 어떤 고민을 이야기하나요?',
+      help: '상담할 때 환자분이 실제로 쓰는 표현이 있다면 적어 주세요.' },
+    { id: 'service-updates', title: '현재 홈페이지나 시안에서 추가하거나 고칠 진료가 있나요?',
+      help: '새로 소개할 진료, 이름이 바뀐 진료, 현재 운영하지 않는 진료가 있으면 알려 주세요.' },
+    { id: 'before-booking', title: '예약 전에 환자분들이 자주 묻는 것은 무엇인가요?',
+      help: '전화나 카카오톡에서 반복해서 받는 질문과 평소 답변을 적어 주세요.' },
+    { id: 'message', title: '소솜을 소개할 때 꼭 쓰고 싶은 문구나 담고 싶은 내용이 있나요?',
+      help: '평소 쓰시는 표현이나 기존 안내문을 그대로 주셔도 됩니다.' }
+  ];
+  var previousBriefQuestions = [
     { id: 'motto', title: '소솜피부과를 한 문장으로 소개한다면?',
       help: '계속 쓰고 싶은 모토나 표어가 있으면 그대로 적어 주세요.' },
     { id: 'values', title: '진료할 때 꼭 지키는 원칙은 무엇인가요?',
       help: '상담하거나 치료를 정할 때 그 원칙을 어떻게 지키는지 한 가지 예를 들어 주세요.' },
-    { id: 'message', title: '홈페이지에 꼭 담고 싶은 말이나 이야기가 있나요?',
-      help: '환자에게 직접 전하고 싶은 말, 병원 이름이나 개원 이야기, 이미 쓰고 있는 문장을 적어 주세요.' },
     { id: 'add', title: '환자에게 더 안내하고 싶은 내용은 무엇인가요?',
       help: '환자가 자주 묻거나 찾기 어려워하는 정보를 적어 주세요. 예를 들어 첫 방문 준비, 시술 후 안내, 진료별 자주 묻는 질문 등이 있습니다.' }
   ];
@@ -62,7 +72,7 @@
             note: note, key: legacyKey(page, entry) }];
         });
       });
-      return pageFeedback.concat(briefQuestions.flatMap(function (question) {
+      return pageFeedback.concat(briefQuestions.concat(previousBriefQuestions).flatMap(function (question) {
         var answer = api.get('brief.' + question.id) || {};
         if (!answer.text) return [];
         return [{ page: 'brief', pageTitle: briefTitle, heading: question.title,
@@ -98,8 +108,7 @@
     }
 
     function briefView(target) {
-      var answers = h('div', { class: 'brief-list' });
-      briefQuestions.forEach(function (question) {
+      function questionField(question) {
         var key = 'brief.' + question.id;
         var value = api.get(key) || {};
         var input = api.field(question.title, value.text, { multiline: true, rows: 2 });
@@ -118,15 +127,23 @@
           api.save(key, Object.keys(answer).length ? answer : null);
         }
         input.input.addEventListener('input', saveBrief);
-        answers.append(block);
+        return block;
+      }
+
+      var previousAnswers = previousBriefQuestions.filter(function (question) {
+        return (api.get('brief.' + question.id) || {}).text;
       });
+      var previous = previousAnswers.length ? h('details', {
+        open: previousAnswers.some(function (question) { return question.id === target; }) ? true : null
+      }, h('summary', {}, '이전에 남긴 답변'), previousAnswers.map(questionField)) : null;
+      var answers = h('div', { class: 'brief-list' }, briefQuestions.map(questionField));
       var review = h('section', { class: 'document-view brief-view' },
         toolbar('brief'),
         h('div', { class: 'brief-content' },
           h('h1', { class: 'page-title', tabindex: '-1' }, '홈페이지에 담고 싶은 내용'),
           h('p', { class: 'lead' }, '남기고 싶은 내용만 적어 주세요. ',
             api.connected ? '답변은 자동으로 저장됩니다.' : '미리보기의 답변은 이 브라우저에 저장됩니다.'),
-          answers));
+          answers, previous));
       review.afterMount = function () {
         var location = target && review.querySelector('#brief-' + target);
         if (!location) return;
