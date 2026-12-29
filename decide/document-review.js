@@ -289,7 +289,7 @@
       var rail = h('aside', { class: 'review-rail', 'aria-label': '문구 후보와 수정안' });
       var dock = h('aside', { class: 'review-dock', 'aria-label': '현재 위치의 문구 검토', hidden: true });
       var sheet = h('div', { class: 'document-canvas' }, h('picture', null,
-        h('source', { media: api.media.media, srcset: 'full-pages/' + page + '-pc.jpg?v=3', width: screenshot.pc.width, height: screenshot.pc.height }),
+        h('source', { media: api.media.media, srcset: 'full-pages/' + page + '-pc.jpg?v=4', width: screenshot.pc.width, height: screenshot.pc.height }),
         h('img', { src: 'full-pages/' + page + '-mobile.jpg?v=3', width: screenshot.mobile.width, height: screenshot.mobile.height,
           alt: pageTitle + ' 전체 시안' })));
 
