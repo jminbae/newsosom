@@ -20,15 +20,10 @@
     { id: 'values', title: '진료할 때 꼭 지키는 원칙은 무엇인가요?',
       help: '상담하거나 치료를 정할 때 그 원칙을 어떻게 지키는지 한 가지 예를 들어 주세요.' },
     { id: 'message', title: '홈페이지에 꼭 담고 싶은 말이나 이야기가 있나요?',
-      help: '환자에게 직접 전하고 싶은 말, 병원 이름이나 개원 이야기, 이미 쓰고 있는 문장을 적어 주세요. 보여주고 싶은 위치가 있으면 함께 적어 주세요.' },
+      help: '환자에게 직접 전하고 싶은 말, 병원 이름이나 개원 이야기, 이미 쓰고 있는 문장을 적어 주세요.' },
     { id: 'add', title: '환자에게 더 안내하고 싶은 내용은 무엇인가요?',
       help: '환자가 자주 묻거나 찾기 어려워하는 정보를 적어 주세요. 예를 들어 첫 방문 준비, 시술 후 안내, 진료별 자주 묻는 질문 등이 있습니다.' }
   ];
-  var briefPlacements = {
-    existing: '관련 페이지 안에 추가',
-    separate: '별도 페이지 추가',
-    suggest: '적합한 위치를 제안받기'
-  };
 
   window.makeDocumentReview = function (api) {
     var h = api.element;
@@ -69,10 +64,9 @@
       });
       return pageFeedback.concat(briefQuestions.flatMap(function (question) {
         var answer = api.get('brief.' + question.id) || {};
-        var placement = briefPlacements[answer.placement];
-        if (!answer.text && !placement) return [];
+        if (!answer.text) return [];
         return [{ page: 'brief', pageTitle: briefTitle, heading: question.title,
-          change: answer.text, changeLabel: '답변', note: placement, noteLabel: '희망 위치',
+          change: answer.text, changeLabel: '답변',
           route: 'brief&at=' + question.id }];
       }));
     }
@@ -110,7 +104,6 @@
         var value = api.get(key) || {};
         var input = api.field(question.title, value.text, { multiline: true, rows: 2 });
         input.input.maxLength = 2500;
-        var placement;
         var helpId = 'brief-help-' + question.id;
         var help = h('p', { class: 'brief-help', id: helpId }, question.help);
         input.input.setAttribute('aria-describedby', helpId);
@@ -120,20 +113,11 @@
         function saveBrief() {
           var answer = {};
           if (input.input.value.trim()) answer.text = input.input.value;
-          if (placement && placement.value) answer.placement = placement.value;
+          // 예전 폼에서 이미 선택한 위치는 보관합니다.
+          if (value.placement) answer.placement = value.placement;
           api.save(key, Object.keys(answer).length ? answer : null);
         }
         input.input.addEventListener('input', saveBrief);
-        if (question.id === 'add') {
-          placement = h('select', { id: 'brief-placement' }, h('option', { value: '' }, '선택 안 함'),
-            Object.keys(briefPlacements).map(function (id) {
-              return h('option', { value: id }, briefPlacements[id]);
-            }));
-          placement.value = value.placement || '';
-          placement.addEventListener('change', saveBrief);
-          block.append(h('div', { class: 'brief-placement' },
-            h('label', { class: 'lab', for: 'brief-placement' }, '희망 위치 (선택)'), placement));
-        }
         answers.append(block);
       });
       var review = h('section', { class: 'document-view brief-view' },

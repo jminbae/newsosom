@@ -497,9 +497,6 @@ dialog::backdrop{background:rgba(27,36,51,.36)}
 .brief-question>.field>.lab{font-size:17px;color:var(--ink)}
 .brief-help{margin-bottom:9px;color:var(--ink-3);font-size:14px}
 .brief-question .inp{background:var(--paper);border:1px solid #dcd7cd}
-.brief-placement{margin-top:13px}
-.brief-placement select{min-height:40px;padding:6px 10px;border:1px solid #dcd7cd;border-radius:4px;
-  background:var(--paper);color:var(--ink);font:inherit}
 @media (min-width:960px){
   .document-toolbar{justify-content:space-between;gap:20px;padding-inline:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)))}
   .document-pages{gap:clamp(9px,1.8vw,28px)}
