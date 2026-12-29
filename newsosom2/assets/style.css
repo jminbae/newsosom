@@ -237,6 +237,20 @@ main{transition:opacity .8s ease}
 .rail-ctl button:hover{opacity:.55}
 .rail-ctl button:disabled{opacity:.25;cursor:default}
 
+/* 병원 둘러보기: 사진의 가로·세로 비율을 그대로 보여 줍니다. */
+.space-grid{columns:3;column-gap:clamp(12px,2vw,30px);margin-top:32px}
+.space-grid figure{break-inside:avoid;margin:0 0 clamp(16px,2.4vw,34px)}
+.space-grid img{display:block;width:100%;height:auto;background:var(--pale)}
+.space-grid figcaption{margin-top:8px;font-size:.9rem;color:var(--soft)}
+.space-more{margin-top:12px}
+.space-more summary{width:max-content;max-width:100%;padding:10px 4px;cursor:pointer}
+.space-more .space-grid{margin-top:20px}
+@media (max-width:680px){
+  .space-grid{columns:2;margin-top:24px}
+  .space-grid figcaption{font-size:.83rem}
+}
+
+
 /* ── 항목과 값 ── */
 .kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px clamp(28px,4vw,72px)}
 .kv dt{font-weight:600}

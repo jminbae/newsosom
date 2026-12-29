@@ -609,8 +609,8 @@
 
     var src = 'full-pages/' + page;
     var capture = h('picture', null,
-      h('source', { media: reviewMedia.media, srcset: src + '-pc.jpg?v=2', width: data.pc.width, height: data.pc.height }),
-      h('img', { class: 'review-capture', src: src + '-mobile.jpg?v=2', width: data.mobile.width, height: data.mobile.height,
+      h('source', { media: reviewMedia.media, srcset: src + '-pc.jpg?v=3', width: data.pc.width, height: data.pc.height }),
+      h('img', { class: 'review-capture', src: src + '-mobile.jpg?v=3', width: data.mobile.width, height: data.mobile.height,
         alt: title + ' · 2번 시안 전체 페이지' + (spot ? ', 해당 위치에 테두리 표시' : '') }));
     var sheet = h('div', { class: 'review-page' }, capture);
     var markers = {};
@@ -1651,7 +1651,7 @@
     readStore();
     try { if (history.state && history.state.ov) history.replaceState(null, ''); } catch (e) { /* 방문 기록을 못 쓰는 브라우저 */ }
     if (reducedMotion()) document.documentElement.classList.add('still');
-    Promise.all(['questions.json?v=7', 'full-pages/positions.json?v=2', 'full-pages/review.json'].map(function (path) {
+    Promise.all(['questions.json?v=7', 'full-pages/positions.json?v=3', 'full-pages/review.json?v=3'].map(function (path) {
       return fetch(path, { cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error(path);
         return r.json();
